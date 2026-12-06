@@ -1,0 +1,5 @@
+-- Emptied by GAMMA Error Fixes (Expand).
+-- The original (3DSS for GAMMA) contains a C-style /* ... */ comment, which is a Lua syntax error, so it never loaded
+-- ("unexpected symbol near '/'"). Repairing it would switch on untested zoom code (it sets the zoom factor of every
+-- scope missing from its list to 0 and prints a log line on every aim). This empty file keeps scopes exactly as they
+-- were and removes the error. Disable GAMMA Error Fixes to get the original file back.

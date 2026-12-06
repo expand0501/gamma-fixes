@@ -1,0 +1,52 @@
+# GAMMA Error Fixes by Expand
+
+Goal: remove script errors seen in `xray_*.log` of Expand's build (profile `v31.1 - radiation rework`) **without
+changing gameplay**. Each fix keeps the game behaving exactly as it did with the error, and does nothing when the mod
+it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Log tag `[gamma_error_fixes]`.
+
+## Files
+- `src/gamedata/scripts/zzz_gamma_error_fixes.script`: radio and intro fixes (version in its header).
+- `src/gamedata/scripts/a_faction_prices.script`, `zzz_mspizza_Godis_ZoomCalc.script`: empty on purpose (comments
+  only). Install order: below "G.A.M.M.A. UI" / "G.A.M.M.A. UI - Expand" and "410- 3DSS for GAMMA".
+
+## Fixes (found 2026-11-17 with `tools\log-triage.ps1`)
+1. `a_faction_prices.script` (G.A.M.M.A. UI, same file in base GAMMA): line 16 reads `faction_stocks.*`; no
+   `faction_stocks` script exists in vanilla, GAMMA main/dev2, the engine or any installed mod. The chunk aborts there,
+   so its price override never ran. Making it work would add trade price changes nobody had -> emptied.
+   (It also has `-0,15` for `l10_red_forest`.) `Inventory Lag Fix v3` only text-matches this file (no dependency).
+2. `zzz_mspizza_Godis_ZoomCalc.script` (3DSS for GAMMA, identical in GAMMA main and dev2): `/* */` comment at
+   lines 113-124 = syntax error, never loaded. Repaired it would `SetZoomFactor(0)` for every scope not in its
+   17-name list and print on every aim -> emptied.
+3. `placeable_radio.script` (245- Hideout Furniture): constructor makes `sound_object(folder .. name:sub(1,-5))` for
+   every file `getFS():file_list_open("$game_sounds$", folder, FS_ListFiles|FS_RootOnly)` lists (lines 98-104 and
+   128-134). `Radio_Remastered.5` ships `ClearSky_radio_128.ogg.sfk` and `_130.ogg.sfk` in
+   `anomaly_radio_addon\clear_sky_radio\` -> "File not found" via `aaa_sound_object_patch`. Fix: set
+   `placeable_radio.getFS` (shadows the global inside that module only) to a proxy whose `file_list_open` on
+   `$game_sounds$` returns a Lua list with only `.ogg` names (same `Size()`/`GetAt()`; real list is `Free()`d after
+   copying). Other FS methods pass through. Logs once per folder how many files were ignored.
+4. `ui_intro_screen.script` (IntroScreenAddon, not base GAMMA): `Reset()` line 73 creates
+   `sound_object("introscreen\\intro\\introN")`; the installed mod lacks `sounds\introscreen\intro\` (the archive
+   `D:\Gamma Files\Mods\IntroScreenAddon.7z` has intro1-8.ogg). Fix: set `ui_intro_screen.sound_object` to a callable
+   table that returns nil for a missing `.ogg` (the addon checks `if self.snd_intro`), else calls the global
+   `sound_object`; `__index` forwards fields like `sound_object.s2d` (used at lines 106/151).
+- Same technique as `status-icons-toggle` (`actor_status.main_hud_shown`). `shadow_in_module` skips when the script
+  doesn't exist or another mod already set that key in the module table.
+
+## Decisions
+- No MCM: nothing to configure (each fix only removes an error). No save data.
+- Private/local for now (fixes Expand's build); whether to publish is Expand's call.
+
+## Guide NPC map tooltip (0.1.2)
+
+- `src/gamedata/scripts/zzz_tasks_guide.script` replaces Tasks Guide Spot's news hook. The guide script's own
+  `news_manager.send_tip` call supplies the marker text during `prepare_follower`. Other tips cannot supply it.
+- Regression check: field-strip a weapon, then run a guide search that finds a candidate but has no destination.
+  No guide marker should be added. For a successful search, the NPC marker should show the offer and disappear
+  after leaving that NPC's dialog. Repeat after loading a save. A run that never reaches the failed search is inconclusive.
+- Check `v35 - anti-stutter` (UI Rework field-strip tip) and `G.A.M.M.A` (normal guide offer) on a loaded save.
+- 2026-12-06: a Lua 5.1 harness reproduced the stale tooltip with SaloEater's original script. The updated hook passed
+  failed search, normal offer, penalty parity, dialog cleanup and retry checks with the `prepare_follower` functions
+  from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
+
+## Open items
+- Not verified in game yet (0.1.0).

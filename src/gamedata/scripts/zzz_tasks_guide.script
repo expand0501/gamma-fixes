@@ -1,0 +1,81 @@
+-- Replaces the Tasks Guide Spot hook by SaloEater.
+local SPOT = "secondary_task_location"
+local TAG = "[gamma_error_fixes]"
+
+local previous_npc_id
+local preparing = false
+local offer_npc_id, offer_text
+local installed = false
+
+local function guide_send_tip(actor, text, timeout, sender, ...)
+    if preparing and type(text) == "string" and type(sender) == "userdata" then
+        offer_npc_id = sender:id()
+        offer_text = text
+    end
+    return news_manager.send_tip(actor, text, timeout, sender, ...)
+end
+
+local function clear_offer()
+    preparing = false
+    offer_npc_id, offer_text = nil, nil
+end
+
+local function finish_prepare(...)
+    local npc_id, text = offer_npc_id, offer_text
+    clear_offer()
+    if npc_id and text then
+        local guide = tasks_guide.guid
+        if guide and guide.neustoika and guide.zarplata then
+            guide.neustoika = 1.5 * guide.zarplata
+        end
+        level.map_add_object_spot(npc_id, SPOT, text)
+        previous_npc_id = npc_id
+    end
+    return ...
+end
+
+local function remove_previous_spot()
+    if previous_npc_id then
+        level.map_remove_object_spot(previous_npc_id, SPOT)
+        previous_npc_id = nil
+    end
+end
+
+local function on_leave_dialog(npc_id)
+    if npc_id and npc_id == previous_npc_id then
+        remove_previous_spot()
+    end
+end
+
+local function on_level_exit()
+    previous_npc_id = nil
+    clear_offer()
+end
+
+function on_game_start()
+    if installed then return end
+
+    local guide = tasks_guide
+    local prepare = guide and guide.prepare_follower
+    if type(prepare) ~= "function" or not news_manager or type(news_manager.send_tip) ~= "function" then
+        printf("%s Tasks Guide Spot: guide or news function unavailable", TAG)
+        return
+    end
+    if rawget(guide, "news_manager") ~= nil then
+        printf("%s Tasks Guide Spot: the guide's news manager is already overridden", TAG)
+        return
+    end
+
+    -- Only tasks_guide sees this proxy. Global tips cannot set a guide marker.
+    guide.news_manager = setmetatable({ send_tip = guide_send_tip }, { __index = news_manager })
+    guide.prepare_follower = function(...)
+        remove_previous_spot()
+        clear_offer()
+        preparing = true
+        return finish_prepare(prepare(...))
+    end
+
+    installed = true
+    RegisterScriptCallback("actor_on_leave_dialog", on_leave_dialog)
+    RegisterScriptCallback("actor_on_net_destroy", on_level_exit)
+end
