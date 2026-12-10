@@ -1,4 +1,4 @@
--- GAMMA Error Fixes 0.1.2 by Expand
+-- GAMMA Error Fixes 0.1.3 by Expand
 -- Removes script errors from xray_*.log without changing what the game does. Log tag [gamma_error_fixes].
 --
 -- [radio] 245- Hideout Furniture, placeable_radio.script: makes a sound from EVERY file in a radio channel folder

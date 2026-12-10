@@ -38,6 +38,10 @@ it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (
 
 ## Guide NPC map tooltip (0.1.2)
 
+- 0.1.3: the marker (`gef_guide_task_location`, blue) comes from `src/gamedata/configs/ui/gef_map_spots_task_guide.xml`,
+  injected by `modxml_gef_map_spots.script` (DXML). Replaces the separate Task_Guide_Spot_Blue mod (can be removed;
+  its `guide_task_location` spot was never used once this mod's `zzz_tasks_guide.script` won). Not verified in game.
+
 - `src/gamedata/scripts/zzz_tasks_guide.script` replaces Tasks Guide Spot's news hook. The guide script's own
   `news_manager.send_tip` call supplies the marker text during `prepare_follower`. Other tips cannot supply it.
 - Regression check: field-strip a weapon, then run a guide search that finds a candidate but has no destination.

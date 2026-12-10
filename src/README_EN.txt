@@ -1,4 +1,4 @@
-GAMMA Error Fixes 0.1.2 by Expand
+GAMMA Error Fixes 0.1.3 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 WHAT IT DOES
@@ -38,6 +38,7 @@ COMPATIBILITY
 - No MCM settings, no save data. Safe to install or remove in the middle of a playthrough.
 
 VERSION HISTORY
+0.1.3 - Guide NPC map marker (blue) now ships with this mod; Task_Guide_Spot_Blue is no longer needed.
 0.1.2 - Preserved the original Tasks Guide Spot escort penalty.
 0.1.1 - Fixed unrelated PDA tips showing on guide NPC map markers.
 0.1.0 - first version.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3 - 2026-12-10
+- The blue guide NPC map marker (from Task_Guide_Spot_Blue) now ships here under unique `gef_` names (DXML `modxml_gef_map_spots.script`), and `zzz_tasks_guide.script` uses it instead of `secondary_task_location`. Task_Guide_Spot_Blue can be removed.
+
 ## 0.1.2 - 2026-12-06
 - Preserved Tasks Guide Spot's original escort penalty when paired with a guide script that exposes it.
 - A Lua 5.1 harness reproduced the original stale tooltip and passed the new marker, retry and dialog checks.

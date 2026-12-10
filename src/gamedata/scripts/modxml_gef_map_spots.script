@@ -1,0 +1,17 @@
+-- GAMMA Error Fixes: injects the blue guide-NPC map spot (used by zzz_tasks_guide.script) through DXML.
+-- Spot names carry a gef_ prefix, so they never clash with the Task_Guide_Spot_Blue mod if it is still installed.
+local XML_FILES = {
+    [ [[ui\map_spots.xml]] ] = true,
+    [ [[ui\map_spots_16.xml]] ] = true,
+    [ [[ui\map_spots_21.xml]] ] = true,
+}
+
+function on_xml_read()
+    RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+        if XML_FILES[xml_file_name] then
+            xml_obj:insertFromXMLString([[
+#include "ui\gef_map_spots_task_guide.xml"
+]])
+        end
+    end)
+end
