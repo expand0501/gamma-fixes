@@ -1,4 +1,4 @@
--- GAMMA Error Fixes 0.1.3 by Expand
+-- GAMMA Error Fixes 0.1.4 by Expand
 -- Removes script errors from xray_*.log without changing what the game does. Log tag [gamma_error_fixes].
 --
 -- [radio] 245- Hideout Furniture, placeable_radio.script: makes a sound from EVERY file in a radio channel folder
@@ -9,6 +9,9 @@
 --         file isn't installed -> "File not found" on every game load.
 --         Fix: ui_intro_screen (only that module) gets a sound_object() that returns nil for a missing sound file;
 --         the addon already skips a nil sound. With the files installed it changes nothing.
+-- [fetch] Tasks QoL Pack, tasks_fetch.script, task_functor.general_fetch_task: GAMMA's dynamic fetch tasks describe
+--         themselves with "<giver> (<place>) ... <item>", but the functor passes the item only, so the card reads
+--         "<item> (nil) ... nil". Fix: for such a description, pass what general_warfare_fetch_task passes.
 --
 -- a_faction_prices.script and zzz_mspizza_Godis_ZoomCalc.script of this mod are empty on purpose: the originals
 -- (G.A.M.M.A. UI, 3DSS for GAMMA) never loaded (missing faction_stocks module / Lua syntax error), so emptying them
@@ -116,6 +119,56 @@ local safe_sound_object = setmetatable({}, {
 	end,
 })
 
+------------------------------------------------------------------------ [fetch]
+-- The description with giver name, giver level and item, or nil when this is not such a description.
+local function fetch_description(task_id, p, tsk)
+	if tsk.stage == 1 or not db.actor then
+		return nil
+	end
+	local template = game.translate_string(p)
+	local _, blanks = string.gsub(template or "", "%%s", "")
+	if blanks ~= 3 then
+		return nil
+	end
+	local se = tsk.task_giver_id and alife_object(tsk.task_giver_id)
+	local section = load_var(db.actor, task_id .. "_fetch", "")
+	if not (se and se.character_name and se.m_game_vertex_id and section and section ~= "") then
+		return nil
+	end
+	local vertex = game_graph():vertex(se.m_game_vertex_id)
+	local level_name = vertex and alife():level_name(vertex:level_id())
+	local item = ui_item.get_sec_name(section)
+	if not (level_name and item) then
+		return nil
+	end
+	local count = load_var(db.actor, task_id .. "_fetch_count") or 1
+	if count > 1 then
+		item = item .. " x" .. tostring(count)
+	end
+	return strformat(template, se:character_name(), game.translate_string(level_name), item)
+end
+
+local function patch_fetch_description()
+	if not script_exists("tasks_fetch") then
+		return false
+	end
+	local original = tasks_fetch and task_functor and task_functor.general_fetch_task
+	if not original then
+		log("task_functor.general_fetch_task not found, fix skipped")
+		return false
+	end
+	task_functor.general_fetch_task = function(task_id, field, p, tsk, ...)
+		if field == "descr" and task_id and p and tsk then
+			local text = fetch_description(task_id, p, tsk)
+			if text then
+				return text
+			end
+		end
+		return original(task_id, field, p, tsk, ...)
+	end
+	return true
+end
+
 ------------------------------------------------------------------------ install
 local function install()
 	if installed then
@@ -127,6 +180,9 @@ local function install()
 	end
 	if shadow_in_module("ui_intro_screen", "sound_object", safe_sound_object) then
 		log("intro sound fix active (ui_intro_screen)")
+	end
+	if patch_fetch_description() then
+		log("fetch task description fix active (tasks_fetch)")
 	end
 end
 

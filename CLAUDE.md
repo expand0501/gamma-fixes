@@ -29,11 +29,15 @@ it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (
    `D:\Gamma Files\Mods\IntroScreenAddon.7z` has intro1-8.ogg). Fix: set `ui_intro_screen.sound_object` to a callable
    table that returns nil for a missing `.ogg` (the addon checks `if self.snd_intro`), else calls the global
    `sound_object`; `__index` forwards fields like `sound_object.s2d` (used at lines 106/151).
+5. `tasks_fetch.script` (463- Tasks QoL Pack): `general_fetch_task` passes only the item, but the descriptions of
+   `simulation_task_83`-`100` have three `%s` (giver, place, item) -> "nil" on the task card. Wraps the functor:
+   three-blank descriptions get the arguments `general_warfare_fetch_task` passes. PDA Expanded's quest pictures
+   wrap the same functor (both pass all arguments).
 - Same technique as `status-icons-toggle` (`actor_status.main_hud_shown`). `shadow_in_module` skips when the script
   doesn't exist or another mod already set that key in the module table.
 
 ## Decisions
-- No MCM: nothing to configure (each fix only removes an error). No save data.
+- No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Private/local for now (fixes Expand's build); whether to publish is Expand's call.
 
 ## Guide NPC map tooltip (0.1.2)

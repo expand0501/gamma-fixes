@@ -1,8 +1,8 @@
-GAMMA Error Fixes 0.1.3 by Expand
+GAMMA Error Fixes 0.1.4 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 WHAT IT DOES
-Removes four script errors from the game log (xray_*.log) without changing gameplay:
+Removes script errors from the game log (xray_*.log) and fixes fetch task texts, without changing gameplay:
 
 1. G.A.M.M.A. UI, a_faction_prices.script
    "attempt to index global 'faction_stocks' (a nil value)" on every start.
@@ -28,6 +28,10 @@ Removes four script errors from the game log (xray_*.log) without changing gamep
    Guide markers use the current offer text. A search that sends no offer adds no marker.
    If you disable Tasks Guide Spot, hide zzz_tasks_guide.script in this patch in MO2 too.
 
+6. Tasks QoL Pack, dynamic fetch tasks
+   Descriptions such as "<item> (nil) will pay well for a nil" now name the task giver, their
+   location and the item. Tasks already taken are corrected too.
+
 INSTALL
 Install with MO2 and place it BELOW (= higher priority than) "G.A.M.M.A. UI" (or your copy of
 it), "410- 3DSS for GAMMA", and "477- Tasks Guide Spot - SaloEater" in the left pane.
@@ -38,6 +42,7 @@ COMPATIBILITY
 - No MCM settings, no save data. Safe to install or remove in the middle of a playthrough.
 
 VERSION HISTORY
+0.1.4 - Fetch task descriptions no longer show "nil" instead of the giver, place and item.
 0.1.3 - Guide NPC map marker (blue) now ships with this mod; Task_Guide_Spot_Blue is no longer needed.
 0.1.2 - Preserved the original Tasks Guide Spot escort penalty.
 0.1.1 - Fixed unrelated PDA tips showing on guide NPC map markers.
