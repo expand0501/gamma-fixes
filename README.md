@@ -19,7 +19,7 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Useful Idiots: level transition error** — safe_bone_pos never errors on level transitions. Author: lulnope.
 - **IntroScreenAddon: missing intro sound** — No "File not found" when the intro sounds are not installed. Author: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — The weapon is no longer raised and lowered at once with a detector out. Author: Expand.
-- **Stuck phantoms** — Removes a phantom when hit, or after it stays on top of you. Author: original author unknown (Phantoms_Fix_v3).
+- **Stuck phantoms** — Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already. Removes a phantom when hit, or after it stays on top of you. Author: original author unknown (Phantoms_Fix_v3).
 
 Bugs: open an issue with your `xray_*.log`.
 
@@ -41,6 +41,6 @@ Bugs: open an issue with your `xray_*.log`.
 - **Useful Idiots: level transition error** — Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями. Автор: lulnope.
 - **IntroScreenAddon: missing intro sound** — Нет ошибки "File not found", если звуки интро не установлены. Автор: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — Оружие больше не поднимается и опускается одновременно с детектором в руках. Автор: Expand.
-- **Stuck phantoms** — Убирает фантома при попадании или если он застрял вплотную к вам. Автор: original author unknown (Phantoms_Fix_v3).
+- **Stuck phantoms** — Включайте, только если у вас действительно застревают фантомы: в новых версиях движка это, скорее всего, уже исправлено. Убирает фантома при попадании или если он застрял вплотную к вам. Автор: original author unknown (Phantoms_Fix_v3).
 
 License: CC BY-NC-SA 4.0 (see LICENSE). Fixes by other authors are included with permission.

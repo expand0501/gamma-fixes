@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.0.0</moduleName>
+  <moduleName>GAMMA Fixes 1.0.1</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -102,11 +102,11 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Stuck phantoms">
-              <description>Removes a phantom when hit, or after it stays on top of you.&#10;Author: original author unknown (Phantoms_Fix_v3)&#10;&#10;Убирает фантома при попадании или если он застрял вплотную к вам.&#10;Автор: original author unknown (Phantoms_Fix_v3)</description>
+              <description>Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already.&#10;Removes a phantom when hit, or after it stays on top of you.&#10;Author: original author unknown (Phantoms_Fix_v3)&#10;&#10;Включайте, только если у вас действительно застревают фантомы: в новых версиях движка это, скорее всего, уже исправлено.&#10;Убирает фантома при попадании или если он застрял вплотную к вам.&#10;Автор: original author unknown (Phantoms_Fix_v3)</description>
               <files>
                 <file source="gamedata\scripts\fix_stuck_phantoms.script" destination="gamedata\scripts\fix_stuck_phantoms.script" />
               </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+              <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
           </plugins>
         </group>

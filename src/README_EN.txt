@@ -1,4 +1,4 @@
-GAMMA Fixes 1.0.0 by Expand
+GAMMA Fixes 1.0.1 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
@@ -44,6 +44,7 @@ Fixes for extra mods:
    The weapon is no longer raised and lowered at once with a detector out.
    Author: Expand
 3. Stuck phantoms
+   Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already.
    Removes a phantom when hit, or after it stays on top of you.
    Author: original author unknown (Phantoms_Fix_v3)
 
@@ -55,4 +56,5 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
+1.0.1 - Stuck phantoms is no longer selected by default.
 1.0.0 - first public release.

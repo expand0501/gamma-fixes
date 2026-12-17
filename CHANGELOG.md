@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+- Stuck phantoms is unchecked by default in the installer; its description says to enable it only if you run into the problem.
+
 ## 1.0.0 - 2026-12-17
 - First public release, renamed from GAMMA Error Fixes to GAMMA Fixes, with a FOMOD installer (one option per fix).
 - Added: task turn-in dialog crash and Voiced Actor companion error (Dorn, D.O.G.M.A), Autolooter leftovers, Weapon Cover Tilt jiggle, Brutal Handwork lift conflict, NPC grenade lines, Useful Idiots transition error (lulnope), stuck phantoms.
