@@ -1,0 +1,62 @@
+-- GAMMA Fixes: Tasks QoL Pack dynamic fetch task descriptions no longer read "nil". Author: Expand.
+
+local log = gamma_fixes_core.log
+
+-- The description with giver name, giver level and item, or nil when this is not such a description.
+local function fetch_description(task_id, p, tsk)
+	if tsk.stage == 1 or not db.actor then
+		return nil
+	end
+	local template = game.translate_string(p)
+	local _, blanks = string.gsub(template or "", "%%s", "")
+	if blanks ~= 3 then
+		return nil
+	end
+	local se = tsk.task_giver_id and alife_object(tsk.task_giver_id)
+	local section = load_var(db.actor, task_id .. "_fetch", "")
+	if not (se and se.character_name and se.m_game_vertex_id and section and section ~= "") then
+		return nil
+	end
+	local vertex = game_graph():vertex(se.m_game_vertex_id)
+	local level_name = vertex and alife():level_name(vertex:level_id())
+	local item = ui_item.get_sec_name(section)
+	if not (level_name and item) then
+		return nil
+	end
+	local count = load_var(db.actor, task_id .. "_fetch_count") or 1
+	if count > 1 then
+		item = item .. " x" .. tostring(count)
+	end
+	return strformat(template, se:character_name(), game.translate_string(level_name), item)
+end
+
+local function patch_fetch_description()
+	if not gamma_fixes_core.script_exists("tasks_fetch") then
+		return false
+	end
+	local original = tasks_fetch and task_functor and task_functor.general_fetch_task
+	if not original then
+		log("task_functor.general_fetch_task not found, fix skipped")
+		return false
+	end
+	task_functor.general_fetch_task = function(task_id, field, p, tsk, ...)
+		if field == "descr" and task_id and p and tsk then
+			local text = fetch_description(task_id, p, tsk)
+			if text then
+				return text
+			end
+		end
+		return original(task_id, field, p, tsk, ...)
+	end
+	return true
+end
+
+local installed = false
+
+function on_game_start()
+	if installed then return end
+	installed = true
+	if patch_fetch_description() then
+		log("fetch task description fix active (tasks_fetch)")
+	end
+end

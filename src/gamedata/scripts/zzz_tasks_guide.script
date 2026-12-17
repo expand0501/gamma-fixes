@@ -1,6 +1,6 @@
 -- Replaces the Tasks Guide Spot hook by SaloEater. Blue marker: configs\ui\gef_map_spots_task_guide.xml via modxml_gef_map_spots.script.
 local SPOT = "gef_guide_task_location"
-local TAG = "[gamma_error_fixes]"
+local TAG = "[gamma_fixes]"
 
 local previous_npc_id
 local preparing = false

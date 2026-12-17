@@ -1,5 +1,5 @@
--- Emptied by GAMMA Error Fixes (Expand).
+-- Emptied by GAMMA Fixes (Expand).
 -- The original (G.A.M.M.A. UI) reads faction_stocks.get_trader_community, but no faction_stocks script exists in
 -- vanilla Anomaly or GAMMA, so the original stopped at that line on every start ("attempt to index global
 -- 'faction_stocks'") and never changed any price. This empty file keeps prices exactly as they were and removes the
--- error. Disable GAMMA Error Fixes to get the original file back.
+-- error. Disable this fix to get the original file back.

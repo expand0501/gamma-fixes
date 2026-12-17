@@ -1,0 +1,62 @@
+-- GAMMA Fixes: Hideout Furniture placeable radio reads only .ogg files. Author: Expand.
+
+local log = gamma_fixes_core.log
+local lower, sub = string.lower, string.sub
+local reported = {}
+
+-- Copies the .ogg names of an engine FS_file_list into a Lua list with the same Size()/GetAt() interface.
+local function ogg_only(list, folder)
+	local names, n = {}, 0
+	local size = list:Size()
+	for i = 0, size - 1 do
+		local name = list:GetAt(i)
+		if name and lower(sub(name, -4)) == ".ogg" then
+			n = n + 1
+			names[n] = name
+		end
+	end
+	list:Free()
+	if n < size and folder and not reported[folder] then
+		reported[folder] = true
+		log(string.format("radio: ignored %d non-.ogg file(s) in sounds\\%s", size - n, tostring(folder)))
+	end
+	return {
+		Size = function() return n end,
+		GetAt = function(_, i) return names[i + 1] end,
+	}
+end
+
+-- Stands in for the engine FS object inside placeable_radio only. Any other method is passed to the real object.
+local fs_proxy = setmetatable({}, {
+	__index = function(_, key)
+		local fs = getFS()
+		local v = fs and fs[key]
+		if type(v) == "function" then
+			return function(_, ...) return v(fs, ...) end
+		end
+		return v
+	end,
+})
+
+function fs_proxy.file_list_open(_, initial, folder, ...)
+	local fs = getFS()
+	local list = fs:file_list_open(initial, folder, ...)
+	if initial ~= "$game_sounds$" or not list or type(folder) ~= "string" then
+		return list
+	end
+	return ogg_only(list, folder)
+end
+
+local function radio_getFS()
+	return fs_proxy
+end
+
+local installed = false
+
+function on_game_start()
+	if installed then return end
+	installed = true
+	if gamma_fixes_core.shadow_in_module("placeable_radio", "getFS", radio_getFS) then
+		log("radio fix active (placeable_radio)")
+	end
+end

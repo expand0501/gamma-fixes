@@ -1,0 +1,132 @@
+-- Autolooter Leftovers Fix, by Expand.
+-- iTheon's Autolooter takes items about 40 ms after it disassembles and strips. Disassembly gives its parts on a
+-- timer (3 s with item animations on), and the engine can bring any new item into the corpse or stash a few frames
+-- late (spawn_antifreeze), so those items stayed behind. This patch holds the Autolooter's loot step until they are
+-- there. Nothing else in the Autolooter changes.
+
+local TAG = "[ALF]"
+local ANIMATION_DELAY_MS = 3000 -- item_parts: delay before parts are given when item animations are on
+local DELIVERY_MARGIN_MS = 100  -- after that delay, so the delivery time event has run
+local QUIET_MS = 250            -- the target's contents must stay the same this long
+local TIMEOUT_MS = 3000         -- stop waiting this long after the parts were due
+
+-- Per looted object id: items created in it during this run, and when disassembly parts are due
+local sessions = {}
+local disassembling_id
+
+local function on_server_entity_register(se_obj)
+	if not next(sessions) then return end
+	local session = se_obj and sessions[se_obj.parent_id]
+	if session then
+		session.created[se_obj.id] = true
+	end
+end
+
+-- True once every item created in the target has reached the client (or was removed again)
+local function all_arrived(session, target_id)
+	for id in pairs(session.created) do
+		if not level.object_by_id(id) then
+			local se_obj = alife_object(id)
+			if se_obj and se_obj.parent_id == target_id then
+				return false
+			end
+		end
+		session.created[id] = nil
+	end
+	return true
+end
+
+local function contents_signature(target)
+	local count, sum = 0, 0
+	for id in pairs(z_auto_looter.collect_items(target)) do
+		count = count + 1
+		sum = sum + id
+	end
+	return count .. ":" .. sum
+end
+
+local function wait_for_items(target_id, continue_looter)
+	local session = sessions[target_id]
+	local start = time_global()
+	local ready_at = math.max(start, session.parts_due or start)
+	local signature, changed_at
+
+	CreateTimeEvent("alf_wait", "alf_wait_" .. target_id, 0, function()
+		-- A newer run on the same object owns the wait now
+		if sessions[target_id] ~= session then return true end
+
+		local target = level.object_by_id(target_id)
+		if not target then
+			printf("%s looted object %s is gone, loot step skipped", TAG, target_id)
+			sessions[target_id] = nil
+			return true
+		end
+
+		local now = time_global()
+		local current = contents_signature(target)
+		if current ~= signature then
+			signature, changed_at = current, now
+		end
+
+		local done = now >= ready_at and now - changed_at >= QUIET_MS and all_arrived(session, target_id)
+		if not done then
+			if now < ready_at + TIMEOUT_MS then return false end
+			printf("%s items still arriving in object %s, looting what is there", TAG, target_id)
+		end
+
+		sessions[target_id] = nil
+		continue_looter(target)
+		return true
+	end)
+end
+
+local patched = false
+local function patch()
+	if patched then return end
+	if not (z_auto_looter and z_auto_looter.handle_unload and z_auto_looter.handle_disassemble
+		and z_auto_looter.get_disassembly_tool and z_auto_looter.continue_looter and z_auto_looter.collect_items) then
+		printf("%s Autolooter not found or changed, patch not applied", TAG)
+		return
+	end
+	patched = true
+
+	-- The Autolooter calls these by name inside its own script, so replacing them here takes effect
+	local handle_unload = z_auto_looter.handle_unload
+	z_auto_looter.handle_unload = function(target, ...)
+		sessions[target:id()] = { created = {} }
+		return handle_unload(target, ...)
+	end
+
+	local handle_disassemble = z_auto_looter.handle_disassemble
+	z_auto_looter.handle_disassemble = function(target, ...)
+		disassembling_id = target:id()
+		handle_disassemble(target, ...)
+		disassembling_id = nil
+	end
+
+	local get_disassembly_tool = z_auto_looter.get_disassembly_tool
+	z_auto_looter.get_disassembly_tool = function(...)
+		local tool = get_disassembly_tool(...)
+		local session = tool and disassembling_id and sessions[disassembling_id]
+		if session then
+			local delay = actor_effects.is_animations_on() and ANIMATION_DELAY_MS or 0
+			session.parts_due = time_global() + delay + DELIVERY_MARGIN_MS
+		end
+		return tool
+	end
+
+	local continue_looter = z_auto_looter.continue_looter
+	z_auto_looter.continue_looter = function(target, ...)
+		local target_id = target and target:id()
+		if not sessions[target_id] then
+			return continue_looter(target, ...)
+		end
+		wait_for_items(target_id, continue_looter)
+	end
+
+	RegisterScriptCallback("server_entity_on_register", on_server_entity_register)
+end
+
+function on_game_start()
+	patch()
+end

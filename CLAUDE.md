@@ -1,22 +1,22 @@
-# GAMMA Error Fixes by Expand
+# GAMMA Fixes by Expand (folder keeps its old name, gamma-error-fixes)
 
-Goal: remove script errors seen in `xray_*.log` of Expand's build (profile `v31.1 - radiation rework`) **without
-changing gameplay**. Each fix keeps the game behaving exactly as it did with the error, and does nothing when the mod
-it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Log tag `[gamma_error_fixes]`.
+Goal: a public FOMOD collection of small fixes for GAMMA and extra mods; each option does nothing when its target mod
+is missing. Repository to be `expand0501/gamma-fixes`. No MCM, no save data. Log tag `[gamma_fixes]`.
 
-## Files
-- `src/gamedata/scripts/zzz_gamma_error_fixes.script`: radio and intro fixes (version in its header).
-- `src/gamedata/scripts/a_faction_prices.script`, `zzz_mspizza_Godis_ZoomCalc.script`: empty on purpose (comments
-  only). Install order: below "G.A.M.M.A. UI" / "G.A.M.M.A. UI - Expand" and "410- 3DSS for GAMMA".
+## Layout
+- `src/gamedata/` holds every fix (MO2 live link "GAMMA Error Fixes (Claude live)" loads all of them).
+- `src/fomod/ModuleConfig.xml` picks files per option (one script per fix; `gamma_fixes_core.script` always installed).
+  A new or renamed file must be added there.
+- `zzzz_alf_patch.script` and `wct_animation_fix*.script` are copies of `mods\autolooter-leftovers-fix` and
+  `mods\wct-animation-fix`: keep them in step.
+- Credits are required for every fix (Expand, 2026-12-17). Authors still unknown: grenade lines, stuck phantoms.
+- Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX.
 
 ## Fixes (found 2026-11-17 with `tools\log-triage.ps1`)
 1. `a_faction_prices.script` (G.A.M.M.A. UI, same file in base GAMMA): line 16 reads `faction_stocks.*`; no
    `faction_stocks` script exists in vanilla, GAMMA main/dev2, the engine or any installed mod. The chunk aborts there,
    so its price override never ran. Making it work would add trade price changes nobody had -> emptied.
    (It also has `-0,15` for `l10_red_forest`.) `Inventory Lag Fix v3` only text-matches this file (no dependency).
-2. `zzz_mspizza_Godis_ZoomCalc.script` (3DSS for GAMMA, identical in GAMMA main and dev2): `/* */` comment at
-   lines 113-124 = syntax error, never loaded. Repaired it would `SetZoomFactor(0)` for every scope not in its
-   17-name list and print on every aim -> emptied.
 3. `placeable_radio.script` (245- Hideout Furniture): constructor makes `sound_object(folder .. name:sub(1,-5))` for
    every file `getFS():file_list_open("$game_sounds$", folder, FS_ListFiles|FS_RootOnly)` lists (lines 98-104 and
    128-134). `Radio_Remastered.5` ships `ClearSky_radio_128.ogg.sfk` and `_130.ogg.sfk` in
@@ -38,7 +38,7 @@ it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (
 
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
-- Private/local for now (fixes Expand's build); whether to publish is Expand's call.
+- Public from 1.0.0.
 
 ## Guide NPC map tooltip (0.1.2)
 
@@ -57,4 +57,4 @@ it fixes is missing. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
-- Not verified in game yet (0.1.0).
+- 1.0.0 released without an in-game test (Expand, 2026-12-17).

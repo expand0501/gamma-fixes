@@ -1,0 +1,103 @@
+-- Weapon Cover Tilt Animation Fix 0.2.0 by Expand
+-- Weapon Cover Tilt (demonized) pauses only for the hide (2) and reload (7) weapon states. Animations started with
+-- play_hud_motion (AmmoCheck ammo check, inspect, fake reloads, open/close) and bores keep the weapon in its idle
+-- state, so the tilt keeps tracking the wall while the animation moves the camera: the tilt flips up and down every
+-- frame (jiggle + rattle sounds). While such an animation plays on the actor's active weapon, this patch makes
+-- weapon_cover_tilt.isShootableMaterial() report true, which makes the tilt lower the weapon smoothly (its own
+-- soft reset). Works with the original script and with forks that keep that function (Freeaim Stance).
+
+local TAG = "[WCT-fix]"
+
+-- Motion names (Lua patterns, matched against the lower-cased name) during which the tilt is paused
+local BUSY_PATTERNS = {
+	"^anm_reload",
+	"^anm_ammo_check",
+	"^anm_open",
+	"^anm_close",
+	"^anm_add_cartridge",
+	"^anm_bore",
+	"inspect",
+}
+local BUSY_TIMEOUT_MS = 5000 -- safety: stop pausing if no end/next animation is reported
+
+local string_lower = string.lower
+local string_find = string.find
+local time_global = time_global
+
+local busy_id = nil       -- id of the weapon playing a busy animation
+local busy_until = 0      -- time_global() when the safety timeout ends
+
+local function is_busy_motion(name)
+	if type(name) ~= "string" then return false end
+	name = string_lower(name)
+	for i = 1, #BUSY_PATTERNS do
+		if string_find(name, BUSY_PATTERNS[i]) then
+			return true
+		end
+	end
+	return false
+end
+
+local function is_paused()
+	if not busy_id then return false end
+	if time_global() > busy_until then
+		busy_id = nil
+		return false
+	end
+	local actor = db.actor
+	local wpn = actor and actor:active_item()
+	if not (wpn and wpn:id() == busy_id) then
+		busy_id = nil
+		return false
+	end
+	return true
+end
+
+-- Every HUD motion of every hud item passes here (engine _G.CHudItem__PlayHUDMotion). Registered as a post
+-- callback when available, so the name another mod rewrote (AmmoCheck: anm_bore -> anm_ammo_check) is the one seen.
+local function actor_on_hud_animation_play(anm_table, obj, owner)
+	if not (obj and owner and owner:id() == AC_ID) then return end
+	if anm_table and is_busy_motion(anm_table.anm_name) then
+		busy_id = obj:id()
+		busy_until = time_global() + BUSY_TIMEOUT_MS
+	elseif busy_id == obj:id() then
+		busy_id = nil -- another motion (idle, shoot, ...) replaced the busy one
+	end
+end
+
+local function actor_on_hud_animation_end(obj, hud_sec, motion, state, slot)
+	if busy_id and obj and obj:id() == busy_id then
+		busy_id = nil
+	end
+end
+
+local function reset_state()
+	busy_id = nil
+	busy_until = 0
+end
+
+function on_game_start()
+	local wct = weapon_cover_tilt
+	if not (wct and type(wct.isShootableMaterial) == "function") then
+		printf("%s weapon_cover_tilt.isShootableMaterial not found, patch inactive", TAG)
+		return
+	end
+
+	local original = wct.isShootableMaterial
+	wct.isShootableMaterial = function(...)
+		if is_paused() then
+			return true
+		end
+		return original(...)
+	end
+
+	local register_post = _G.RegisterScriptCallbackPost
+	if register_post then
+		register_post("actor_on_hud_animation_play", actor_on_hud_animation_play)
+	else
+		RegisterScriptCallback("actor_on_hud_animation_play", actor_on_hud_animation_play)
+	end
+	RegisterScriptCallback("actor_on_hud_animation_end", actor_on_hud_animation_end)
+	RegisterScriptCallback("actor_on_first_update", reset_state)
+	RegisterScriptCallback("actor_on_net_destroy", reset_state)
+end

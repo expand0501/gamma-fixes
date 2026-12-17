@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 - 2026-12-17
+- First public release, renamed from GAMMA Error Fixes to GAMMA Fixes, with a FOMOD installer (one option per fix).
+- Added: task turn-in dialog crash and Voiced Actor companion error (Dorn, D.O.G.M.A), Autolooter leftovers, Weapon Cover Tilt jiggle, Brutal Handwork lift conflict, NPC grenade lines, Useful Idiots transition error (lulnope), stuck phantoms.
+- Removed: the 3DSS zoom script fix (current GAMMA already has it).
+
 ## 0.1.4 - 2026-12-16
 - Dynamic fetch task descriptions (Tasks QoL Pack) no longer read "<item> (nil) ... nil": they name the giver, the giver's location and the item. Not tested in game.
 

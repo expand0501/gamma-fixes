@@ -1,0 +1,30 @@
+-- GAMMA Fixes by Expand: helpers shared by the fix scripts. Log tag [gamma_fixes].
+
+local TAG = "[gamma_fixes]"
+
+function log(msg)
+	printf("%s %s", TAG, msg)
+end
+
+function script_exists(name)
+	local fs = getFS()
+	return fs and fs:exist("$game_scripts$", name .. ".script") ~= nil
+end
+
+-- Sets module[key] = value, but only if the module exists and no other mod already put its own value there.
+function shadow_in_module(module_name, key, value)
+	if not script_exists(module_name) then
+		return false
+	end
+	local m = _G[module_name]
+	if type(m) ~= "table" then
+		log(module_name .. " could not be loaded, fix skipped")
+		return false
+	end
+	if rawget(m, key) ~= nil then
+		log(module_name .. "." .. key .. " is already replaced by another mod, fix skipped")
+		return false
+	end
+	m[key] = value
+	return true
+end

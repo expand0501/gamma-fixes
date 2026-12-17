@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>GAMMA Fixes 1.0.0</moduleName>
+  <requiredInstallFiles>
+    <file source="README_EN.txt" destination="README_EN.txt" />
+    <file source="README_RU.txt" destination="README_RU.txt" />
+    <file source="gamedata\scripts\gamma_fixes_core.script" destination="gamedata\scripts\gamma_fixes_core.script" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Fixes / Исправления">
+      <optionalFileGroups order="Explicit">
+        <group name="Fixes for base G.A.M.M.A. / Исправления базовой G.A.M.M.A." type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="G.A.M.M.A. UI: faction prices error">
+              <description>Removes the "faction_stocks" script error on every start. Prices stay as they were.&#10;Author: Expand&#10;&#10;Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\a_faction_prices.script" destination="gamedata\scripts\a_faction_prices.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name='Hideout Furniture: radio "File not found"'>
+              <description>The placed radio reads only .ogg files.&#10;Author: Expand&#10;&#10;Радиоприёмник читает только файлы .ogg.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_radio.script" destination="gamedata\scripts\zzz_gamma_fixes_radio.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Tasks Guide Spot: wrong map tooltip">
+              <description>Guide NPC markers show the offer text, not unrelated PDA tips. Includes the blue map marker.&#10;Author: Expand (original Tasks Guide Spot by SaloEater)&#10;&#10;Метки проводников показывают текст предложения, а не посторонние сообщения КПК. С синей меткой на карте.&#10;Автор: Expand (original Tasks Guide Spot by SaloEater)</description>
+              <files>
+                <file source="gamedata\scripts\zzz_tasks_guide.script" destination="gamedata\scripts\zzz_tasks_guide.script" />
+                <file source="gamedata\scripts\modxml_gef_map_spots.script" destination="gamedata\scripts\modxml_gef_map_spots.script" />
+                <file source="gamedata\configs\ui\gef_map_spots_task_guide.xml" destination="gamedata\configs\ui\gef_map_spots_task_guide.xml" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name='Tasks QoL Pack: "nil" in fetch tasks'>
+              <description>Fetch task descriptions name the giver, place and item.&#10;Author: Expand&#10;&#10;В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil".&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_fetch.script" destination="gamedata\scripts\zzz_gamma_fixes_fetch.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Task turn-in dialog crash">
+              <description>Prevents a crash when a task turn-in dialog has no NPC reply.&#10;Author: Dorn (D.O.G.M.A)&#10;&#10;Предотвращает вылет, когда в диалоге сдачи задания у NPC нет ответа.&#10;Автор: Dorn (D.O.G.M.A)</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_task_dialog.script" destination="gamedata\scripts\zzz_gamma_fixes_task_dialog.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Voiced Actor Refined: companion error">
+              <description>No error when a companion squad has no valid commander.&#10;Author: Dorn (D.O.G.M.A)&#10;&#10;Нет ошибки, когда у отряда напарников нет командира.&#10;Автор: Dorn (D.O.G.M.A)</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" destination="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Autolooter: leftovers after first key press">
+              <description>The Autolooter waits for disassembled parts before taking everything.&#10;Author: Expand&#10;&#10;Автолутер дожидается разобранных деталей и забирает всё с первого нажатия.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzzz_alf_patch.script" destination="gamedata\scripts\zzzz_alf_patch.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Weapon Cover Tilt: jiggle during animations">
+              <description>No weapon jiggle and rattle near walls during ammo check and similar animations.&#10;Author: Expand&#10;&#10;Оружие не дёргается и не гремит у стен во время проверки магазина и похожих анимаций.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\wct_animation_fix.script" destination="gamedata\scripts\wct_animation_fix.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="NPC grenade shouts: more than one line">
+              <description>NPCs use all grenade voice lines, not always the first.&#10;Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)&#10;&#10;NPC используют все реплики о гранатах, а не только первую.&#10;Автор: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)</description>
+              <files>
+                <file source="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" destination="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Useful Idiots: level transition error">
+              <description>safe_bone_pos never errors on level transitions.&#10;Author: lulnope&#10;&#10;Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями.&#10;Автор: lulnope</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Fixes for extra mods / Исправления дополнительных модов" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="IntroScreenAddon: missing intro sound">
+              <description>No "File not found" when the intro sounds are not installed.&#10;Author: Expand&#10;&#10;Нет ошибки "File not found", если звуки интро не установлены.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_intro.script" destination="gamedata\scripts\zzz_gamma_fixes_intro.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Brutal Handwork + Mouse Wheel Weapon Control">
+              <description>The weapon is no longer raised and lowered at once with a detector out.&#10;Author: Expand&#10;&#10;Оружие больше не поднимается и опускается одновременно с детектором в руках.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\wct_animation_fix_lift.script" destination="gamedata\scripts\wct_animation_fix_lift.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Stuck phantoms">
+              <description>Removes a phantom when hit, or after it stays on top of you.&#10;Author: original author unknown (Phantoms_Fix_v3)&#10;&#10;Убирает фантома при попадании или если он застрял вплотную к вам.&#10;Автор: original author unknown (Phantoms_Fix_v3)</description>
+              <files>
+                <file source="gamedata\scripts\fix_stuck_phantoms.script" destination="gamedata\scripts\fix_stuck_phantoms.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

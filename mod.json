@@ -1,10 +1,12 @@
 {
-  "name": "GAMMA Error Fixes",
-  "version": "0.1.4",
-  "zip": "GAMMA_Error_Fixes_by_Expand_{version}",
+  "name": "GAMMA Fixes",
+  "version": "1.0.0",
+  "zip": "GAMMA_Fixes_by_Expand_{version}",
+  "zipLegacy": ["GAMMA_Error_Fixes_by_Expand_{version}"],
   "versionFiles": [
     "src/README_EN.txt",
     "src/README_RU.txt",
-    "src/gamedata/scripts/zzz_gamma_error_fixes.script"
+    "src/fomod/info.xml",
+    "src/fomod/ModuleConfig.xml"
   ]
 }
