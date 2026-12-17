@@ -1,7 +1,7 @@
 # GAMMA Fixes by Expand (folder keeps its old name, gamma-error-fixes)
 
 Goal: a public FOMOD collection of small fixes for GAMMA and extra mods; each option does nothing when its target mod
-is missing. Repository to be `expand0501/gamma-fixes`. No MCM, no save data. Log tag `[gamma_fixes]`.
+is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Log tag `[gamma_fixes]`.
 
 ## Layout
 - `src/gamedata/` holds every fix (MO2 live link "GAMMA Error Fixes (Claude live)" loads all of them).
