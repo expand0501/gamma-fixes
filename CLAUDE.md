@@ -39,6 +39,7 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
+- Stuck phantoms is unchecked in the FOMOD (Expand, 2026-12-17): recent engines have probably fixed the problem.
 
 ## Guide NPC map tooltip (0.1.2)
 
