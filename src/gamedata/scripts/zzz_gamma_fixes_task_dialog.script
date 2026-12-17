@@ -3,8 +3,9 @@
 --[[
 	Stock turn-in graphs have one NPC reply after "I finished", gated by
 	actor_has_finished_ordered_task / actor_sim_has_finished_ordered_task.
-	If that check fails (stale talk topic, hunt finished while already in
-	trade), PhraseDialog.cpp fatals on an empty phrase list.
+	If that check fails when the player picks the topic (stale talk topic:
+	the task no longer counts as finished), PhraseDialog.cpp fatals on an
+	empty phrase list.
 
 	After stock builds the graph, add the inverse-gated sibling so exactly
 	one NPC line is legal. No complete action on the fallback.
