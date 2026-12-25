@@ -1,0 +1,43 @@
+-- G.A.M.M.A. Actor Damage Balancer (momopate_pba_tweaks): two artefact bugs.
+local core = gamma_fixes_core
+
+-- Sandstone: its heal functions use local variables, but add_timed_effect stores the function in the save, where
+-- those are lost: every later load of that save then fails. The heal takes 5 s, so the timer that is not saved is enough.
+local function fix_sandstone(m)
+	if m.n_event ~= perk_based_artefacts.add_timed_effect then
+		core.log("Sandstone timer already changed by another mod, fix skipped")
+		return
+	end
+	m.n_event = perk_based_artefacts.add_simple_timed_effect
+end
+
+-- Thistle reads the pellet count of the ammo in use. Grenades and other hits without a weapon have no ammo: nil section.
+local function fix_thistle(m)
+	local props = perk_based_artefacts.artefact_props.af_repei
+	local on_before_hit = props and props.on_before_hit
+	if not on_before_hit or rawget(m, "utils_item") ~= nil then
+		core.log("Thistle fix skipped")
+		return
+	end
+
+	-- Seen only by momopate_pba_tweaks: a missing ammo type gives the weapon's own section, so the pellet count is 1.
+	m.utils_item = setmetatable({
+		get_ammo = function(sec, id)
+			local ammo = utils_item.get_ammo(sec, id) or {}
+			return setmetatable({}, { __index = function(_, i) return ammo[i] or sec end })
+		end
+	}, { __index = function(_, k) return utils_item[k] end })
+
+	props.on_before_hit = function(self, actor, count, ids, names, npc, s_hit, ...)
+		if not level.object_by_id(s_hit.weapon_id) then
+			return
+		end
+		return on_before_hit(self, actor, count, ids, names, npc, s_hit, ...)
+	end
+end
+
+local tweaks = core.get_module("momopate_pba_tweaks")
+if tweaks then
+	fix_sandstone(tweaks)
+	fix_thistle(tweaks)
+end

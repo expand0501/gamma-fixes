@@ -1,0 +1,7 @@
+-- Momopate's Barrel Condition Effects Display (zzzz_arti_jamming_repairs): stripping a jammed weapon calls
+-- set_jam_status, which exists only in arti_jamming. Crash through the Autolooter or Dot Marks.
+if gamma_fixes_core.get_module("arti_jamming") then
+	gamma_fixes_core.shadow_in_module("zzzz_arti_jamming_repairs", "set_jam_status", function(id, status)
+		arti_jamming.set_jam_status(id, status)
+	end)
+end

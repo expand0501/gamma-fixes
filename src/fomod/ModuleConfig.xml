@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.0.1</moduleName>
+  <moduleName>GAMMA Fixes 1.1.0</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -80,6 +80,71 @@
               <description>safe_bone_pos never errors on level transitions.&#10;Author: lulnope&#10;&#10;Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями.&#10;Автор: lulnope</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Actor Damage Balancer: Sandstone and Thistle">
+              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit.&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" destination="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Soulslike: crash at death and on load">
+              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items.&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_soulslike.script" destination="gamedata\scripts\zzz_gamma_fixes_soulslike.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Artefact interception tasks: crash on accept">
+              <description>If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game.&#10;Author: Expand&#10;&#10;Если переносчика артефакта уже нет, задание выбирает другого. Если выбрать некого, задание проваливается, а игра не вылетает.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_intercept.script" destination="gamedata\scripts\zzz_gamma_fixes_intercept.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Stripping a jammed weapon: crash">
+              <description>No crash when the Autolooter or Dot Marks strips a jammed weapon.&#10;Author: Expand&#10;&#10;Нет вылета, когда автолутер или Dot Marks разбирает заклинившее оружие.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" destination="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Hideout Furniture Expansion: big stove loses items">
+              <description>Picking up the big stove moves everything stored in it to your inventory. Items lost earlier do not come back.&#10;Author: Expand&#10;&#10;Когда вы поднимаете большую плиту, всё её содержимое переходит в ваш инвентарь. Потерянные раньше вещи не вернутся.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_stove.script" destination="gamedata\scripts\zzz_gamma_fixes_stove.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Emissions: killed squads count as dead">
+              <description>Quests notice when an emission or a psi storm kills their squad.&#10;Author: Expand&#10;&#10;Задания замечают, что их отряд погиб от выброса или пси-шторма.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" destination="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Lighthouse: no teleport to crows in emissions">
+              <description>Crows killed by an emission or a psi storm no longer teleport you when Lighthouse is on the belt.&#10;Author: Expand&#10;&#10;Вороны, погибшие от выброса или пси-шторма, больше не телепортируют вас, если на поясе «Маяк».&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_crows.script" destination="gamedata\scripts\zzz_gamma_fixes_crows.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Rank gain no longer fades">
+              <description>Rank rewards no longer shrink with every event until the next load. Your rank grows faster than before.&#10;Author: Expand&#10;&#10;Награды к рангу больше не уменьшаются с каждым событием до следующей загрузки. Ранг растёт быстрее, чем раньше.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_rank.script" destination="gamedata\scripts\zzz_gamma_fixes_rank.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Craft From Stashes: worn artefacts in the artefact kit">
+              <description>The artefact kit no longer lists artefacts on your belt, so it cannot use them up.&#10;Author: Expand&#10;&#10;Набор для артефактов больше не показывает артефакты с пояса и не может их израсходовать.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" destination="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>

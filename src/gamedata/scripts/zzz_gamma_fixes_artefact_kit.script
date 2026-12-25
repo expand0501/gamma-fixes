@@ -1,0 +1,55 @@
+-- Craft From Stashes: its version of the artefact kit window also lists artefacts worn on the belt, and a worn one
+-- used as material is destroyed. Worn artefacts are taken out before the window shows its lists.
+local core = gamma_fixes_core
+
+local function belt_ids()
+	local ids = {}
+	db.actor:iterate_belt(function(_, item)
+		ids[item:id()] = true
+	end)
+	return ids
+end
+
+local function hide_worn(list)
+	if not list or list.gamma_fixes_hide_worn then
+		return
+	end
+	list.gamma_fixes_hide_worn = true
+	local reinit = list.Reinit
+	list.Reinit = function(self, items, infos)
+		if not items then
+			return reinit(self, items, infos)
+		end
+		local worn = belt_ids()
+		local kept, kept_infos = {}, infos and {}
+		for i = 1, #items do
+			if not worn[items[i]:id()] then
+				kept[#kept + 1] = items[i]
+				if infos then
+					kept_infos[#kept] = infos[i]
+				end
+			end
+		end
+		return reinit(self, kept, kept_infos)
+	end
+end
+
+-- Craft From Stashes replaces the function in its on_game_start, so this waits until every script has done that.
+local function actor_on_first_update()
+	UnregisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	local kit = grok_artefacts_melter.UIRepair
+	local init_inventory = kit.InitInventory
+	kit.InitInventory = function(self, n, ...)
+		if self.CC then
+			hide_worn(self.CC[1])
+			hide_worn(self.CC[2])
+		end
+		return init_inventory(self, n, ...)
+	end
+end
+
+function on_game_start()
+	if core.get_module("grok_artefacts_melter") and core.script_exists("zzzzzz_grok_artefacts_melter_nearby_stashes") then
+		RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	end
+end

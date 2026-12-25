@@ -1,0 +1,29 @@
+-- NPCs Die in Emissions for Real: emissions and psi storms remove NPCs without telling their squad, so a quest squad
+-- killed this way never counted as dead. CSurgeManager.explode already handles the squad when it gets one.
+
+-- A squad member is released a few frames later, and one emission step can call explode twice for the same NPC. The
+-- second call would release it at once and leave its id in safe_release_manager, where it could hit a later object.
+local RELEASE_MS = 10000
+local removed = {}
+
+local surge = gamma_fixes_core.get_module("surge_manager")
+if surge and surge.CSurgeManager and surge.CSurgeManager.explode then
+	local explode = surge.CSurgeManager.explode
+	surge.CSurgeManager.explode = function(self, se_obj, squad, ...)
+		if not se_obj then
+			return
+		end
+		local id, now = se_obj.id, time_global()
+		if removed[id] and now - removed[id] < RELEASE_MS then
+			return
+		end
+		if not squad then
+			local squad_id = se_obj.group_id
+			squad = squad_id and squad_id < 65535 and alife_object(squad_id) or nil
+		end
+		if squad then
+			removed[id] = now
+		end
+		return explode(self, se_obj, squad, ...)
+	end
+end

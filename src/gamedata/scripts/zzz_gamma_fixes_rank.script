@@ -1,0 +1,14 @@
+-- G.A.M.M.A. Economy (game_statistics): every rank event divided its own reward by 4 for good, so rank gain faded to
+-- nothing until the next load. The reward is put back after each event.
+local stats = gamma_fixes_core.get_module("game_statistics")
+if stats and stats.increment_statistic and stats.actor_statistics then
+	local increment = stats.increment_statistic
+	stats.increment_statistic = function(value, ...)
+		local statistic = value and stats.actor_statistics[value]
+		local rank = statistic and statistic.rank
+		increment(value, ...)
+		if statistic then
+			statistic.rank = rank
+		end
+	end
+end

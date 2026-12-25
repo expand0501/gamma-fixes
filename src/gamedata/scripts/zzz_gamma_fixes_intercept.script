@@ -1,0 +1,53 @@
+-- Tasks QoL Pack / New Tasks, artefact interception tasks: the target is chosen once per session. When that stalker
+-- is gone before the task is accepted, the game crashes. Here a new target is chosen instead.
+-- The target tables are local there; configs\unlocalizers\gamma_fixes_intercept.ltx makes them reachable.
+local core = gamma_fixes_core
+
+local function target_exists(t)
+	local se_obj = t and alife_object(t.id)
+	return se_obj and IsStalker(nil, se_obj:clsid()) and se_obj:alive()
+		and alife_character_community(se_obj) == t.faction and se_obj:character_name() == t.name
+end
+
+local function install(m)
+	local check = xr_conditions.intercept_artifact_check
+	local spawn = xr_effects.spawn_intercept_artifact_artifact
+	local target, rolled, state = rawget(m, "target"), rawget(m, "target_rolled"), rawget(m, "state")
+	if not (check and spawn and target and rolled and state) then
+		core.log("tasks_intercept_artifact not reachable, fix skipped")
+		return
+	end
+
+	local check_params = {}
+
+	xr_conditions.intercept_artifact_check = function(actor, npc, p)
+		local task_id = p[1]
+		check_params[task_id] = p
+		if target[task_id] and not target_exists(target[task_id]) then
+			target[task_id] = nil
+			rolled[task_id] = nil
+		end
+		return check(actor, npc, p)
+	end
+
+	xr_effects.spawn_intercept_artifact_artifact = function(actor, npc, p)
+		local task_id = p[1]
+		if not target_exists(target[task_id]) then
+			target[task_id] = nil
+			rolled[task_id] = nil
+			local params = check_params[task_id]
+			if not (params and check(actor, npc, params)) then
+				-- Nobody to carry the artefact: a missing artefact makes the task fail at its next check.
+				core.log("no target for " .. task_id .. ", the task fails")
+				m.state[task_id] = { artifact_id = 65534, artifact_section = "none", stalker_id = AC_ID }
+				return
+			end
+		end
+		return spawn(actor, npc, p)
+	end
+end
+
+local tasks = core.get_module("tasks_intercept_artifact")
+if tasks then
+	install(tasks)
+end

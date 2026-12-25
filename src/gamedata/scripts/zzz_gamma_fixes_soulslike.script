@@ -1,0 +1,93 @@
+-- Soulslike Gamemode (Jabbers): crash on load while a hidden stash waits to be recovered, crash at death.
+-- Both functions are local there; configs\unlocalizers\gamma_fixes_soulslike.ltx makes them reachable.
+local core = gamma_fixes_core
+
+-- Same work as the loop in soulslike.on_game_load, which fails on se_obj.section (server objects have no such field).
+local function place_hidden_stashes(sim, stashes)
+	local boxes = {}
+	for box_id, value in pairs(stashes) do
+		local se_stash = value.stash_id and alife_object(value.stash_id)
+		local se_box = alife_object(box_id)
+		if se_stash and se_box then
+			sim:teleport_object(se_stash.id, se_box.m_game_vertex_id, se_box.m_level_vertex_id, se_box.position)
+			if not se_stash.online then
+				sim:set_switch_online(se_stash.id, true)
+			end
+			boxes[se_stash.id] = se_box
+		end
+	end
+	if not next(boxes) then
+		return
+	end
+	-- Once per load, like the original (which scans once per stash).
+	for id = 1, 65534 do
+		local se_obj = sim:object(id)
+		local se_box = se_obj and boxes[se_obj.parent_id]
+		if se_box then
+			sim:teleport_object(id, se_box.m_game_vertex_id, se_box.m_level_vertex_id, se_box.position)
+			if not se_obj.online then
+				sim:set_switch_online(id, true)
+			end
+		end
+	end
+end
+
+local function fix_load(m)
+	local on_game_load = rawget(m, "on_game_load")
+	if not on_game_load or rawget(m, "alife") ~= nil then
+		core.log("soulslike.on_game_load not reachable, fix skipped")
+		return
+	end
+	m.on_game_load = function(...)
+		local sim = IsSoulslikeMode() and alife()
+		local stashes = sim and m.get_soulslike_state().hidden_stashes
+		if not stashes or not next(stashes) then
+			return on_game_load(...)
+		end
+		place_hidden_stashes(sim, stashes)
+		-- on_game_load asks for alife() only for the faulty loop: nil for that one call skips it.
+		m.alife = function()
+			m.alife = nil
+			return nil
+		end
+		on_game_load(...)
+		m.alife = nil
+	end
+end
+
+-- The killer type is the group that did most damage, the killer is who landed the last hit. When a mutant or an
+-- anomaly finishes the player after stalkers did most of the damage, the mod treats it as a stalker and crashes.
+local function last_stalker_hit(hits)
+	local last
+	for _, h in ipairs(hits) do
+		local who = h.draftsman
+		if who and who:id() ~= AC_ID and IsStalker(who) and (not last or h.time >= last.time) then
+			last = h
+		end
+	end
+	return last
+end
+
+local function fix_death(m)
+	local compute = rawget(m, "compute_fatal_hit_info")
+	if not compute then
+		core.log("soulslike compute_fatal_hit_info not reachable, fix skipped")
+		return
+	end
+	m.compute_fatal_hit_info = function(hits)
+		local result = compute(hits)
+		local fatal = result and result.fatal_hit
+		local who = fatal and fatal.draftsman
+		if who and result.draftsman_type == soulslike.entity_type.Stalker and not IsStalker(who) then
+			result.fatal_hit = last_stalker_hit(hits)
+		end
+		return result
+	end
+end
+
+local main = core.get_module("soulslike")
+local factory = core.get_module("soulslike_scenario_logic_factory")
+if main and factory then
+	fix_load(main)
+	fix_death(factory)
+end

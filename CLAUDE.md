@@ -36,6 +36,17 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
 - Same technique as `status-icons-toggle` (`actor_status.main_hud_shown`). `shadow_in_module` skips when the script
   doesn't exist or another mod already set that key in the module table.
 
+## Fixes added in 1.1.0 (from the base GAMMA review, 2026-12-26)
+Cause of each bug: workspace `docs\reviews\2026-12-26-base-gamma-serious-list.md` (rows 1-4, 6, 7, 9-13); design:
+`docs\2026-12-26-gamma-fixes-1.1.0-plan.md`. Scripts `zzz_gamma_fixes_<name>.script`:
+- `damage_balancer`: `momopate_pba_tweaks.n_event` = the timer that is not saved; Thistle's ammo lookup never returns nil
+  (grenades get the normal effect: half damage plus bleeding). Saves already damaged by Sandstone are not repaired (Expand).
+- `soulslike`, `intercept`: need their `configs\unlocalizers\gamma_fixes_*.ltx` (makes `local` names reachable).
+  `soulslike.alife` is shadowed for one call to skip the faulty loop: check it when Soulslike updates.
+- `jammed_strip` (UI Rework already fixes it), `stove`, `emission_squads`, `crows`, `rank`, `artefact_kit`.
+- Rank: the double division by 4 in `game_statistics` stays (may be intended); only the fading is gone.
+- `artefact_kit` patches in `actor_on_first_update`, because Craft From Stashes replaces the window in its `on_game_start`.
+
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
@@ -58,4 +69,5 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
+- 1.1.0: not tested in game. Not covered yet: Better Upgrade Tooltips crash, Personal Adjustable Waypoint deletion (rows 5, 8).
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).

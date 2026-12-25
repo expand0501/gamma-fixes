@@ -11,14 +11,23 @@ function script_exists(name)
 	return fs and fs:exist("$game_scripts$", name .. ".script") ~= nil
 end
 
--- Sets module[key] = value, but only if the module exists and no other mod already put its own value there.
-function shadow_in_module(module_name, key, value)
+-- The loaded script module, or nil when the script is not installed or failed to load.
+function get_module(module_name)
 	if not script_exists(module_name) then
-		return false
+		return nil
 	end
 	local m = _G[module_name]
 	if type(m) ~= "table" then
 		log(module_name .. " could not be loaded, fix skipped")
+		return nil
+	end
+	return m
+end
+
+-- Sets module[key] = value, but only if the module exists and no other mod already put its own value there.
+function shadow_in_module(module_name, key, value)
+	local m = get_module(module_name)
+	if not m then
 		return false
 	end
 	if rawget(m, key) ~= nil then

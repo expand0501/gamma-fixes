@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 - 2026-12-26
+Nine new installer options for base GAMMA. Checked against the real GAMMA scripts outside the game; not tested in game.
+- Actor Damage Balancer: the Sandstone heal is no longer stored in the save (its function lost its variables there, so every load failed); Thistle no longer crashes on grenade hits and treats them like any other hit.
+- Soulslike: crash at death when a mutant or an anomaly lands the last hit after stalkers did most of the damage; crash on load while a hidden stash waits to be recovered.
+- Artefact interception tasks: a new target when the old one is gone before accepting; without any target the task fails instead of crashing.
+- Stripping a jammed weapon through the Autolooter or Dot Marks no longer crashes.
+- Hideout Furniture Expansion: the contents of the big stove go to the player on pickup.
+- Emissions and psi storms report killed NPCs to their squad, so quest squads count as dead.
+- Lighthouse no longer teleports the player to crows killed by emissions and psi storms.
+- Rank rewards no longer shrink with every event (rank grows faster than before).
+- Craft From Stashes: the artefact kit no longer lists worn artefacts.
+
 ## 1.0.1 - 2026-12-17
 - Stuck phantoms is unchecked by default in the installer; its description says to enable it only if you run into the problem.
 

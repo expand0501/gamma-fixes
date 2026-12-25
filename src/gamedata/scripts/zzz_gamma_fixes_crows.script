@@ -1,0 +1,49 @@
+-- Tosox Mini Mods, Surge Crow Killer Fix: emissions kill crows in the player's name, so the Lighthouse artefact
+-- teleports the player to them. Here the crow counts as its own killer, as in Perk-Based Artefacts.
+-- Tosox's bone is kept: without it the engine does not process the hit.
+local core = gamma_fixes_core
+
+local function crow_hit(power)
+	local h = hit()
+	h.type = hit.fire_wound
+	h.power = power
+	h.impulse = 0
+	h.direction = VEC_Z
+	h:bone("bip01_pelvis")
+	return h
+end
+
+local function kill_crow(id, h)
+	local crow = level.object_by_id(id)
+	if crow and crow.alive and crow:alive() then
+		h.draftsman = crow
+		crow:hit(h)
+	end
+	return true
+end
+
+if core.get_module("z_surge_crow_killer_fix") then
+	surge_manager.CSurgeManager.kill_crows_at_pos = function(self, pos, delay)
+		local h = crow_hit(0.9)
+		for _, id in pairs(bind_crow.crow_storage) do
+			if delay then
+				CreateTimeEvent("delay_kill_crow", id, math.random(1, 3), kill_crow, id, h)
+			else
+				local crow = level.object_by_id(id)
+				if crow and pos < crow:position().z then
+					kill_crow(id, h)
+				end
+			end
+		end
+	end
+
+	psi_storm_manager.CPsiStormManager.kill_crows_at_pos = function(self, pos)
+		local h = crow_hit(1.0)
+		for _, id in pairs(bind_crow.crow_storage) do
+			local crow = level.object_by_id(id)
+			if crow and distance_2d(pos, crow:position()) < 25 then
+				kill_crow(id, h)
+			end
+		end
+	end
+end
