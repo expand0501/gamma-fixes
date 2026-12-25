@@ -1,0 +1,72 @@
+-- New Tasks, Mystery of the Swamps: the scene in Darkscape used both escorts without checking them. A save made during
+-- the scene, or an escort that was dead or offline, crashed the game (the save on every load).
+-- state is local there; configs\unlocalizers\gamma_fixes_swamps.ltx makes it reachable.
+local SQUADS = { "nta_mots_stalker_squad_2", "nta_mots_stalker_squad_3" }
+local SCENE_INFO = "nta_mots_squad_2_exploded"
+
+-- Second result: the squad still exists.
+local function commander(story_id)
+	local id = get_story_object_id(story_id)
+	local se_squad = id and alife_object(id)
+	local npc_id = se_squad and se_squad:commander_id()
+	local se_npc = npc_id and alife_object(npc_id)
+	if not (se_npc and se_npc:alive()) then
+		return nil, false
+	end
+	return level.object_by_id(npc_id), true
+end
+
+local swamps = gamma_fixes_core.get_module("tasks_mystery_of_the_swamps")
+if swamps and swamps.post_ds_logic and rawget(swamps, "state") then
+	local scene = swamps.post_ds_logic
+	local scene_started, skip_started
+
+	local function skip_scene(tsk)
+		skip_started = true
+		give_info("nta_mots_squad_2_radio_out")
+		give_info(SCENE_INFO)
+		for _, story_id in ipairs(SQUADS) do
+			local npc = commander(story_id)
+			if npc then
+				alife_release_id(npc:id())
+			end
+		end
+		nta_utils.set_timeout(function()
+			nta_utils.mass_spawn_helper({ mystery_of_the_swamps_configs.ds_baba_yaga_config }, swamps.state.mutant_ids)
+			tsk.stage = 13
+		end, 2)
+	end
+
+	swamps.post_ds_logic = function(tsk)
+		if scene_started then
+			return scene(tsk)
+		end
+		if skip_started then
+			return
+		end
+		local npc_2, exists_2 = commander(SQUADS[1])
+		local npc_3, exists_3 = commander(SQUADS[2])
+		if has_alife_info(SCENE_INFO) or not (exists_2 and exists_3) then
+			skip_scene(tsk)
+		elseif npc_2 and npc_3 then
+			scene_started = true
+			scene(tsk)
+		end
+	end
+end
+
+-- Shared by New Tasks: an escort squad whose leader is offline has no game object yet.
+local utils = gamma_fixes_core.get_module("nta_utils")
+if utils and utils.enforce_logic then
+	local enforce_logic = utils.enforce_logic
+	utils.enforce_logic = function(story_id, ...)
+		local se_obj = get_story_se_object(story_id)
+		if se_obj then
+			local npc_id = se_obj.commander_id and se_obj:commander_id() or se_obj.id
+			if not (level.object_by_id(npc_id) and db.storage[npc_id]) then
+				return
+			end
+		end
+		return enforce_logic(story_id, ...)
+	end
+end

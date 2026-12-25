@@ -1,5 +1,5 @@
--- Soulslike Gamemode (Jabbers): crash on load while a hidden stash waits to be recovered, crash at death.
--- Both functions are local there; configs\unlocalizers\gamma_fixes_soulslike.ltx makes them reachable.
+-- Soulslike Gamemode (Jabbers): crash on load while a hidden stash waits to be recovered, crash at death, and two faults
+-- of the hardcore saves. Three of the functions are local there; configs\unlocalizers\gamma_fixes_soulslike.ltx makes them reachable.
 local core = gamma_fixes_core
 
 -- Same work as the loop in soulslike.on_game_load, which fails on se_obj.section (server objects have no such field).
@@ -85,9 +85,52 @@ local function fix_death(m)
 	end
 end
 
+-- Hardcore saves delete all other saves of the run, also when the engine refused the new one because of its name.
+local function fix_refused_save(m)
+	local on_console_execute = rawget(m, "on_console_execute")
+	if not on_console_execute then
+		core.log("soulslike.on_console_execute not reachable, fix skipped")
+		return
+	end
+	m.on_console_execute = function(name, ...)
+		-- Same characters as valid_saved_game_name in the engine.
+		if name == "save" and table.concat({ ... }, " "):find('[/\\:*?"<>|^()%[%]%%]') then
+			return
+		end
+		return on_console_execute(name, ...)
+	end
+end
+
+-- The save made at the respawn still held the finished scenario, so every load of it repeated the respawn.
 local main = core.get_module("soulslike")
+local respawn_save
+
+local function fix_respawn_save(m)
+	local force_save = m.force_save
+	m.force_save = function(type, ...)
+		respawn_save = type == "respawn"
+		force_save(type, ...)
+		respawn_save = false
+	end
+end
+
+-- Runs after Soulslike's own save_state (callbacks run in the order they were registered).
+local function save_state()
+	if respawn_save then
+		main.get_soulslike_state().logic_state = nil
+	end
+end
+
+function on_game_start()
+	if main and main.force_save then
+		RegisterScriptCallback("save_state", save_state)
+	end
+end
+
 local factory = core.get_module("soulslike_scenario_logic_factory")
 if main and factory then
 	fix_load(main)
 	fix_death(factory)
+	fix_refused_save(main)
+	fix_respawn_save(main)
 end

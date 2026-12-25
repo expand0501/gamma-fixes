@@ -1,0 +1,29 @@
+-- Personal Adjustable Waypoint: moving the waypoint releases the zone below it, but was given the id of the new target.
+-- A stash, NPC, squad or smart terrain was deleted that way.
+local paw = gamma_fixes_core.get_module("tasks_placeable_waypoints")
+if paw and paw.deregister_script_zone and paw.set_current_waypoint and paw.get_script_zone then
+	local deregister_script_zone, set_current_waypoint = paw.deregister_script_zone, paw.set_current_waypoint
+	local new_target
+
+	paw.deregister_script_zone = function(id)
+		if id and id == new_target then
+			return
+		end
+		-- Without a match get_script_zone returns the whole list.
+		if id and paw.get_script_zone(id) == paw.get_script_zone() then
+			return
+		end
+		return deregister_script_zone(id)
+	end
+
+	paw.set_current_waypoint = function(se_obj)
+		local old = paw.get_current_waypoint()
+		new_target = se_obj and se_obj.id
+		set_current_waypoint(se_obj)
+		new_target = nil
+		-- The zone of the old waypoint goes with the mod's own cleanup.
+		if se_obj and old and old ~= se_obj.id and not paw.pins[old] then
+			paw.set_pingspot_persistence(old, false)
+		end
+	end
+end

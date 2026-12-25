@@ -1,0 +1,14 @@
+-- Body health: its 60 s timer runs from the start of the load. After a longer load it saved full limb health before the
+-- real values were read, and all injuries were gone.
+local injuries
+
+local function actor_on_first_update()
+	injuries.medkits.lastregen = time_global()
+end
+
+function on_game_start()
+	injuries = gamma_fixes_core.get_module("zzz_player_injuries")
+	if injuries and injuries.medkits and injuries.medkits.lastregen then
+		RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	end
+end

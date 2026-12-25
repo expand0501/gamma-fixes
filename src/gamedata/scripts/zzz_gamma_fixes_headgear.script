@@ -1,0 +1,55 @@
+-- FDDA Redone, helmets: two uses of a helmet that is gone.
+local core = gamma_fixes_core
+
+-- Disassembled between the double-click and the queued animation.
+local anims = core.get_module("liz_fdda_redone_headgear_animations")
+if anims and anims.ta_equip then
+	local ta_equip = anims.ta_equip
+	anims.ta_equip = function(...)
+		local action = ta_equip(...)
+		local execute = action.execute
+		action.execute = function(self, ...)
+			if not level.object_by_id(self.obj_id) then
+				return lam2.states.success
+			end
+			return execute(self, ...)
+		end
+		return action
+	end
+end
+
+-- The hotkey remembers the helmet object and asks for its id at the next save.
+-- lastHelmet is local there; configs\unlocalizers\gamma_fixes_headgear.ltx makes it reachable.
+local function fix_hotkey(m)
+	local id, sec
+
+	local function remember()
+		local helmet = rawget(m, "lastHelmet")
+		id, sec = helmet and helmet:id(), helmet and helmet:section()
+	end
+	local function forget_if_gone()
+		local obj = id and level.object_by_id(id)
+		if id and not (obj and obj:section() == sec) then
+			m.lastHelmet, id, sec = nil, nil, nil
+		end
+	end
+
+	for _, name in ipairs({ "toggle_helmet", "actor_on_first_update", "set_last_helmet" }) do
+		local original = m[name]
+		m[name] = function(...)
+			forget_if_gone()
+			original(...)
+			remember()
+		end
+	end
+	local on_save_state = m.on_save_state
+	m.on_save_state = function(...)
+		forget_if_gone()
+		return on_save_state(...)
+	end
+end
+
+local hotkey = core.get_module("liz_fdda_redone_headgear_animations_hotkey")
+if hotkey and hotkey.toggle_helmet and hotkey.actor_on_first_update and hotkey.set_last_helmet and hotkey.on_save_state then
+	fix_hotkey(hotkey)
+end

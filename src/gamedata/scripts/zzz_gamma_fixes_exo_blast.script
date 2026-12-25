@@ -1,0 +1,11 @@
+-- Powered Exos: the blast starts after its sound and used the exosuit without checking that it is still worn.
+local exo = gamma_fixes_core.get_module("exo_powers")
+if exo and exo.blast then
+	local blast = exo.blast
+	exo.blast = function(...)
+		if not db.actor:item_in_slot(7) then
+			return true
+		end
+		return blast(...)
+	end
+end

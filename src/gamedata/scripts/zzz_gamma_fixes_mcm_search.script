@@ -1,0 +1,11 @@
+-- MCM: the search text is used as a Lua pattern, so "[", "(" or "%" crashed the menu. A text that is no valid pattern is
+-- searched as it is.
+gamma_fixes_core.shadow_in_module("ui_mcm", "string", setmetatable({
+	find = function(s, pattern, ...)
+		local ok, from, to = pcall(string.find, s, pattern, ...)
+		if ok then
+			return from, to
+		end
+		return string.find(s, pattern, 1, true)
+	end
+}, { __index = function(_, k) return string[k] end }))

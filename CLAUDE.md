@@ -58,6 +58,16 @@ Design: workspace `docs\2026-12-26-gamma-fixes-1.2.0-plan.md`.
 - `safespawn`, `kill_markers`, `travel`, `furniture_battery`, `blackjack`.
 - `exo_tank`: registered from `exo_powers.on_game_start`, so it runs before `grok_actor_damage_balancer`.
 
+## Fixes added in 1.3.0 (same review, rows 5, 8, 29-32, 34-44, 47-51, 54)
+Design and left-out rows: workspace `docs\2026-12-26-gamma-fixes-1.3.0-plan.md`.
+- New scripts: `upgrade_tooltips`, `waypoint`, `swamps` (also wraps `nta_utils.enforce_logic`), `stash_task`, `exo_blast`,
+  `shotgun_unjam`, `companions`, `headgear`, `injuries`, `action_wheel`, `mcm_search`, `drop_key`, `tutorial_time`,
+  `nimble_trade`, `detector`. Extended: `soulslike`, `damage_balancer`, `kill_markers`.
+- `nimble_trade` patches the module `NimbleTrade` (that spelling): the engine keeps one copy per spelling.
+- Unlocalizers: `swamps`, `headgear`, `detector`, `damage_balancer`, `soulslike`. A renamed `local` in the target mod turns
+  the fix off or breaks it: check them when the target updates.
+- `swamps`: without both escorts the Darkscape scene is skipped and the task goes on at stage 13.
+
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
@@ -80,5 +90,5 @@ Design: workspace `docs\2026-12-26-gamma-fixes-1.2.0-plan.md`.
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
-- 1.1.0 and 1.2.0: not tested in game. Not covered yet: Better Upgrade Tooltips crash, Personal Adjustable Waypoint deletion (rows 5, 8).
+- 1.1.0, 1.2.0 and 1.3.0: not tested in game.
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).

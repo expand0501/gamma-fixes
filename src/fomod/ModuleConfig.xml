@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.2.0</moduleName>
+  <moduleName>GAMMA Fixes 1.3.0</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -84,14 +84,15 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Actor Damage Balancer: Sandstone and Thistle">
-              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit.&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание.&#10;Автор: Expand</description>
+              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects.&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень».&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" destination="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Soulslike: crash at death and on load">
-              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items.&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи.&#10;Автор: Expand</description>
+              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn.&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_soulslike.script" destination="gamedata\scripts\zzz_gamma_fixes_soulslike.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" />
@@ -189,7 +190,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Milspec PDA: lost kill markers">
-              <description>Kill markers stay when you change options while the body or the killer is far away.&#10;Author: Expand&#10;&#10;Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко.&#10;Автор: Expand</description>
+              <description>Kill markers stay when you change options while the body or the killer is far away. No crash in the map menu of a marker without text.&#10;Author: Expand&#10;&#10;Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко. Нет вылета в меню карты у метки без текста.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" destination="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" />
               </files>
@@ -220,6 +221,116 @@
               <description>The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.&#10;Author: Expand&#10;&#10;Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Better Upgrade Tooltips: crash at the mechanic">
+              <description>No crash when you point at a protection upgrade of an outfit or helmet at a mechanic.&#10;Author: Expand&#10;&#10;Нет вылета при наведении на улучшение защиты костюма или шлема у механика.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" destination="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Personal Adjustable Waypoint: deleted objects">
+              <description>Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to.&#10;Author: Expand&#10;&#10;При переносе метки больше не удаляются тайник, NPC, отряд или место, на которое вы её ставите.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_waypoint.script" destination="gamedata\scripts\zzz_gamma_fixes_waypoint.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="New Tasks: Mystery of the Swamps crashes">
+              <description>No crash when loading a save made during the scene in Darkscape, and none when an escort is far away or dead. Without the escorts the task skips the scene and goes on.&#10;Author: Expand&#10;&#10;Нет вылета при загрузке сохранения, сделанного во время сцены в локации Darkscape, и когда сопровождающий далеко или мёртв. Без сопровождающих задание пропускает сцену и идёт дальше.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_swamps.script" destination="gamedata\scripts\zzz_gamma_fixes_swamps.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_swamps.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_swamps.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Tasks QoL Pack: stash task without a stash">
+              <description>If there is no free stash for the task, it is cancelled without a penalty instead of crashing the game.&#10;Author: Expand&#10;&#10;Если для задания нет свободного тайника, оно отменяется без штрафа, а игра не вылетает.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_stash_task.script" destination="gamedata\scripts\zzz_gamma_fixes_stash_task.script" />
+                <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
+                <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Powered Exos: crash without the exosuit">
+              <description>No crash when you take the exosuit off right after starting its electric blast.&#10;Author: Expand&#10;&#10;Нет вылета, если снять экзоскелет сразу после запуска электрического разряда.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Shotgun dropped while unjamming">
+              <description>No crash and no blocked reload when you drop a shotgun while clearing a jam.&#10;Author: Expand&#10;&#10;Нет вылета и блокировки перезарядки, если выбросить дробовик во время устранения клина.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" destination="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Useful Idiots: companion keys and Unstick">
+              <description>No crash when you use the waypoint keys with a selected companion, or Unstick before the first save.&#10;Author: Expand&#10;&#10;Нет вылета при использовании клавиш маршрута с выбранным напарником и кнопки Unstick до первого сохранения.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_companions.script" destination="gamedata\scripts\zzz_gamma_fixes_companions.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="FDDA Redone: helmet that is gone">
+              <description>No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey.&#10;Author: Expand&#10;&#10;Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_headgear.script" destination="gamedata\scripts\zzz_gamma_fixes_headgear.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Body health: injuries lost after a long load">
+              <description>Injuries stay when a load takes longer than a minute.&#10;Author: Expand&#10;&#10;Травмы сохраняются, даже если загрузка длится больше минуты.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_injuries.script" destination="gamedata\scripts\zzz_gamma_fixes_injuries.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Quick Action Wheel: crash with fewer tabs">
+              <description>No crash when you lower the number of tabs below the one in use.&#10;Author: Expand&#10;&#10;Нет вылета, если уменьшить число вкладок, когда открыта одна из последних.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" destination="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="MCM: crash in the search box">
+              <description>Characters like [ ( % in the MCM search no longer crash the game.&#10;Author: Expand&#10;&#10;Символы вроде [ ( % в поиске MCM больше не вызывают вылет.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_mcm_search.script" destination="gamedata\scripts\zzz_gamma_fixes_mcm_search.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Drop Disassemble On Press: items of others">
+              <description>The drop key ignores items in a corpse or stash, which could crash the game.&#10;Author: Expand&#10;&#10;Клавиша выбрасывания не действует на вещи в трупе или тайнике: это могло вызвать вылет.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_drop_key.script" destination="gamedata\scripts\zzz_gamma_fixes_drop_key.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="New Player Experience: time stays stopped">
+              <description>Time runs again when you load a save while a tutorial is open.&#10;Author: Expand&#10;&#10;Время снова идёт, если загрузить сохранение при открытой подсказке.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_tutorial_time.script" destination="gamedata\scripts\zzz_gamma_fixes_tutorial_time.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Nimble's upgrades: old gun checked">
+              <description>Nimble checks only the gun you carry now. An old one could crash the game.&#10;Author: Expand&#10;&#10;Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" destination="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Detector after inspecting a pistol">
+              <description>The detector comes back when you drop the pistol or change its scope while inspecting it.&#10;Author: Expand&#10;&#10;Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_detector.script" destination="gamedata\scripts\zzz_gamma_fixes_detector.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>

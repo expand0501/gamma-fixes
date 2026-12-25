@@ -1,0 +1,14 @@
+-- Quick Action Wheel: with fewer tabs than the one in use, opening the wheel crashed.
+local wheel = gamma_fixes_core.get_module("haru_quick_action_wheel_mcm")
+local manager = wheel and wheel.TabManager
+if manager and manager.SetTabCount and manager.load_state then
+	for _, name in ipairs({ "SetTabCount", "load_state" }) do
+		local original = manager[name]
+		manager[name] = function(self, ...)
+			original(self, ...)
+			if not self.tabs[self.current_tab] then
+				self.current_tab = 1
+			end
+		end
+	end
+end

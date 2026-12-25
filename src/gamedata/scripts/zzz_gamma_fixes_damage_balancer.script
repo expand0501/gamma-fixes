@@ -1,4 +1,4 @@
--- G.A.M.M.A. Actor Damage Balancer (momopate_pba_tweaks): two artefact bugs.
+-- G.A.M.M.A. Actor Damage Balancer (momopate_pba_tweaks) and Artefacts Reinvention: artefact bugs.
 local core = gamma_fixes_core
 
 -- Sandstone: its heal functions use local variables, but add_timed_effect stores the function in the save, where
@@ -36,8 +36,62 @@ local function fix_thistle(m)
 	end
 end
 
+-- Dragon's Eye can remove an NPC while a timer of Thistle or Tapeworm still uses it.
+local function fix_thistle_timer(m)
+	local props = perk_based_artefacts.artefact_props.af_repei
+	local s_event = m.s_event
+	if not (props and s_event) then
+		return
+	end
+	local npc_id
+	m.s_event = function(timer, effect, ...)
+		local id = npc_id
+		return s_event(timer, id and function()
+			if level.object_by_id(id) then
+				effect()
+			end
+		end or effect, ...)
+	end
+	for _, name in ipairs({ "on_before_hit", "on_hit" }) do
+		local original = props[name]
+		if original then
+			props[name] = function(self, actor, count, ids, names, npc, ...)
+				npc_id = npc and npc:id()
+				original(self, actor, count, ids, names, npc, ...)
+				npc_id = nil
+			end
+		end
+	end
+end
+
+-- CreateTimeEvent is local there; configs\unlocalizers\gamma_fixes_damage_balancer.ltx makes it reachable.
+local function fix_tapeworm_timer()
+	local create = rawget(perk_based_artefacts, "CreateTimeEvent")
+	if not create then
+		core.log("perk_based_artefacts.CreateTimeEvent not reachable, Tapeworm fix skipped")
+		return
+	end
+	perk_based_artefacts.CreateTimeEvent = function(event, action, delay, f, ...)
+		local id = type(event) == "string" and tonumber(event:match("^af_tapeworm(%d+)$"))
+		-- "eval" only ends the effect and must always run.
+		if id and action ~= event .. "eval" then
+			return create(event, action, delay, function(...)
+				if not level.object_by_id(id) then
+					return true
+				end
+				return f(...)
+			end, ...)
+		end
+		return create(event, action, delay, f, ...)
+	end
+end
+
 local tweaks = core.get_module("momopate_pba_tweaks")
 if tweaks then
 	fix_sandstone(tweaks)
 	fix_thistle(tweaks)
+	fix_thistle_timer(tweaks)
+end
+if core.get_module("perk_based_artefacts") then
+	fix_tapeworm_timer()
 end

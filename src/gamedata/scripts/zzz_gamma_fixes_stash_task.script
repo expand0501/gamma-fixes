@@ -1,0 +1,25 @@
+-- Tasks QoL Pack: without a free stash the task was saved without its data and crashed at the next check.
+-- Such a task is cancelled, which costs no goodwill.
+local NAME = "drx_sl_quest_item_task_status"
+
+if gamma_fixes_core.get_module("tasks_stash") and task_status_functor[NAME] then
+	-- Its location message joins the name of a map that was never found.
+	gamma_fixes_core.shadow_in_module("tasks_stash", "game", setmetatable({
+		translate_string = function(id) return game.translate_string(id or "") end
+	}, { __index = function(_, k) return game[k] end }))
+
+	local status = task_status_functor[NAME]
+	task_status_functor[NAME] = function(tsk, task_id)
+		if db.actor and tsk then
+			local var = load_var(db.actor, task_id)
+			if not (var and var.stash_type) then
+				if not tsk.cancelled_by_actor then
+					task_manager.get_task_manager():set_task_cancelled(task_id)
+					actor_menu.set_msg(1, game.translate_string("st_gamma_fixes_task_unavailable"), 4)
+				end
+				return
+			end
+		end
+		return status(tsk, task_id)
+	end
+end

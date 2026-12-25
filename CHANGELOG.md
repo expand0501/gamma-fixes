@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 - 2026-12-26
+Rare crashes and save problems of base GAMMA: fifteen new installer options, three options extended. Checked against the real GAMMA scripts outside the game; not tested in game.
+- Better Upgrade Tooltips: crash at the mechanic. Personal Adjustable Waypoint: moving the waypoint could delete its new target.
+- Mystery of the Swamps: broken save and crashes around the Darkscape scene. Stash tasks without a free stash are cancelled.
+- Soulslike (option extended): a refused save name no longer deletes the other hardcore saves; the respawn save no longer repeats the respawn.
+- Damage balancer (option extended): timers of Thistle and Tapeworm no longer use an NPC that Dragon's Eye removed.
+- Milspec PDA (option extended): crash in the map menu of a kill marker without text.
+- Powered Exos blast, shotgun dropped while unjamming, Useful Idiots keys and Unstick, FDDA helmets, action wheel tabs, MCM search, drop key on foreign items, Nimble's old gun, detector after inspecting a pistol.
+- Injuries survive a load of more than a minute; time runs again after loading with a tutorial open.
+
 ## 1.2.0 - 2026-12-26
 Ten new installer options for base GAMMA. Checked against the real GAMMA scripts outside the game; not tested in game.
 - Cancelled tasks: 45 tasks get the cleanup of a failed one, without the goodwill loss (New Tasks, corpse recovery, deliveries, fate of a squad, pump station, Semenov). The pump station defence finishes its old cleanup before a new start (also a rare load crash); the fate task can spawn its squad again in the same session.

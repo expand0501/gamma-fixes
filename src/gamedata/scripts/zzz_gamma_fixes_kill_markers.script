@@ -7,3 +7,16 @@ if tracker and tracker.killspot_text then
 		return killspot_text(body, ...) or (body and body.text)
 	end
 end
+
+-- Markers that lost their text before this fix: the map menu joins it with another text.
+if tracker and tracker.map_spot_menu_property_clicked and tracker.tracked_bodies then
+	local on_clicked = tracker.map_spot_menu_property_clicked
+	tracker.map_spot_menu_property_clicked = function(property_ui, id, ...)
+		local body = tracker.tracked_bodies[id]
+		if body and not body.text then
+			-- The text the menu entry was made with.
+			body.text = "unknown kill"
+		end
+		return on_clicked(property_ui, id, ...)
+	end
+end

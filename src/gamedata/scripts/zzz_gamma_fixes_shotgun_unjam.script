@@ -1,0 +1,13 @@
+-- G.A.M.M.A. Weapon Pack: a shotgun dropped during its unjam animation left a flag behind. The next item to finish an
+-- animation was then treated as that shotgun, also a detector, bolt or grenade.
+local unjam = gamma_fixes_core.get_module("shotgun_unjam_fix")
+if unjam and unjam.actor_on_hud_animation_end and animation_common then
+	local on_animation_end = unjam.actor_on_hud_animation_end
+	unjam.actor_on_hud_animation_end = function(item, ...)
+		if animation_common.get_flag("SHOTGUN_UNJAM") and not (item and IsShotgun(item) and item:cast_Weapon()) then
+			animation_common.remove_flag("SHOTGUN_UNJAM")
+			return
+		end
+		return on_animation_end(item, ...)
+	end
+end

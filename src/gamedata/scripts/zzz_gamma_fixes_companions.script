@@ -1,0 +1,33 @@
+-- Useful Idiots: two crashes.
+local core = gamma_fixes_core
+
+-- The selection holds ids, but the waypoint and reload keys use its entries as companions.
+-- Dead or dismissed companions drop out; a selection with nobody left counts as no selection (all companions).
+if core.get_module("idiots_keybinds") then
+	local NPC = require "illish.lib.npc"
+	core.shadow_in_module("idiots_keybinds", "table", setmetatable({
+		keys = function(t, ...)
+			local keys = table.keys(t, ...)
+			if t ~= NPC.SELECTED_IDS then
+				return keys
+			end
+			local selected = {}
+			for _, id in ipairs(keys) do
+				selected[#selected + 1] = NPC.getCompanion(id)
+			end
+			return selected
+		end
+	}, { __index = function(_, k) return table[k] end }))
+end
+
+-- "Unstick" writes into tables that exist only after the first save.
+if core.get_module("a_idiots_mdata") then
+	core.shadow_in_module("idiots_ui", "a_idiots_mdata", setmetatable({
+		initStorage = function()
+			local data = a_idiots_mdata.initStorage()
+			data.companionStates = data.companionStates or {}
+			data.beh = data.beh or {}
+			return data
+		end
+	}, { __index = function(_, k) return a_idiots_mdata[k] end }))
+end

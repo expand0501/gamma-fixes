@@ -1,4 +1,4 @@
-GAMMA Fixes 1.2.0 by Expand
+GAMMA Fixes 1.3.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
@@ -36,10 +36,10 @@ Fixes for base G.A.M.M.A.:
    safe_bone_pos never errors on level transitions.
    Author: lulnope
 11. Actor Damage Balancer: Sandstone and Thistle
-   No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit.
+   No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects.
    Author: Expand
 12. Soulslike: crash at death and on load
-   No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items.
+   No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn.
    Author: Expand
 13. Artefact interception tasks: crash on accept
    If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game.
@@ -78,7 +78,7 @@ Fixes for base G.A.M.M.A.:
    NPCs held during a save are no longer put back near the arrival point by every later save.
    Author: Expand
 25. Milspec PDA: lost kill markers
-   Kill markers stay when you change options while the body or the killer is far away.
+   Kill markers stay when you change options while the body or the killer is far away. No crash in the map menu of a marker without text.
    Author: Expand
 26. Fair Fast Travel: disguise option switched off
    A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once.
@@ -91,6 +91,51 @@ Fixes for base G.A.M.M.A.:
    Author: Expand
 29. Powered Exos: Tank supply does nothing
    The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.
+   Author: Expand
+30. Better Upgrade Tooltips: crash at the mechanic
+   No crash when you point at a protection upgrade of an outfit or helmet at a mechanic.
+   Author: Expand
+31. Personal Adjustable Waypoint: deleted objects
+   Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to.
+   Author: Expand
+32. New Tasks: Mystery of the Swamps crashes
+   No crash when loading a save made during the scene in Darkscape, and none when an escort is far away or dead. Without the escorts the task skips the scene and goes on.
+   Author: Expand
+33. Tasks QoL Pack: stash task without a stash
+   If there is no free stash for the task, it is cancelled without a penalty instead of crashing the game.
+   Author: Expand
+34. Powered Exos: crash without the exosuit
+   No crash when you take the exosuit off right after starting its electric blast.
+   Author: Expand
+35. Shotgun dropped while unjamming
+   No crash and no blocked reload when you drop a shotgun while clearing a jam.
+   Author: Expand
+36. Useful Idiots: companion keys and Unstick
+   No crash when you use the waypoint keys with a selected companion, or Unstick before the first save.
+   Author: Expand
+37. FDDA Redone: helmet that is gone
+   No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey.
+   Author: Expand
+38. Body health: injuries lost after a long load
+   Injuries stay when a load takes longer than a minute.
+   Author: Expand
+39. Quick Action Wheel: crash with fewer tabs
+   No crash when you lower the number of tabs below the one in use.
+   Author: Expand
+40. MCM: crash in the search box
+   Characters like [ ( % in the MCM search no longer crash the game.
+   Author: Expand
+41. Drop Disassemble On Press: items of others
+   The drop key ignores items in a corpse or stash, which could crash the game.
+   Author: Expand
+42. New Player Experience: time stays stopped
+   Time runs again when you load a save while a tutorial is open.
+   Author: Expand
+43. Nimble's upgrades: old gun checked
+   Nimble checks only the gun you carry now. An old one could crash the game.
+   Author: Expand
+44. Detector after inspecting a pistol
+   The detector comes back when you drop the pistol or change its scope while inspecting it.
    Author: Expand
 
 Fixes for extra mods:
@@ -113,6 +158,7 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
+1.3.0 - fifteen new options for base G.A.M.M.A.: rare crashes and save problems. More fixes for Soulslike, Thistle, Tapeworm and Milspec PDA.
 1.2.0 - ten new options for base G.A.M.M.A.: cancelled tasks, missing rewards, Tank supply and more.
 1.1.0 - nine new options for base G.A.M.M.A.: crashes, broken saves, lost items, rank gain.
 1.0.1 - Stuck phantoms is no longer selected by default.

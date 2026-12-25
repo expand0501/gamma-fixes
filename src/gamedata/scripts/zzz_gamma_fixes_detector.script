@@ -1,0 +1,27 @@
+-- Devices of Anomaly Redone: a pistol inspected with the detector out was kept until its next animation. Dropped or
+-- replaced before that, its object was used after it was gone and the detector stayed hidden.
+-- inspected_wpn is local there; configs\unlocalizers\gamma_fixes_detector.ltx makes it reachable.
+local detectors = gamma_fixes_core.get_module("uni_anim_detectors")
+if detectors and animation_common then
+	local held_id
+
+	-- The mod's own step has priority 6.
+	animation_common.add_anim_mutator(function()
+		if not (held_id and rawget(detectors, "inspected_wpn")) then
+			return
+		end
+		local wpn = level.object_by_id(held_id)
+		local parent = wpn and wpn:parent()
+		if not (parent and parent:id() == AC_ID) then
+			detectors.inspected_wpn, held_id = nil, nil
+			if db.actor:item_in_slot(9) then
+				db.actor:show_detector(true)
+			end
+		end
+	end, 5.9)
+
+	animation_common.add_anim_mutator(function()
+		local wpn = rawget(detectors, "inspected_wpn")
+		held_id = wpn and wpn:id()
+	end, 6.1)
+end

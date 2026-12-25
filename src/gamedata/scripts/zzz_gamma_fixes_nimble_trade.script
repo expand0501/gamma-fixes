@@ -1,0 +1,17 @@
+-- Nimble's Upgrades: its checks keep the last gun found. Without a matching gun the old object was used, also after it
+-- was gone. The dialogs use the script as "NimbleTrade", and the engine keeps one copy per spelling.
+local trade = gamma_fixes_core.get_module("NimbleTrade")
+if trade then
+	local checks = {}
+	for name, f in pairs(trade) do
+		if type(f) == "function" and (name:find("_no_gun") or name:find("_no_money") or name:find("_req_met") or name:find("_requested")) then
+			checks[name] = f
+		end
+	end
+	for name, check in pairs(checks) do
+		trade[name] = function(...)
+			trade.obj, trade.wpn_name = nil, nil
+			return check(...)
+		end
+	end
+end
