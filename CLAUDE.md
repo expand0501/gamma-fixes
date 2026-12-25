@@ -7,8 +7,8 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
 - `src/gamedata/` holds every fix (MO2 live link "GAMMA Error Fixes (Claude live)" loads all of them).
 - `src/fomod/ModuleConfig.xml` picks files per option (one script per fix; `gamma_fixes_core.script` always installed).
   A new or renamed file must be added there.
-- `zzzz_alf_patch.script` and `wct_animation_fix*.script` are copies of `mods\autolooter-leftovers-fix` and
-  `mods\wct-animation-fix`: keep them in step.
+- `zzzz_alf_patch.script` and `wct_animation_fix*.script` are maintained here (the standalone mods were retired,
+  Expand, 2026-12-25; their cause notes: `CLAUDE.md` in `D:\Claude Mods\_retired-mods\`).
 - Credits are required for every fix (Expand, 2026-12-17). Authors still unknown: grenade lines, stuck phantoms.
 - Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX.
 
