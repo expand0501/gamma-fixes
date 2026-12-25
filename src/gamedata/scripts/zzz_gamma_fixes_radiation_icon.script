@@ -1,0 +1,17 @@
+-- Msv Above Radiation Icon: crash in the HUD update while the list of status icons has no radiation entry.
+local mod = gamma_fixes_core.get_module("msv_over_radiation_status_mcm")
+local status = mod and gamma_fixes_core.get_module("actor_status")
+if status and status.UIIndicators and status.UIIndicators.Update and status.indicators then
+	-- No functor: never shown. Only there during the update, so the real list stays as it is.
+	local HIDDEN = { index = 1, typ = "none" }
+	local update = status.UIIndicators.Update
+	function status.UIIndicators:Update(force)
+		local list = status.indicators
+		if list["Radiation"] then
+			return update(self, force)
+		end
+		list["Radiation"] = HIDDEN
+		update(self, force)
+		list["Radiation"] = nil
+	end
+end

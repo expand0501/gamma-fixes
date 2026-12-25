@@ -22,3 +22,29 @@ function on_game_start()
 	end
 	gamma_fixes_core.log("safe_bone_pos fix active (Useful Idiots)")
 end
+
+-- A companion's combat action can start in the moment its enemy is gone. Its enemy position was then empty: crash.
+-- Until there is an enemy again, the companion watches a point ten metres ahead.
+local function watch_ahead(action)
+	local enemy, npc = action.st.enemy, action.object
+	if enemy.pos then
+		return
+	end
+	local pos, dir = npc:position(), npc:direction()
+	enemy.pos = vector():set(pos.x + dir.x * 10, pos.y + 1.5, pos.z + dir.z * 10)
+	enemy.dir = vector():set(dir)
+	enemy.lookDir = vector():set(-dir.x, -dir.y, -dir.z)
+	enemy.dist = 10
+end
+
+for _, mode in ipairs({ "assault", "support", "guard", "snipe" }) do
+	local m = gamma_fixes_core.get_module("idiots_combat_" .. mode)
+	local class = m and m["action_combat_" .. mode]
+	local update = class and class.updateEnemy
+	if update then
+		class.updateEnemy = function(self, ...)
+			update(self, ...)
+			watch_ahead(self)
+		end
+	end
+end

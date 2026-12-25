@@ -68,6 +68,15 @@ Design and left-out rows: workspace `docs\2026-12-26-gamma-fixes-1.3.0-plan.md`.
   the fix off or breaks it: check them when the target updates.
 - `swamps`: without both escorts the Darkscape scene is skipped and the task goes on at stage 13.
 
+## Fixes added in 1.4.0 (same review, open findings 81-98)
+Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-fixes-1.4.0-plan.md`.
+- New scripts: `light_gem`, `new_tasks`, `radiation_icon`, `recycle_bin`, `inventory_bars`, `corpse_task`, `anomaly_artefacts`,
+  `urgent_orders`. Extended: `headgear` (outfit and backpack too), `damage_balancer` (Black Angel, Lucifer), `idiots`,
+  `action_wheel`, `soulslike`, `fetch`. New unlocalizers: `light_gem`, `new_tasks`, `recycle_bin`, `inventory_bars`, `corpse_task`.
+- `urgent_orders` brings a task back (gameplay), so it is not selected in the FOMOD; the live link loads it anyway.
+- Black Angel: the attacker is passed on as a small table with only `hit`, `bone_name` and `bone_position`; check it when
+  `momopate_pba_tweaks` uses more of the attacker.
+
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
@@ -90,5 +99,5 @@ Design and left-out rows: workspace `docs\2026-12-26-gamma-fixes-1.3.0-plan.md`.
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
-- 1.1.0, 1.2.0 and 1.3.0: not tested in game.
+- 1.1.0 to 1.4.0: not tested in game.
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).

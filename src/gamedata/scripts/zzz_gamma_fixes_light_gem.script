@@ -1,0 +1,22 @@
+-- Stealth Overhaul: when the HUD text under the light gem already exists without a gem, the script crashed on every
+-- frame. Removing that text makes the script build both again.
+-- gem is local there; configs\unlocalizers\gamma_fixes_light_gem.ltx makes it reachable.
+local STATIC = "mp_warm_up"
+
+local mod = gamma_fixes_core.get_module("light_gem_mcm")
+if mod and mod.light_gem then
+	local light_gem = mod.light_gem
+	local gem_built, reachable = false, true
+	mod.light_gem = function(...)
+		if gem_built or not reachable then
+			return light_gem(...)
+		end
+		local hud = get_hud()
+		if hud and hud:GetCustomStatic(STATIC) then
+			hud:RemoveCustomStatic(STATIC)
+		end
+		light_gem(...)
+		gem_built = rawget(mod, "gem") ~= nil
+		reachable = gem_built
+	end
+end

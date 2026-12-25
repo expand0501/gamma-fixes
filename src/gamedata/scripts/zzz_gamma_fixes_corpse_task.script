@@ -1,0 +1,45 @@
+-- Tasks "recover the item from the corpse": the corpse, its mutants and the item are remembered by id only. When the game
+-- has removed one of them, the id can belong to something else, which was then killed or deleted.
+-- M is local there; configs\unlocalizers\gamma_fixes_corpse_task.ltx makes it reachable.
+local tasks = gamma_fixes_core.get_module("tasks_recover_item_on_corpse")
+
+-- The task spawns its corpse and mutants without a squad and without a story id.
+local function spawned_by_task(id)
+	local se_obj = id and alife_object(id)
+	return se_obj and se_obj.group_id == 65535 and not get_object_story_id(id)
+end
+
+local function forget_foreign_item(task)
+	local id, sections = task.item_id, task.settings and task.settings.item_section
+	local se_obj = id and sections and alife_object(id)
+	if not se_obj then
+		return
+	end
+	for section in sections:gmatch("[^,%s]+") do
+		if section == se_obj:section_name() then
+			return
+		end
+	end
+	task.item_id = nil
+end
+
+if tasks and tasks.cleanup_recover_item_on_corpse then
+	for _, name in ipairs({ "kill_if_online", "kill_if_online_mutant", "release_item_if_exists" }) do
+		local original = tasks[name]
+		tasks[name] = function(id, ...)
+			if spawned_by_task(id) then
+				return original(id, ...)
+			end
+		end
+	end
+
+	local cleanup = tasks.cleanup_recover_item_on_corpse
+	tasks.cleanup_recover_item_on_corpse = function(a, b, c, ...)
+		local list = rawget(tasks, "M")
+		local task = list and c and list[c[1]]
+		if task then
+			forget_foreign_item(task)
+		end
+		return cleanup(a, b, c, ...)
+	end
+end

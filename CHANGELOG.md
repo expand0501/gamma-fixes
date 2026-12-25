@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 - 2026-12-26
+The last open findings of the base GAMMA review: eight new installer options, six options extended. Checked against the real GAMMA scripts outside the game; not tested in game.
+- New: light gem crash (Stealth Overhaul), Mirage, Baba Yaga and House of Horrors (New Tasks), HUD crash of Msv Above Radiation Icon, Zone Recycle Bin timers, item used up under the mouse (inventory stats bars).
+- New: tasks for an item from a corpse and the artefact cleanup of an emission no longer kill or delete objects that got an old number.
+- New, not selected by default: the task Urgent Orders (New Tasks) is given again every 5 days to Duty and Military.
+- Damage balancer (option extended): crash when Black Angel reflects a shot at an attacker without the bone that was hit; crash with an unloaded Lucifer.
+- Soulslike (option extended): lost artefacts are no longer deleted when the stash that holds them is opened.
+- Useful Idiots, FDDA Redone, Quick Action Wheel, fetch tasks (options extended): enemy gone at the start of a fight; item dropped before its animation; free scopes and second gun; gun without stored parts.
+
 ## 1.3.0 - 2026-12-26
 Rare crashes and save problems of base GAMMA: fifteen new installer options, three options extended. Checked against the real GAMMA scripts outside the game; not tested in game.
 - Better Upgrade Tooltips: crash at the mechanic. Personal Adjustable Waypoint: moving the waypoint could delete its new target.

@@ -10,15 +10,15 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **G.A.M.M.A. UI: faction prices error** — Removes the "faction_stocks" script error on every start. Prices stay as they were. Author: Expand.
 - **Hideout Furniture: radio "File not found"** — The placed radio reads only .ogg files. Author: Expand.
 - **Tasks Guide Spot: wrong map tooltip** — Guide NPC markers show the offer text, not unrelated PDA tips. Includes the blue map marker. Author: Expand (original Tasks Guide Spot by SaloEater).
-- **Tasks QoL Pack: "nil" in fetch tasks** — Fetch task descriptions name the giver, place and item. Author: Expand.
+- **Tasks QoL Pack: "nil" in fetch tasks** — Fetch task descriptions name the giver, place and item. No crash when you hand in a gun without stored parts. Author: Expand.
 - **Task turn-in dialog crash** — Prevents a crash when a task turn-in dialog has no NPC reply. Author: Dorn (D.O.G.M.A).
 - **Voiced Actor Refined: companion error** — No error when a companion squad has no valid commander. Author: Dorn (D.O.G.M.A).
 - **Autolooter: leftovers after first key press** — The Autolooter waits for disassembled parts before taking everything. Author: Expand.
 - **Weapon Cover Tilt: jiggle during animations** — No weapon jiggle and rattle near walls during ammo check and similar animations. Author: Expand.
 - **NPC grenade shouts: more than one line** — NPCs use all grenade voice lines, not always the first. Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed).
-- **Useful Idiots: level transition error** — safe_bone_pos never errors on level transitions. Author: lulnope.
-- **Actor Damage Balancer: Sandstone and Thistle** — No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. Author: Expand.
-- **Soulslike: crash at death and on load** — No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Author: Expand.
+- **Useful Idiots: level transition error** — safe_bone_pos never errors on level transitions. No crash when a companion's enemy is gone at the moment the companion starts to fight. Author: lulnope.
+- **Actor Damage Balancer: Sandstone and Thistle** — No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded. Author: Expand.
+- **Soulslike: crash at death and on load** — No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them. Author: Expand.
 - **Artefact interception tasks: crash on accept** — If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game. Author: Expand.
 - **Stripping a jammed weapon: crash** — No crash when the Autolooter or Dot Marks strips a jammed weapon. Author: Expand.
 - **Hideout Furniture Expansion: big stove loses items** — Picking up the big stove moves everything stored in it to your inventory. Items lost earlier do not come back. Author: Expand.
@@ -43,14 +43,22 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Powered Exos: crash without the exosuit** — No crash when you take the exosuit off right after starting its electric blast. Author: Expand.
 - **Shotgun dropped while unjamming** — No crash and no blocked reload when you drop a shotgun while clearing a jam. Author: Expand.
 - **Useful Idiots: companion keys and Unstick** — No crash when you use the waypoint keys with a selected companion, or Unstick before the first save. Author: Expand.
-- **FDDA Redone: helmet that is gone** — No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. Author: Expand.
+- **FDDA Redone: helmet that is gone** — No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. No crash when a helmet, outfit or backpack is dropped before its animation. Author: Expand.
 - **Body health: injuries lost after a long load** — Injuries stay when a load takes longer than a minute. Author: Expand.
-- **Quick Action Wheel: crash with fewer tabs** — No crash when you lower the number of tabs below the one in use. Author: Expand.
+- **Quick Action Wheel: crash with fewer tabs** — No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun. Author: Expand.
 - **MCM: crash in the search box** — Characters like [ ( % in the MCM search no longer crash the game. Author: Expand.
 - **Drop Disassemble On Press: items of others** — The drop key ignores items in a corpse or stash, which could crash the game. Author: Expand.
 - **New Player Experience: time stays stopped** — Time runs again when you load a save while a tutorial is open. Author: Expand.
 - **Nimble's upgrades: old gun checked** — Nimble checks only the gun you carry now. An old one could crash the game. Author: Expand.
 - **Detector after inspecting a pistol** — The detector comes back when you drop the pistol or change its scope while inspecting it. Author: Expand.
+- **Stealth Overhaul: light gem crash** — No crash when the light gem is missing from the HUD: it is built again. Author: Expand.
+- **New Tasks: Mirage, Baba Yaga, House of Horrors** — Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away. Author: Expand.
+- **Msv Above Radiation Icon: HUD crash** — No crash while the HUD has no radiation icon. Author: Expand.
+- **Zone Recycle Bin: crash after leaving** — No crash when a binned item or the portable bin is gone before it is deleted. Items you leave behind in the bin are deleted too. Author: Expand.
+- **Inventory stats bars: item used up** — No crash when you use up the item under the mouse with a hotkey and then press the key for full stats. Author: Expand.
+- **Item from a corpse tasks: wrong targets** — These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse. Author: Expand.
+- **Dynamic anomalies: deleted objects** — An emission no longer deletes objects that got the number of an old artefact. Author: Expand.
+- **New Tasks: Urgent Orders are given again** — Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks. Author: Expand.
 - **IntroScreenAddon: missing intro sound** — No "File not found" when the intro sounds are not installed. Author: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — The weapon is no longer raised and lowered at once with a detector out. Author: Expand.
 - **Stuck phantoms** — Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already. Removes a phantom when hit, or after it stays on top of you. Author: original author unknown (Phantoms_Fix_v3).
@@ -66,15 +74,15 @@ Bugs: open an issue with your `xray_*.log`.
 - **G.A.M.M.A. UI: faction prices error** — Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются. Автор: Expand.
 - **Hideout Furniture: radio "File not found"** — Радиоприёмник читает только файлы .ogg. Автор: Expand.
 - **Tasks Guide Spot: wrong map tooltip** — Метки проводников показывают текст предложения, а не посторонние сообщения КПК. С синей меткой на карте. Автор: Expand (original Tasks Guide Spot by SaloEater).
-- **Tasks QoL Pack: "nil" in fetch tasks** — В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil". Автор: Expand.
+- **Tasks QoL Pack: "nil" in fetch tasks** — В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil". Нет вылета при сдаче оружия, для которого не сохранены детали. Автор: Expand.
 - **Task turn-in dialog crash** — Предотвращает вылет, когда в диалоге сдачи задания у NPC нет ответа. Автор: Dorn (D.O.G.M.A).
 - **Voiced Actor Refined: companion error** — Нет ошибки, когда у отряда напарников нет командира. Автор: Dorn (D.O.G.M.A).
 - **Autolooter: leftovers after first key press** — Автолутер дожидается разобранных деталей и забирает всё с первого нажатия. Автор: Expand.
 - **Weapon Cover Tilt: jiggle during animations** — Оружие не дёргается и не гремит у стен во время проверки магазина и похожих анимаций. Автор: Expand.
 - **NPC grenade shouts: more than one line** — NPC используют все реплики о гранатах, а не только первую. Автор: original author unknown (NPCs_Grenade_Sound_Logic_Fixed).
-- **Useful Idiots: level transition error** — Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями. Автор: lulnope.
-- **Actor Damage Balancer: Sandstone and Thistle** — Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень». Автор: Expand.
-- **Soulslike: crash at death and on load** — Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его. Автор: Expand.
+- **Useful Idiots: level transition error** — Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями. Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой. Автор: lulnope.
+- **Actor Damage Balancer: Sandstone and Thistle** — Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень». Нет вылета, когда «Черный ангел» отражает выстрел в мутанта или вертолёт и когда «Люцифер» не загружен. Автор: Expand.
+- **Soulslike: crash at death and on load** — Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его. Потерянные артефакты больше не удаляются, когда вы открываете тайник с ними. Автор: Expand.
 - **Artefact interception tasks: crash on accept** — Если переносчика артефакта уже нет, задание выбирает другого. Если выбрать некого, задание проваливается, а игра не вылетает. Автор: Expand.
 - **Stripping a jammed weapon: crash** — Нет вылета, когда автолутер или Dot Marks разбирает заклинившее оружие. Автор: Expand.
 - **Hideout Furniture Expansion: big stove loses items** — Когда вы поднимаете большую плиту, всё её содержимое переходит в ваш инвентарь. Потерянные раньше вещи не вернутся. Автор: Expand.
@@ -99,14 +107,22 @@ Bugs: open an issue with your `xray_*.log`.
 - **Powered Exos: crash without the exosuit** — Нет вылета, если снять экзоскелет сразу после запуска электрического разряда. Автор: Expand.
 - **Shotgun dropped while unjamming** — Нет вылета и блокировки перезарядки, если выбросить дробовик во время устранения клина. Автор: Expand.
 - **Useful Idiots: companion keys and Unstick** — Нет вылета при использовании клавиш маршрута с выбранным напарником и кнопки Unstick до первого сохранения. Автор: Expand.
-- **FDDA Redone: helmet that is gone** — Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей. Автор: Expand.
+- **FDDA Redone: helmet that is gone** — Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей. Нет вылета, если шлем, костюм или рюкзак выброшен до начала анимации. Автор: Expand.
 - **Body health: injuries lost after a long load** — Травмы сохраняются, даже если загрузка длится больше минуты. Автор: Expand.
-- **Quick Action Wheel: crash with fewer tabs** — Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Автор: Expand.
+- **Quick Action Wheel: crash with fewer tabs** — Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Смена прицела через колесо больше не даёт лишних прицелов и второго оружия. Автор: Expand.
 - **MCM: crash in the search box** — Символы вроде [ ( % в поиске MCM больше не вызывают вылет. Автор: Expand.
 - **Drop Disassemble On Press: items of others** — Клавиша выбрасывания не действует на вещи в трупе или тайнике: это могло вызвать вылет. Автор: Expand.
 - **New Player Experience: time stays stopped** — Время снова идёт, если загрузить сохранение при открытой подсказке. Автор: Expand.
 - **Nimble's upgrades: old gun checked** — Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет. Автор: Expand.
 - **Detector after inspecting a pistol** — Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел. Автор: Expand.
+- **Stealth Overhaul: light gem crash** — Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново. Автор: Expand.
+- **New Tasks: Mirage, Baba Yaga, House of Horrors** — Mirage и Baba Yaga больше не переносят вас в неверное место, если вы ушли на другую локацию: задания ждут вашего возвращения. Нет вылета в House of Horrors, если зомби погиб, пока вы далеко. Автор: Expand.
+- **Msv Above Radiation Icon: HUD crash** — Нет вылета, пока на экране нет значка радиации. Автор: Expand.
+- **Zone Recycle Bin: crash after leaving** — Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы ушли от корзины. Автор: Expand.
+- **Inventory stats bars: item used up** — Нет вылета, если израсходовать предмет под курсором горячей клавишей, а затем нажать клавишу полных характеристик. Автор: Expand.
+- **Item from a corpse tasks: wrong targets** — Эти задания больше не убивают и не удаляют других NPC, мутантов и предметы, если игра уже убрала нужный труп. Автор: Expand.
+- **Dynamic anomalies: deleted objects** — Выброс больше не удаляет объекты, получившие номер старого артефакта. Автор: Expand.
+- **New Tasks: Urgent Orders are given again** — По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks. Автор: Expand.
 - **IntroScreenAddon: missing intro sound** — Нет ошибки "File not found", если звуки интро не установлены. Автор: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — Оружие больше не поднимается и опускается одновременно с детектором в руках. Автор: Expand.
 - **Stuck phantoms** — Включайте, только если у вас действительно застревают фантомы: в новых версиях движка это, скорее всего, уже исправлено. Убирает фантома при попадании или если он застрял вплотную к вам. Автор: original author unknown (Phantoms_Fix_v3).

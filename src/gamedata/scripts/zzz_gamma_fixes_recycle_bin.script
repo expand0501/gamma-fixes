@@ -1,0 +1,68 @@
+-- Zone Recycle Bin: its timers kept game objects. An item or a portable bin that was gone by then crashed the game, and
+-- the cleanup of the portable bin never ended.
+-- CreateTimeEvent is local there; configs\unlocalizers\gamma_fixes_recycle_bin.ltx makes it reachable.
+local core = gamma_fixes_core
+
+local function same_object(se_obj, section)
+	return se_obj and se_obj:section_name() == section
+end
+
+local function fix_timers(m)
+	local create = m.CreateTimeEvent
+	local take_from_box = m.actor_on_item_take_from_box
+	local box_id, box_section
+
+	m.actor_on_item_take_from_box = function(box, ...)
+		box_id, box_section = box and box:id(), box and box:section()
+		take_from_box(box, ...)
+		box_id, box_section = nil, nil
+	end
+
+	local function remove_box_once(id, section)
+		return function()
+			local se_obj = alife_object(id)
+			if same_object(se_obj, section) then
+				alife_release(se_obj)
+			end
+			return true
+		end
+	end
+
+	-- An item that is not loaded any more is deleted without its game object.
+	local function delete_item_later(f, id, section)
+		return function(_, trash_id)
+			local obj = level.object_by_id(id)
+			if obj and obj:section() == section then
+				return f(obj, trash_id)
+			end
+			if m.trash_by_trash_id[trash_id] then
+				local se_obj = alife_object(id)
+				if same_object(se_obj, section) and se_obj.parent_id ~= AC_ID then
+					alife_release(se_obj)
+				end
+				m.clear_trash_record(trash_id)
+			end
+			return true
+		end
+	end
+
+	m.CreateTimeEvent = function(event, action, delay, f, ...)
+		if event == "remove_virtual_stash" and box_id then
+			f = remove_box_once(box_id, box_section)
+		elseif event == "trashcan_item_deletion" then
+			local obj = ...
+			f = delete_item_later(f, obj:id(), obj:section())
+			return create(event, action, delay, f, false, select(2, ...))
+		end
+		return create(event, action, delay, f, ...)
+	end
+end
+
+local bin = core.get_module("item_trashcan")
+if bin and bin.actor_on_item_take_from_box and bin.clear_trash_record then
+	if rawget(bin, "CreateTimeEvent") then
+		fix_timers(bin)
+	else
+		core.log("item_trashcan.CreateTimeEvent not reachable, fix skipped")
+	end
+end

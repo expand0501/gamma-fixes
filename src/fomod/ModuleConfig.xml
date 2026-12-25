@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.3.0</moduleName>
+  <moduleName>GAMMA Fixes 1.4.0</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -35,7 +35,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name='Tasks QoL Pack: "nil" in fetch tasks'>
-              <description>Fetch task descriptions name the giver, place and item.&#10;Author: Expand&#10;&#10;В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil".&#10;Автор: Expand</description>
+              <description>Fetch task descriptions name the giver, place and item. No crash when you hand in a gun without stored parts.&#10;Author: Expand&#10;&#10;В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil". Нет вылета при сдаче оружия, для которого не сохранены детали.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_fetch.script" destination="gamedata\scripts\zzz_gamma_fixes_fetch.script" />
               </files>
@@ -77,14 +77,14 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Useful Idiots: level transition error">
-              <description>safe_bone_pos never errors on level transitions.&#10;Author: lulnope&#10;&#10;Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями.&#10;Автор: lulnope</description>
+              <description>safe_bone_pos never errors on level transitions. No crash when a companion's enemy is gone at the moment the companion starts to fight.&#10;Author: lulnope&#10;&#10;Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями. Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой.&#10;Автор: lulnope</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Actor Damage Balancer: Sandstone and Thistle">
-              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects.&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень».&#10;Автор: Expand</description>
+              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded.&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень». Нет вылета, когда «Черный ангел» отражает выстрел в мутанта или вертолёт и когда «Люцифер» не загружен.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" destination="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" />
@@ -92,7 +92,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Soulslike: crash at death and on load">
-              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn.&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его.&#10;Автор: Expand</description>
+              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them.&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его. Потерянные артефакты больше не удаляются, когда вы открываете тайник с ними.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_soulslike.script" destination="gamedata\scripts\zzz_gamma_fixes_soulslike.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" />
@@ -277,7 +277,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="FDDA Redone: helmet that is gone">
-              <description>No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey.&#10;Author: Expand&#10;&#10;Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей.&#10;Автор: Expand</description>
+              <description>No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. No crash when a helmet, outfit or backpack is dropped before its animation.&#10;Author: Expand&#10;&#10;Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей. Нет вылета, если шлем, костюм или рюкзак выброшен до начала анимации.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_headgear.script" destination="gamedata\scripts\zzz_gamma_fixes_headgear.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" />
@@ -292,7 +292,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Quick Action Wheel: crash with fewer tabs">
-              <description>No crash when you lower the number of tabs below the one in use.&#10;Author: Expand&#10;&#10;Нет вылета, если уменьшить число вкладок, когда открыта одна из последних.&#10;Автор: Expand</description>
+              <description>No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun.&#10;Author: Expand&#10;&#10;Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Смена прицела через колесо больше не даёт лишних прицелов и второго оружия.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" destination="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" />
               </files>
@@ -333,6 +333,67 @@
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Stealth Overhaul: light gem crash">
+              <description>No crash when the light gem is missing from the HUD: it is built again.&#10;Author: Expand&#10;&#10;Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_light_gem.script" destination="gamedata\scripts\zzz_gamma_fixes_light_gem.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="New Tasks: Mirage, Baba Yaga, House of Horrors">
+              <description>Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away.&#10;Author: Expand&#10;&#10;Mirage и Baba Yaga больше не переносят вас в неверное место, если вы ушли на другую локацию: задания ждут вашего возвращения. Нет вылета в House of Horrors, если зомби погиб, пока вы далеко.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_new_tasks.script" destination="gamedata\scripts\zzz_gamma_fixes_new_tasks.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_new_tasks.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_new_tasks.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Msv Above Radiation Icon: HUD crash">
+              <description>No crash while the HUD has no radiation icon.&#10;Author: Expand&#10;&#10;Нет вылета, пока на экране нет значка радиации.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" destination="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Zone Recycle Bin: crash after leaving">
+              <description>No crash when a binned item or the portable bin is gone before it is deleted. Items you leave behind in the bin are deleted too.&#10;Author: Expand&#10;&#10;Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы ушли от корзины.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" destination="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Inventory stats bars: item used up">
+              <description>No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.&#10;Author: Expand&#10;&#10;Нет вылета, если израсходовать предмет под курсором горячей клавишей, а затем нажать клавишу полных характеристик.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" destination="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Item from a corpse tasks: wrong targets">
+              <description>These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse.&#10;Author: Expand&#10;&#10;Эти задания больше не убивают и не удаляют других NPC, мутантов и предметы, если игра уже убрала нужный труп.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_corpse_task.script" destination="gamedata\scripts\zzz_gamma_fixes_corpse_task.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_corpse_task.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_corpse_task.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Dynamic anomalies: deleted objects">
+              <description>An emission no longer deletes objects that got the number of an old artefact.&#10;Author: Expand&#10;&#10;Выброс больше не удаляет объекты, получившие номер старого артефакта.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_anomaly_artefacts.script" destination="gamedata\scripts\zzz_gamma_fixes_anomaly_artefacts.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="New Tasks: Urgent Orders are given again">
+              <description>Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks.&#10;Author: Expand&#10;&#10;По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" destination="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" />
+              </files>
+              <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
           </plugins>
         </group>

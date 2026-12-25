@@ -1,0 +1,17 @@
+-- Dynamic anomalies: artefacts to remove at the next emission are remembered by id. An id that belongs to something else
+-- by then is only forgotten.
+local anomalies = gamma_fixes_core.get_module("drx_da_main")
+if anomalies and anomalies.clean_artefacts_on_level then
+	local clean = anomalies.clean_artefacts_on_level
+	anomalies.clean_artefacts_on_level = function(level_name, ...)
+		local data = anomalies.updated_anomaly_levels
+		local entry = data and data[level_name or level.name()]
+		for id, section in pairs(entry and entry.artefacts or {}) do
+			local se_obj = alife_object(id)
+			if se_obj and se_obj:section_name() ~= section then
+				entry.artefacts[id] = nil
+			end
+		end
+		return clean(level_name, ...)
+	end
+end

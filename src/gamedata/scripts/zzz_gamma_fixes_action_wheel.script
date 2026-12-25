@@ -1,4 +1,6 @@
--- Quick Action Wheel: with fewer tabs than the one in use, opening the wheel crashed.
+-- Quick Action Wheel: a crash and a scope swap that gave items for free.
+
+-- With fewer tabs than the one in use, opening the wheel crashed.
 local wheel = gamma_fixes_core.get_module("haru_quick_action_wheel_mcm")
 local manager = wheel and wheel.TabManager
 if manager and manager.SetTabCount and manager.load_state then
@@ -9,6 +11,36 @@ if manager and manager.SetTabCount and manager.load_state then
 			if not self.tabs[self.current_tab] then
 				self.current_tab = 1
 			end
+		end
+	end
+end
+
+-- Scope swap on guns that change their section with the scope: the scope was handed out before the wheel knew whether
+-- such a gun exists (free scopes), and a gun with another kind of section gave a second gun. Now nothing happens then.
+local function can_swap(obj, wpn)
+	local cast = wpn:cast_Weapon()
+	if not cast or cast:GetScopeName() then
+		return true
+	end
+	local section = wpn:section()
+	local parent = ini_sys:r_string_ex(section, "parent_section")
+	if not (parent and ini_sys:section_exist(parent .. "_" .. obj:section())) then
+		return false
+	end
+	if section == parent then
+		return true
+	end
+	-- The wheel gives the player whatever is left of the section name.
+	local rest = section:gsub(parent .. "_", "")
+	return not ini_sys:section_exist(rest) or IsItem("scope", rest)
+end
+
+local scope_option = wheel and wheel.QScopeWheelOption
+if scope_option and scope_option.Attach then
+	local attach = scope_option.Attach
+	scope_option.Attach = function(self, obj, wpn)
+		if can_swap(obj, wpn) then
+			return attach(self, obj, wpn)
 		end
 	end
 end

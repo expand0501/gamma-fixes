@@ -60,3 +60,20 @@ function on_game_start()
 		log("fetch task description fix active (tasks_fetch)")
 	end
 end
+
+-- Fetch tasks for weapons rate a gun by its parts and crashed on a gun without stored parts. Such a gun now counts with
+-- its own condition.
+local function weapon_parts(id, name, key, ...)
+	local value = se_load_var(id, name, key, ...)
+	if key ~= "parts" then
+		return value
+	end
+	for part in pairs(value or {}) do
+		if string.find(part, "prt_w_") then
+			return value
+		end
+	end
+	local obj = level.object_by_id(id)
+	return { prt_w_gamma_fixes = (obj and obj:condition() or 1) * 100 }
+end
+gamma_fixes_core.shadow_in_module("tasks_fetch", "se_load_var", weapon_parts)

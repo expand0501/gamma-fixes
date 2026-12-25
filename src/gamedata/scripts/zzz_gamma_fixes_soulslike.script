@@ -1,5 +1,5 @@
--- Soulslike Gamemode (Jabbers): crash on load while a hidden stash waits to be recovered, crash at death, and two faults
--- of the hardcore saves. Three of the functions are local there; configs\unlocalizers\gamma_fixes_soulslike.ltx makes them reachable.
+-- Soulslike Gamemode (Jabbers): crash on load while a hidden stash waits to be recovered, crash at death, two faults of
+-- the hardcore saves, and artefacts lost with the hidden stash. Four of the functions are local there; configs\unlocalizers\gamma_fixes_soulslike.ltx makes them reachable.
 local core = gamma_fixes_core
 
 -- Same work as the loop in soulslike.on_game_load, which fails on se_obj.section (server objects have no such field).
@@ -127,10 +127,46 @@ function on_game_start()
 	end
 end
 
+-- "Perk Artefacts, fewer artefacts in stashes" deletes most ordinary artefacts of a stash when it is first opened. When
+-- Soulslike moves the player's lost items into that stash in the same moment, theirs were deleted too.
+local own_items = {}
+
+local function note_own_items(box)
+	local stashes = box and main.get_soulslike_state().hidden_stashes
+	local entry = stashes and stashes[box:id()]
+	local stash = entry and entry.stash_id and level.object_by_id(entry.stash_id)
+	if stash then
+		own_items = {}
+		stash:iterate_inventory_box(function(_, item)
+			own_items[item:id()] = true
+		end)
+	end
+end
+
+local function fix_lost_artefacts(m)
+	local on_use = rawget(m, "physic_object_on_use_callback")
+	if not on_use then
+		core.log("soulslike.physic_object_on_use_callback not reachable, fix skipped")
+		return
+	end
+	local shadowed = core.shadow_in_module("zz_treasure_manager_pba_less_artys", "alife_release_id", function(id, ...)
+		if not own_items[id] then
+			return alife_release_id(id, ...)
+		end
+	end)
+	if shadowed then
+		m.physic_object_on_use_callback = function(box, ...)
+			note_own_items(box)
+			return on_use(box, ...)
+		end
+	end
+end
+
 local factory = core.get_module("soulslike_scenario_logic_factory")
 if main and factory then
 	fix_load(main)
 	fix_death(factory)
 	fix_refused_save(main)
 	fix_respawn_save(main)
+	fix_lost_artefacts(main)
 end

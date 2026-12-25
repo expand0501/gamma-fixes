@@ -1,0 +1,43 @@
+-- New Tasks: three quests that go wrong when the player is not where the script expects.
+local core = gamma_fixes_core
+
+-- Mirage and Baba Yaga move the player back when they are too far from the scene, also on another map, where the
+-- coordinates lead nowhere. There the quest now waits until the player is back.
+local function wait_on_other_maps(script, functor, level_key, first, last)
+	local status = core.get_module(script) and task_status_functor[functor]
+	if not status then
+		return
+	end
+	task_status_functor[functor] = function(tsk, ...)
+		local stage = tsk and tsk.stage
+		if stage and stage >= first and stage <= last and not nta_utils.actor_on_level(nta_utils.levels[level_key]) then
+			return
+		end
+		return status(tsk, ...)
+	end
+end
+
+wait_on_other_maps("tasks_mirage", "mirage_task_status_functor", "zaton", 1, 6)
+wait_on_other_maps("tasks_baba_yaga", "baba_yaga_task_status_functor", "garbage", 1, 2)
+
+-- House of Horrors removes a board with an effect once the zombie is dead, and crashed when the board was not loaded.
+-- state is local there; configs\unlocalizers\gamma_fixes_new_tasks.ltx makes it reachable.
+local HORRORS = "house_of_horrors_task_status_functor"
+local horrors = core.get_module("tasks_house_of_horrors")
+local horrors_status = horrors and task_status_functor[HORRORS]
+if horrors_status then
+	task_status_functor[HORRORS] = function(tsk, ...)
+		local state = rawget(horrors, "state")
+		if state and db.actor and tsk and tsk.stage == 2 and not (state.zombie_id and alife_object(state.zombie_id)) then
+			local board_id = state.board_id
+			if not (board_id and level.object_by_id(board_id)) then
+				if board_id and alife_object(board_id) then
+					safe_release_manager.release({ id = board_id })
+				end
+				tsk.stage = 3
+				return
+			end
+		end
+		return horrors_status(tsk, ...)
+	end
+end

@@ -1,4 +1,4 @@
-GAMMA Fixes 1.3.0 by Expand
+GAMMA Fixes 1.4.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
@@ -15,7 +15,7 @@ Fixes for base G.A.M.M.A.:
    Guide NPC markers show the offer text, not unrelated PDA tips. Includes the blue map marker.
    Author: Expand (original Tasks Guide Spot by SaloEater)
 4. Tasks QoL Pack: "nil" in fetch tasks
-   Fetch task descriptions name the giver, place and item.
+   Fetch task descriptions name the giver, place and item. No crash when you hand in a gun without stored parts.
    Author: Expand
 5. Task turn-in dialog crash
    Prevents a crash when a task turn-in dialog has no NPC reply.
@@ -33,13 +33,13 @@ Fixes for base G.A.M.M.A.:
    NPCs use all grenade voice lines, not always the first.
    Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)
 10. Useful Idiots: level transition error
-   safe_bone_pos never errors on level transitions.
+   safe_bone_pos never errors on level transitions. No crash when a companion's enemy is gone at the moment the companion starts to fight.
    Author: lulnope
 11. Actor Damage Balancer: Sandstone and Thistle
-   No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects.
+   No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded.
    Author: Expand
 12. Soulslike: crash at death and on load
-   No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn.
+   No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them.
    Author: Expand
 13. Artefact interception tasks: crash on accept
    If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game.
@@ -114,13 +114,13 @@ Fixes for base G.A.M.M.A.:
    No crash when you use the waypoint keys with a selected companion, or Unstick before the first save.
    Author: Expand
 37. FDDA Redone: helmet that is gone
-   No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey.
+   No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. No crash when a helmet, outfit or backpack is dropped before its animation.
    Author: Expand
 38. Body health: injuries lost after a long load
    Injuries stay when a load takes longer than a minute.
    Author: Expand
 39. Quick Action Wheel: crash with fewer tabs
-   No crash when you lower the number of tabs below the one in use.
+   No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun.
    Author: Expand
 40. MCM: crash in the search box
    Characters like [ ( % in the MCM search no longer crash the game.
@@ -136,6 +136,30 @@ Fixes for base G.A.M.M.A.:
    Author: Expand
 44. Detector after inspecting a pistol
    The detector comes back when you drop the pistol or change its scope while inspecting it.
+   Author: Expand
+45. Stealth Overhaul: light gem crash
+   No crash when the light gem is missing from the HUD: it is built again.
+   Author: Expand
+46. New Tasks: Mirage, Baba Yaga, House of Horrors
+   Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away.
+   Author: Expand
+47. Msv Above Radiation Icon: HUD crash
+   No crash while the HUD has no radiation icon.
+   Author: Expand
+48. Zone Recycle Bin: crash after leaving
+   No crash when a binned item or the portable bin is gone before it is deleted. Items you leave behind in the bin are deleted too.
+   Author: Expand
+49. Inventory stats bars: item used up
+   No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.
+   Author: Expand
+50. Item from a corpse tasks: wrong targets
+   These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse.
+   Author: Expand
+51. Dynamic anomalies: deleted objects
+   An emission no longer deletes objects that got the number of an old artefact.
+   Author: Expand
+52. New Tasks: Urgent Orders are given again
+   Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks.
    Author: Expand
 
 Fixes for extra mods:
@@ -158,6 +182,7 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
+1.4.0 - eight new options for base G.A.M.M.A.: more crashes and wrongly deleted objects. More fixes for Black Angel, Lucifer, Soulslike, Useful Idiots, FDDA Redone, the action wheel and fetch tasks.
 1.3.0 - fifteen new options for base G.A.M.M.A.: rare crashes and save problems. More fixes for Soulslike, Thistle, Tapeworm and Milspec PDA.
 1.2.0 - ten new options for base G.A.M.M.A.: cancelled tasks, missing rewards, Tank supply and more.
 1.1.0 - nine new options for base G.A.M.M.A.: crashes, broken saves, lost items, rank gain.

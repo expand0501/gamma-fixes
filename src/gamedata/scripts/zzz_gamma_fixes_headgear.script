@@ -1,4 +1,4 @@
--- FDDA Redone, helmets: two uses of a helmet that is gone.
+-- FDDA Redone: uses of a helmet, outfit or backpack that is gone.
 local core = gamma_fixes_core
 
 -- Disassembled between the double-click and the queued animation.
@@ -52,4 +52,29 @@ end
 local hotkey = core.get_module("liz_fdda_redone_headgear_animations_hotkey")
 if hotkey and hotkey.toggle_helmet and hotkey.actor_on_first_update and hotkey.set_last_helmet and hotkey.on_save_state then
 	fix_hotkey(hotkey)
+end
+
+-- Helmet, outfit or backpack dropped (drop key) while its animation is queued: moving an item that the player does not
+-- carry crashes the game.
+for _, name in ipairs({ "liz_fdda_redone_headgear_animations", "liz_fdda_redone_outfit", "liz_fdda_redone_backpack_equip" }) do
+	local m = core.get_module(name)
+	local ta_move_item = m and m.ta_move_item
+	if ta_move_item then
+		m.ta_move_item = function(...)
+			local action = ta_move_item(...)
+			-- Helmets and outfits move when the action starts, backpacks when it runs.
+			local step = action.enter and "enter" or "execute"
+			local move = action[step]
+			action[step] = function(self, ...)
+				local obj = level.object_by_id(self.obj_id)
+				local owner = obj and obj:parent()
+				if obj and not (owner and owner:id() == AC_ID) then
+					zzzz_liz_fdda_redone_ui_inventory.Set_Item_in_Use(self.obj_id, false)
+					return step == "execute" and lam2.states.success or nil
+				end
+				return move(self, ...)
+			end
+			return action
+		end
+	end
 end

@@ -1,0 +1,11 @@
+-- New Tasks, Urgent Orders: the check "five days since the last order" converted the date twice, so it never came true.
+local utils = gamma_fixes_core.get_module("nta_utils")
+if utils and utils.seconds_passed_from_date then
+	local seconds_passed = utils.seconds_passed_from_date
+	utils.seconds_passed_from_date = function(date)
+		if type(date) == "userdata" then
+			return tonumber(game.get_game_time():diffSec(date))
+		end
+		return seconds_passed(date)
+	end
+end

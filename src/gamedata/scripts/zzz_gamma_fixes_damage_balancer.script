@@ -86,6 +86,51 @@ local function fix_tapeworm_timer()
 	end
 end
 
+-- Black Angel looks up the player's hit bone on the attacker. An attacker without that bone (many mutants, helicopters)
+-- gives no name, and asking for the position of a nameless bone crashes the game.
+local function fix_black_angel()
+	local on_hit = perk_based_artefacts.artefact_on_hit_functions
+	local reflect = on_hit.af_black_angel
+	if not reflect then
+		return
+	end
+	on_hit.af_black_angel = function(actor, count, ids, names, obj, amount, who, ...)
+		local attacker = who and {
+			hit = function(_, s_hit) who:hit(s_hit) end,
+			bone_name = function(_, bone) return bone and who:bone_name(bone) end,
+			bone_position = function(_, bone)
+				return bone and who:bone_position(bone) or vector():set(who:position())
+			end
+		}
+		return reflect(actor, count, ids, names, obj, amount, attacker, ...)
+	end
+end
+
+-- Lucifer that is not loaded (put away, player gone): only its remembered condition changes.
+local function fix_lucifer()
+	local on_update = perk_based_artefacts.artefact_on_update_functions
+	local props = perk_based_artefacts.artefact_props.af_lucifer
+	local update, set_condition = on_update and on_update.af_lucifer, props and props.set_condition
+	if not (update and set_condition) then
+		return
+	end
+	on_update.af_lucifer = function(actor, count, ids, ...)
+		if ids[1] and not level.object_by_id(ids[1]) then
+			return
+		end
+		return update(actor, count, ids, ...)
+	end
+	props.set_condition = function(self, amount, id)
+		local lucifer = self:check_lucifer()
+		id = id or lucifer and lucifer.ids[1]
+		if lucifer and id and not level.object_by_id(id) then
+			self.condition = math.min(amount, 1)
+			return self.condition
+		end
+		return set_condition(self, amount, id)
+	end
+end
+
 local tweaks = core.get_module("momopate_pba_tweaks")
 if tweaks then
 	fix_sandstone(tweaks)
@@ -94,4 +139,6 @@ if tweaks then
 end
 if core.get_module("perk_based_artefacts") then
 	fix_tapeworm_timer()
+	fix_black_angel()
+	fix_lucifer()
 end

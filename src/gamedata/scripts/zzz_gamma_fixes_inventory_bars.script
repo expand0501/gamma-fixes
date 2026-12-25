@@ -1,0 +1,23 @@
+-- Better Stats Bars: the item under the mouse can be used up by a hotkey while the inventory is open. The key for the
+-- full stats then used an object that is gone.
+-- hovered_obj is local there; configs\unlocalizers\gamma_fixes_inventory_bars.ltx makes it reachable.
+local bars = gamma_fixes_core.get_module("zz_ui_inventory_better_stats_bars")
+if bars and bars.display_artefact_bonuses and bars.update_gui then
+	local display, update_gui = bars.display_artefact_bonuses, bars.update_gui
+	local id, section
+
+	bars.display_artefact_bonuses = function(obj, ...)
+		id, section = obj and obj:id(), obj and obj:section()
+		return display(obj, ...)
+	end
+
+	bars.update_gui = function(...)
+		if rawget(bars, "hovered_obj") then
+			local obj = id and level.object_by_id(id)
+			if not (obj and obj:section() == section) then
+				bars.hovered_obj = nil
+			end
+		end
+		return update_gui(...)
+	end
+end
