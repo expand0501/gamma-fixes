@@ -1,0 +1,105 @@
+; GAMMA Fixes by Expand: cleanup for tasks cancelled with their giver. These tasks clean up only when they fail or are
+; completed, so a cancelled one was stuck, failed at once when taken again, or was never offered again.
+; Each line is the cleanup of the task's own on_fail, without its goodwill loss and message.
+
+; New Tasks - iTheon
+![esc_m_trader_task_new_tasks_addon_dead_night]
+on_cancel = %=dead_night_cleanup() -dead_night_started%
+![mil_smart_terrain_7_7_freedom_leader_stalker_task_skyfall]
+on_cancel = %=skyfall_cleanup() -skyfall_started%
+![bar_dolg_general_petrenko_stalker_task_hold_the_ground]
+on_cancel = %=gamma_fixes_stop_defence(tasks_hold_the_ground) -hold_the_ground_started%
+![cit_killers_merc_trader_stalker_task_no_step_back]
+on_cancel = %=gamma_fixes_stop_defence(tasks_no_step_back) -no_step_back_started%
+![yan_stalker_sakharov_task_brain_game]
+on_cancel = %-yan_stalker_sakharov_task_brain_game_started%
+![zat_a2_stalker_barmen_task_mirage]
+on_cancel = %-zat_a2_stalker_barmen_task_mirage_started%
+![jup_b220_trapper_task_big_game]
+on_cancel = %-jup_b220_trapper_task_big_game_started%
+![agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_enforce_embargo]
+on_cancel = %-agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_enforce_embargo_started =intercept_artifact_cleanup(agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_enforce_embargo)%
+![esc_m_trader_task_cold_blooded_betrayal]
+on_cancel = %-esc_m_trader_task_cold_blooded_betrayal_started =intercept_artifact_cleanup(esc_m_trader_task_cold_blooded_betrayal)%
+![val_smart_terrain_7_4_bandit_trader_stalker_task_shakedown]
+on_cancel = %-val_smart_terrain_7_4_bandit_trader_stalker_task_shakedown_started =intercept_artifact_cleanup(val_smart_terrain_7_4_bandit_trader_stalker_task_shakedown)%
+![yan_stalker_sakharov_task_stolen_specimen]
+on_cancel = %-yan_stalker_sakharov_task_stolen_specimen_started =intercept_artifact_cleanup(yan_stalker_sakharov_task_stolen_specimen)%
+![trader_pri_a15_mlr_task_blood_stained_coin]
+on_cancel = %-trader_pri_a15_mlr_task_blood_stained_coin_started =intercept_artifact_cleanup(trader_pri_a15_mlr_task_blood_stained_coin)%
+![jup_a6_stalker_barmen_task_the_keepsake]
+on_cancel = %-jup_a6_stalker_barmen_task_the_keepsake_started =intercept_artifact_cleanup(jup_a6_stalker_barmen_task_the_keepsake)%
+![jup_a6_freedom_leader_task_freedom_intel_documents]
+on_cancel = %-jup_a6_freedom_leader_task_freedom_intel_documents_started =nta_stash_task_cleanup(jup_a6_freedom_leader_task_freedom_intel_documents)%
+![guid_zan_stalker_locman_task_pilots_pda]
+on_cancel = %-guid_zan_stalker_locman_task_pilots_pda_started =nta_stash_task_cleanup(guid_zan_stalker_locman_task_pilots_pda)%
+![merc_pri_grifon_mlr_task_monolith_plans]
+on_cancel = %-merc_pri_grifon_mlr_task_monolith_plans_started =nta_stash_task_cleanup(merc_pri_grifon_mlr_task_monolith_plans)%
+![bar_informator_mlr_task_the_living_fire]
+on_cancel = %-bar_informator_mlr_task_the_living_fire_started%
+![bar_visitors_barman_stalker_trader_task_baba_yaga]
+on_cancel = %-bar_visitors_barman_stalker_trader_task_baba_yaga_started%
+![mar_smart_terrain_base_stalker_leader_marsh_task_house_of_horrors]
+on_cancel = %-mar_smart_terrain_base_stalker_leader_marsh_task_house_of_horrors_started%
+![task_mystery_of_the_swamps]
+on_cancel = %-task_mystery_of_the_swamps_started%
+![simulation_task_gambling_with_life]
+on_cancel = %-simulation_task_gambling_with_life_started%
+![simulation_task_vengence_amplified]
+on_cancel = %-simulation_task_vengence_amplified_started%
+
+; Recover an item from a corpse
+![esc_m_trader_task_recover_item_on_corpse_agroprom]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_agroprom)%
+![esc_m_trader_task_recover_item_on_corpse_pol]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_pol)%
+![esc_m_trader_task_recover_item_on_corpse_garbage]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_garbage)%
+![esc_m_trader_task_recover_item_on_corpse_wt]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_wt)%
+![esc_m_trader_task_recover_item_on_corpse_aw]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_aw)%
+![esc_m_trader_task_recover_item_on_corpse_trucc]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:esc_m_trader_task_recover_item_on_corpse_trucc)%
+![bar_dolg_general_petrenko_stalker_task_rioc_agroprom]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:bar_dolg_general_petrenko_stalker_task_rioc_agroprom)%
+![bar_dolg_general_petrenko_stalker_task_rioc_pol]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:bar_dolg_general_petrenko_stalker_task_rioc_pol)%
+![bar_dolg_general_petrenko_stalker_task_rioc_garbage]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:bar_dolg_general_petrenko_stalker_task_rioc_garbage)%
+![bar_dolg_general_petrenko_stalker_task_rioc_wt]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:bar_dolg_general_petrenko_stalker_task_rioc_wt)%
+![bar_dolg_general_petrenko_stalker_task_rioc_trucc]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:bar_dolg_general_petrenko_stalker_task_rioc_trucc)%
+![yan_stalker_sakharov_task_rioc_agroprom]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_agroprom)%
+![yan_stalker_sakharov_task_rioc_pol]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_pol)%
+![yan_stalker_sakharov_task_rioc_garbage]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_garbage)%
+![yan_stalker_sakharov_task_rioc_wt]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_wt)%
+![yan_stalker_sakharov_task_rioc_trucc]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_trucc)%
+![yan_stalker_sakharov_task_rioc_aw]
+on_cancel = %=script(tasks_recover_item_on_corpse:cleanup_recover_item_on_corpse:yan_stalker_sakharov_task_rioc_aw)%
+
+; Deliveries
+![simulation_task_47]
+on_cancel = %=remove_delivery_item(simulation_task_47) -simulation_task_47_quest_item_received =pstor_reset(simulation_task_47)%
+![simulation_task_48]
+on_cancel = %=remove_delivery_item(simulation_task_48) -simulation_task_48_quest_item_received =pstor_reset(simulation_task_48)%
+![simulation_task_49]
+on_cancel = %=remove_delivery_item(simulation_task_49) -simulation_task_49_quest_item_received =pstor_reset(simulation_task_49)%
+
+; Fate of a lost squad
+![simulation_task_52]
+on_cancel = %=remove_quest_item(simulation_task_52) -simulation_task_52_dead_spawned -simulation_task_52_target_found -simulation_task_52_item_spawned =forget_dead_npcs(simulation_task_52) =pstor_reset(simulation_task_52)%
+
+; Pump station defence
+![mar_smart_terrain_base_stalker_leader_marsh_task_4]
+on_cancel = %=pump_station_defense_task_cleanup(fail) -pump_station_defense_task_smart_reserved%
+
+; Semenov, first task
+![yan_ecolog_semenov_task_1]
+on_cancel = %=remove_task_companion(yan_ecolog_semenov_squad) =pstor_reset(yan_ecolog_semenov_task_1_tissue_need) =pstor_reset(yan_ecolog_semenov_task_1_tissue_count) -yan_ecolog_semenov_task_1_started -yan_ecolog_semenov_task_1_completed =drx_sl_unregister_task_giver(yan_ecolog_semenov_task_1) =drx_sl_reset_stored_task(yan_ecolog_semenov_task_1)%

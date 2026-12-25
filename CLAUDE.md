@@ -47,6 +47,17 @@ Cause of each bug: workspace `docs\reviews\2026-12-26-base-gamma-serious-list.md
 - Rank: the double division by 4 in `game_statistics` stays (may be intended); only the fading is gone.
 - `artefact_kit` patches in `actor_on_first_update`, because Craft From Stashes replaces the window in its `on_game_start`.
 
+## Fixes added in 1.2.0 (same review, rows 14-27)
+Design: workspace `docs\2026-12-26-gamma-fixes-1.2.0-plan.md`.
+- Cancelled tasks: `configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx` (45 sections) is generated from the
+  tasks' own `on_fail` lines; script part `zzz_gamma_fixes_cancel` (pump station, fate task, `gamma_fixes_stop_defence`).
+  When a task mod changes its `on_fail`, compare the section.
+- `taskboard`: only info flags of a precondition are checked again; functions like `validate_measure_task` need a dialog.
+- `configs\plugins\mod_aysd_gamma_fixes.ltx`: reward tier 4. `barter_army.script`: name fixed by `AH_dialogs.xml`; the amounts
+  as army goodwill are Expand's choice (the original script was never found).
+- `safespawn`, `kill_markers`, `travel`, `furniture_battery`, `blackjack`.
+- `exo_tank`: registered from `exo_powers.on_game_start`, so it runs before `grok_actor_damage_balancer`.
+
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
@@ -69,5 +80,5 @@ Cause of each bug: workspace `docs\reviews\2026-12-26-base-gamma-serious-list.md
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
-- 1.1.0: not tested in game. Not covered yet: Better Upgrade Tooltips crash, Personal Adjustable Waypoint deletion (rows 5, 8).
+- 1.1.0 and 1.2.0: not tested in game. Not covered yet: Better Upgrade Tooltips crash, Personal Adjustable Waypoint deletion (rows 5, 8).
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).

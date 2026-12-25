@@ -1,0 +1,17 @@
+-- Hideout Furniture: a battery dragged on battery-powered furniture charged it and stayed in the backpack, while the
+-- furniture's old battery was added as well. The dragged one is removed here.
+-- Same conditions as placeable_furniture.on_item_drag_dropped, which does the rest.
+local function on_item_drag_dropped(battery, furniture, slot_from, slot_to)
+	if slot_from ~= EDDListType.iActorBag or not (slot_to == EDDListType.iActorBag or slot_to == EDDListType.iActorSlot) then
+		return
+	end
+	if battery:section() == "batteries_dead" and ini_sys:r_string_ex(furniture:section(), "fuel_section") == "batteries_dead" then
+		alife_release(battery)
+	end
+end
+
+function on_game_start()
+	if gamma_fixes_core.script_exists("placeable_furniture") then
+		RegisterScriptCallback("ActorMenu_on_item_drag_drop", on_item_drag_dropped)
+	end
+end

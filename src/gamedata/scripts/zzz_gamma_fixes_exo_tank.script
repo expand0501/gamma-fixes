@@ -1,0 +1,10 @@
+-- Powered Exos: the Tank supply slowed the player and used charge, but its hit handler was never registered.
+-- Registered from the script's own on_game_start: the damage balancer comes later and must see the reduced hit.
+local exo = gamma_fixes_core.get_module("exo_powers")
+if exo and exo.on_game_start and exo.actor_on_before_hit then
+	local on_game_start = exo.on_game_start
+	exo.on_game_start = function()
+		on_game_start()
+		RegisterScriptCallback("actor_on_before_hit", exo.actor_on_before_hit)
+	end
+end

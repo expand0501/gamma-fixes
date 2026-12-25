@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-26
+Ten new installer options for base GAMMA. Checked against the real GAMMA scripts outside the game; not tested in game.
+- Cancelled tasks: 45 tasks get the cleanup of a failed one, without the goodwill loss (New Tasks, corpse recovery, deliveries, fate of a squad, pump station, Semenov). The pump station defence finishes its old cleanup before a new start (also a rare load crash); the fate task can spawn its squad again in the same session.
+- PDA Taskboard refuses tasks that are active, finished or no longer available (active task, waiting time, info flags, dead giver).
+- Ashot and Yar pay after 7 or 8 trips; Kuznetsov's documents give army goodwill (script `barter_army` was missing).
+- SafeSpawn no longer keeps old NPC positions in the save.
+- Milspec PDA keeps kill marker texts when options are applied.
+- Fair Fast Travel gives the disguise option "stay time" back after a trip.
+- Hideout Furniture uses up a dragged battery; Black Jack takes a lost bet once.
+- Powered Exos: the Tank supply reduces damage as intended.
+
 ## 1.1.0 - 2026-12-26
 Nine new installer options for base GAMMA. Checked against the real GAMMA scripts outside the game; not tested in game.
 - Actor Damage Balancer: the Sandstone heal is no longer stored in the save (its function lost its variables there, so every load failed); Thistle no longer crashes on grenade hits and treats them like any other hit.

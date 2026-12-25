@@ -1,0 +1,70 @@
+-- Cancelled tasks: script part of configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx.
+-- The names used here are local there; configs\unlocalizers\gamma_fixes_cancel.ltx makes them reachable.
+local core = gamma_fixes_core
+
+-- Pump station defence. On the Marshes the cleanup waits for the next map, and a retake before that met the old state.
+local function fix_pump_station(m)
+	local cleanup, task_cleanup = m.cleanup, xr_effects.pump_station_defense_task_cleanup
+	local status = task_status_functor.gd_task_status_functor
+	if not (rawget(m, "M") and cleanup and task_cleanup and status) then
+		core.log("tasks_pump_station_defense not reachable, fix skipped")
+		return
+	end
+
+	-- Both cleanups expect tables that exist only after the task has started.
+	local function fill()
+		local data = m.M
+		data.marked = data.marked or {}
+		data.to_release_at_end = data.to_release_at_end or {}
+		data.guards = data.guards or {}
+	end
+
+	m.cleanup = function()
+		fill()
+		return cleanup()
+	end
+	xr_effects.pump_station_defense_task_cleanup = function(...)
+		fill()
+		return task_cleanup(...)
+	end
+	task_status_functor.gd_task_status_functor = function(tsk, task_id)
+		if tsk and tsk.stage == 0 and m.M.cleanup_on_new_map then
+			m.cleanup()
+		end
+		return status(tsk, task_id)
+	end
+end
+
+-- Fate task: "squad already spawned" was remembered until the next load, also for the next task.
+local function fix_fate(m)
+	local spawned, forget = rawget(m, "is_dead_spawned"), xr_effects.forget_dead_npcs
+	if not (spawned and forget) then
+		core.log("tasks_fate not reachable, fix skipped")
+		return
+	end
+	-- Called by the task when it is completed, failed or cancelled.
+	xr_effects.forget_dead_npcs = function(actor, npc, p)
+		forget(actor, npc, p)
+		if p and p[1] then
+			spawned[p[1]] = nil
+		end
+	end
+end
+
+-- Hold the Ground, No Step Back: each beaten squad calls the next one until the task counts as failed.
+function xr_effects.gamma_fixes_stop_defence(actor, npc, p)
+	local m = core.get_module(p[1])
+	local state = m and rawget(m, "state")
+	if state then
+		state.task_failed = true
+	end
+end
+
+local pump_station = core.get_module("tasks_pump_station_defense")
+if pump_station then
+	fix_pump_station(pump_station)
+end
+local fate = core.get_module("tasks_fate")
+if fate then
+	fix_fate(fate)
+end

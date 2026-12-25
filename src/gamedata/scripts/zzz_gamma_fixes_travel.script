@@ -1,0 +1,31 @@
+-- Fair Fast Travel: a timed trip turns the disguise option "stay time" off for its duration, but wrote an empty value
+-- and never turned it on again.
+local OPTION = "gameplay/disguise/stay_time"
+
+local function write(value)
+	axr_main.config:w_value("options", OPTION, value)
+	gameplay_disguise.update_settings()
+end
+
+local travel = gamma_fixes_core.get_module("game_fast_travel")
+if travel and travel.set_disguise_timer then
+	local set_disguise_timer = travel.set_disguise_timer
+	local before_trip
+	travel.set_disguise_timer = function(after_trip)
+		if after_trip then
+			set_disguise_timer(after_trip)
+			if before_trip ~= nil then
+				write(before_trip)
+				before_trip = nil
+			end
+			return
+		end
+		local value = ui_options.get(OPTION)
+		set_disguise_timer(after_trip)
+		-- Unchanged: the option was off already, or Fair Fast Travel's disguise setting is off.
+		if ui_options.get(OPTION) ~= value then
+			before_trip = value
+			write(false)
+		end
+	end
+end

@@ -1,0 +1,9 @@
+-- Milspec PDA: applying options rebuilt every kill marker text, and bodies or killers out of range got none, so their
+-- markers were gone for good. Those keep the text they had.
+local tracker = gamma_fixes_core.get_module("ish_kill_tracker")
+if tracker and tracker.killspot_text then
+	local killspot_text = tracker.killspot_text
+	tracker.killspot_text = function(body, ...)
+		return killspot_text(body, ...) or (body and body.text)
+	end
+end

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.1.0</moduleName>
+  <moduleName>GAMMA Fixes 1.2.0</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -145,6 +145,81 @@
               <description>The artefact kit no longer lists artefacts on your belt, so it cannot use them up.&#10;Author: Expand&#10;&#10;Набор для артефактов больше не показывает артефакты с пояса и не может их израсходовать.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" destination="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="PDA Taskboard: tasks taken twice">
+              <description>A task you already have, or just finished, can no longer be taken again from an old list.&#10;Author: Expand&#10;&#10;Задание, которое у вас уже есть или которое вы только что выполнили, больше нельзя взять повторно из старого списка.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_taskboard.script" destination="gamedata\scripts\zzz_gamma_fixes_taskboard.script" />
+                <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
+                <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Cancelled tasks can be taken again">
+              <description>45 tasks clean up properly when you cancel them: no stuck or instantly failed retakes, no tasks that never come back. Cancelling still costs no goodwill. Also fixes a rare load crash of the pump station defence.&#10;Author: Expand&#10;&#10;45 заданий правильно завершаются при отмене: повторно взятые задания не зависают и не проваливаются сразу, а отменённые снова появляются. Отношения при отмене по-прежнему не портятся. Также исправлен редкий вылет при загрузке после обороны насосной станции.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_cancel.script" destination="gamedata\scripts\zzz_gamma_fixes_cancel.script" />
+                <file source="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" destination="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Ashot and Yar: missing reward">
+              <description>The delivery quest pays its reward after 7 or 8 trips too: money and a random pistol, light outfit or helmet.&#10;Author: Expand&#10;&#10;Задание с доставками платит и после 7 или 8 рейсов: деньги и случайный пистолет, лёгкий костюм или шлем.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" destination="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Kuznetsov: missing reward for documents">
+              <description>Each document you bring to Kuznetsov gives 50 to 250 goodwill with the army. Before, it gave nothing.&#10;Author: Expand&#10;&#10;Каждый документ, принесённый Кузнецову, даёт от 50 до 250 отношения с военными. Раньше он не давал ничего.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\barter_army.script" destination="gamedata\scripts\barter_army.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="SafeSpawn: NPCs moved back after a load">
+              <description>NPCs held during a save are no longer put back near the arrival point by every later save.&#10;Author: Expand&#10;&#10;NPC, задержанные во время сохранения, больше не возвращаются к точке прибытия при загрузке более поздних сохранений.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_safespawn.script" destination="gamedata\scripts\zzz_gamma_fixes_safespawn.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Milspec PDA: lost kill markers">
+              <description>Kill markers stay when you change options while the body or the killer is far away.&#10;Author: Expand&#10;&#10;Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" destination="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Fair Fast Travel: disguise option switched off">
+              <description>A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once.&#10;Author: Expand&#10;&#10;Поездка больше не выключает настройку маскировки, которая следит за долгим пребыванием рядом с NPC. Если она уже выключена, включите её один раз.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_travel.script" destination="gamedata\scripts\zzz_gamma_fixes_travel.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Hideout Furniture: free batteries">
+              <description>A battery dragged on furniture is used up. Before, you kept it and got the old one as well.&#10;Author: Expand&#10;&#10;Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" destination="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Black Jack: a lost hand costs double">
+              <description>A lost hand takes the bet once.&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_blackjack.script" destination="gamedata\scripts\zzz_gamma_fixes_blackjack.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Powered Exos: Tank supply does nothing">
+              <description>The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.&#10;Author: Expand&#10;&#10;Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>

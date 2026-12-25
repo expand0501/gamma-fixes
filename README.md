@@ -26,6 +26,16 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Lighthouse: no teleport to crows in emissions** — Crows killed by an emission or a psi storm no longer teleport you when Lighthouse is on the belt. Author: Expand.
 - **Rank gain no longer fades** — Rank rewards no longer shrink with every event until the next load. Your rank grows faster than before. Author: Expand.
 - **Craft From Stashes: worn artefacts in the artefact kit** — The artefact kit no longer lists artefacts on your belt, so it cannot use them up. Author: Expand.
+- **PDA Taskboard: tasks taken twice** — A task you already have, or just finished, can no longer be taken again from an old list. Author: Expand.
+- **Cancelled tasks can be taken again** — 45 tasks clean up properly when you cancel them: no stuck or instantly failed retakes, no tasks that never come back. Cancelling still costs no goodwill. Also fixes a rare load crash of the pump station defence. Author: Expand.
+- **Ashot and Yar: missing reward** — The delivery quest pays its reward after 7 or 8 trips too: money and a random pistol, light outfit or helmet. Author: Expand.
+- **Kuznetsov: missing reward for documents** — Each document you bring to Kuznetsov gives 50 to 250 goodwill with the army. Before, it gave nothing. Author: Expand.
+- **SafeSpawn: NPCs moved back after a load** — NPCs held during a save are no longer put back near the arrival point by every later save. Author: Expand.
+- **Milspec PDA: lost kill markers** — Kill markers stay when you change options while the body or the killer is far away. Author: Expand.
+- **Fair Fast Travel: disguise option switched off** — A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once. Author: Expand.
+- **Hideout Furniture: free batteries** — A battery dragged on furniture is used up. Before, you kept it and got the old one as well. Author: Expand.
+- **Black Jack: a lost hand costs double** — A lost hand takes the bet once. Author: Expand.
+- **Powered Exos: Tank supply does nothing** — The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger. Author: Expand.
 - **IntroScreenAddon: missing intro sound** — No "File not found" when the intro sounds are not installed. Author: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — The weapon is no longer raised and lowered at once with a detector out. Author: Expand.
 - **Stuck phantoms** — Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already. Removes a phantom when hit, or after it stays on top of you. Author: original author unknown (Phantoms_Fix_v3).
@@ -57,6 +67,16 @@ Bugs: open an issue with your `xray_*.log`.
 - **Lighthouse: no teleport to crows in emissions** — Вороны, погибшие от выброса или пси-шторма, больше не телепортируют вас, если на поясе «Маяк». Автор: Expand.
 - **Rank gain no longer fades** — Награды к рангу больше не уменьшаются с каждым событием до следующей загрузки. Ранг растёт быстрее, чем раньше. Автор: Expand.
 - **Craft From Stashes: worn artefacts in the artefact kit** — Набор для артефактов больше не показывает артефакты с пояса и не может их израсходовать. Автор: Expand.
+- **PDA Taskboard: tasks taken twice** — Задание, которое у вас уже есть или которое вы только что выполнили, больше нельзя взять повторно из старого списка. Автор: Expand.
+- **Cancelled tasks can be taken again** — 45 заданий правильно завершаются при отмене: повторно взятые задания не зависают и не проваливаются сразу, а отменённые снова появляются. Отношения при отмене по-прежнему не портятся. Также исправлен редкий вылет при загрузке после обороны насосной станции. Автор: Expand.
+- **Ashot and Yar: missing reward** — Задание с доставками платит и после 7 или 8 рейсов: деньги и случайный пистолет, лёгкий костюм или шлем. Автор: Expand.
+- **Kuznetsov: missing reward for documents** — Каждый документ, принесённый Кузнецову, даёт от 50 до 250 отношения с военными. Раньше он не давал ничего. Автор: Expand.
+- **SafeSpawn: NPCs moved back after a load** — NPC, задержанные во время сохранения, больше не возвращаются к точке прибытия при загрузке более поздних сохранений. Автор: Expand.
+- **Milspec PDA: lost kill markers** — Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко. Автор: Expand.
+- **Fair Fast Travel: disguise option switched off** — Поездка больше не выключает настройку маскировки, которая следит за долгим пребыванием рядом с NPC. Если она уже выключена, включите её один раз. Автор: Expand.
+- **Hideout Furniture: free batteries** — Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой. Автор: Expand.
+- **Black Jack: a lost hand costs double** — Проигрыш забирает ставку один раз. Автор: Expand.
+- **Powered Exos: Tank supply does nothing** — Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее. Автор: Expand.
 - **IntroScreenAddon: missing intro sound** — Нет ошибки "File not found", если звуки интро не установлены. Автор: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — Оружие больше не поднимается и опускается одновременно с детектором в руках. Автор: Expand.
 - **Stuck phantoms** — Включайте, только если у вас действительно застревают фантомы: в новых версиях движка это, скорее всего, уже исправлено. Убирает фантома при попадании или если он застрял вплотную к вам. Автор: original author unknown (Phantoms_Fix_v3).

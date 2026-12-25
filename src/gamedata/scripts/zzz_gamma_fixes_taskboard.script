@@ -1,0 +1,35 @@
+-- PDA Taskboard: its list is made on Refresh, so a task taken or finished through dialogue since then could be taken
+-- again, with a second reward or a second squad.
+local function available(task_id, npc_id)
+	-- Finished repeatable tasks stay in task_info until their waiting time is over.
+	if task_manager.get_task_manager().task_info[task_id] then
+		return false
+	end
+	local npc = level.object_by_id(npc_id)
+	if npc and not npc:alive() then
+		return false
+	end
+	-- Only the info flags of "{...} true, false" are checked again. Its functions and dice rolls passed when the list was
+	-- made and may answer differently now (measurement tasks need an open dialog).
+	local condition = task_manager.task_ini:r_string_ex(task_id, "precondition") or ""
+	local flags = condition:match("^%s*{([^}]*)}%s*true%s*,%s*false%s*$") or ""
+	for token in flags:gmatch("%S+") do
+		local sign, info = token:sub(1, 1), token:sub(2)
+		if (sign == "+" and not has_alife_info(info)) or (sign == "-" and has_alife_info(info)) then
+			return false
+		end
+	end
+	return true
+end
+
+local board = gamma_fixes_core.get_module("pda_taskboard")
+if board and board.accept_task then
+	local accept_task = board.accept_task
+	board.accept_task = function(task_id, npc_id, ...)
+		if not available(task_id, npc_id) then
+			actor_menu.set_msg(1, game.translate_string("st_gamma_fixes_task_unavailable"), 4)
+			return
+		end
+		return accept_task(task_id, npc_id, ...)
+	end
+end

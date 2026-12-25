@@ -1,0 +1,14 @@
+-- Additional Storylines (AH_dialogs.xml): Kuznetsov's dialogs call these rewards, but the script was never shipped,
+-- so his documents gave nothing. The amounts are the ones in the function names, as goodwill with the army.
+-- The file name is the one the dialogs ask for.
+local function reward(amount)
+	return function()
+		xr_effects.complete_task_inc_goodwill(db.actor, nil, { amount, "army" })
+	end
+end
+
+reward_for_reputation_50 = reward(50)
+reward_for_reputation_75 = reward(75)
+reward_for_reputation_100 = reward(100)
+reward_for_reputation_150 = reward(150)
+reward_for_reputation_250 = reward(250)

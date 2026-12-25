@@ -1,0 +1,17 @@
+-- Cypret's SafeSpawn: NPCs held during a save stayed in the save data for good, so every later load put them back near
+-- the arrival point. silo_data is local there; configs\unlocalizers\gamma_fixes_safespawn.ltx makes it reachable.
+local safespawn_script
+
+-- Runs after SafeSpawn's own save_state (callbacks run in the order they were registered).
+local function save_state(m_data)
+	if #safespawn_script.silo_data == 0 then
+		m_data.safespawn_silo = nil
+	end
+end
+
+function on_game_start()
+	safespawn_script = gamma_fixes_core.get_module("safespawn")
+	if safespawn_script and rawget(safespawn_script, "silo_data") then
+		RegisterScriptCallback("save_state", save_state)
+	end
+end
