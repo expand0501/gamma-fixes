@@ -1,4 +1,4 @@
-GAMMA Fixes 1.4.1-test1 by Expand
+GAMMA Fixes 1.4.1-test2 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
@@ -87,7 +87,7 @@ Fixes for base G.A.M.M.A.:
    A battery dragged on furniture is used up. Before, you kept it and got the old one as well.
    Author: Expand
 28. Black Jack: a lost hand costs too much
-   A lost hand takes the bet once, not three times.
+   A lost hand takes the bet once, not two or three times.
    Author: Expand
 29. Powered Exos: Tank supply does nothing
    The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.
@@ -125,45 +125,39 @@ Fixes for base G.A.M.M.A.:
 40. MCM: crash in the search box
    Characters like [ ( % in the MCM search no longer crash the game, also in the main menu.
    Author: Expand
-41. New Player Experience: time stays stopped
-   Time runs again when you load a save while a tutorial is open.
-   Author: Expand
-42. Nimble's upgrades: old gun checked
+41. Nimble's upgrades: old gun checked
    Nimble checks only the gun you carry now. An old one could crash the game.
    Author: Expand
-43. Detector after inspecting a pistol
+42. Detector after inspecting a pistol
    The detector comes back when you drop the pistol or change its scope while inspecting it.
    Author: Expand
-44. Stealth Overhaul: light gem crash
+43. Stealth Overhaul: light gem crash
    No crash when the light gem is missing from the HUD: it is built again.
    Author: Expand
-45. New Tasks: Mirage, Baba Yaga, House of Horrors
+44. New Tasks: Mirage, Baba Yaga, House of Horrors
    Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away.
    Author: Expand
-46. Msv Above Radiation Icon: HUD crash
+45. Msv Above Radiation Icon: HUD crash
    No crash while the HUD has no radiation icon.
    Author: Expand
-47. Zone Recycle Bin: crash after leaving
+46. Zone Recycle Bin: crash after leaving
    No crash when a binned item or the portable bin is gone before it is deleted. An item is also deleted when you walk away from the bin, but not after a load or on another map.
    Author: Expand
-48. Inventory stats bars: item used up
+47. Inventory stats bars: item used up
    No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.
    Author: Expand
-49. Item from a corpse tasks: wrong targets
+48. Item from a corpse tasks: wrong targets
    These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse.
    Author: Expand
-50. Dynamic anomalies: deleted objects
+49. Dynamic anomalies: deleted objects
    An emission no longer deletes objects that got the number of an old artefact.
    Author: Expand
-51. New Tasks: Urgent Orders are given again
+50. New Tasks: Urgent Orders are given again
    Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks.
    Author: Expand
 
 Fixes for extra mods:
-1. IntroScreenAddon: missing intro sound
-   No "File not found" when the intro sounds are not installed.
-   Author: Expand
-2. Brutal Handwork + Mouse Wheel Weapon Control
+1. Brutal Handwork + Mouse Wheel Weapon Control
    The weapon is no longer raised and lowered at once with a detector out.
    Author: Expand
 
@@ -175,7 +169,7 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
-1.4.1-test1 - six fixes completed: upgrade tooltips, action wheel, MCM search, Black Angel, Electron, artefact interception. Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press (not needed).
+1.4.1-test2 - six fixes completed: upgrade tooltips, action wheel, MCM search, Black Angel, Electron, artefact interception. Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press and New Player Experience (both not needed).
 1.4.0 - eight new options for base G.A.M.M.A.: more crashes and wrongly deleted objects. More fixes for Black Angel, Lucifer, Soulslike, Useful Idiots, FDDA Redone, the action wheel and fetch tasks.
 1.3.0 - fifteen new options for base G.A.M.M.A.: rare crashes and save problems. More fixes for Soulslike, Thistle, Tapeworm and Milspec PDA.
 1.2.0 - ten new options for base G.A.M.M.A.: cancelled tasks, missing rewards, Tank supply and more.

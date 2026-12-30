@@ -34,7 +34,7 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Milspec PDA: lost kill markers** — Kill markers stay when you change options while the body or the killer is far away. No crash in the map menu of a marker without text. Author: Expand.
 - **Fair Fast Travel: disguise option switched off** — A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once. Author: Expand.
 - **Hideout Furniture: free batteries** — A battery dragged on furniture is used up. Before, you kept it and got the old one as well. Author: Expand.
-- **Black Jack: a lost hand costs too much** — A lost hand takes the bet once, not three times. Author: Expand.
+- **Black Jack: a lost hand costs too much** — A lost hand takes the bet once, not two or three times. Author: Expand.
 - **Powered Exos: Tank supply does nothing** — The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger. Author: Expand.
 - **Better Upgrade Tooltips: crash at the mechanic** — No crash when you point at a protection or durability upgrade at a mechanic, and the numbers belong to the item being upgraded. Author: Expand.
 - **Personal Adjustable Waypoint: deleted objects** — Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to. Author: Expand.
@@ -47,7 +47,6 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Body health: injuries lost after a long load** — Injuries stay when a load takes longer than a minute. Author: Expand.
 - **Quick Action Wheel: crash with fewer tabs** — No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun. Author: Expand.
 - **MCM: crash in the search box** — Characters like [ ( % in the MCM search no longer crash the game, also in the main menu. Author: Expand.
-- **New Player Experience: time stays stopped** — Time runs again when you load a save while a tutorial is open. Author: Expand.
 - **Nimble's upgrades: old gun checked** — Nimble checks only the gun you carry now. An old one could crash the game. Author: Expand.
 - **Detector after inspecting a pistol** — The detector comes back when you drop the pistol or change its scope while inspecting it. Author: Expand.
 - **Stealth Overhaul: light gem crash** — No crash when the light gem is missing from the HUD: it is built again. Author: Expand.
@@ -58,7 +57,6 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Item from a corpse tasks: wrong targets** — These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse. Author: Expand.
 - **Dynamic anomalies: deleted objects** — An emission no longer deletes objects that got the number of an old artefact. Author: Expand.
 - **New Tasks: Urgent Orders are given again** — Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks. Author: Expand.
-- **IntroScreenAddon: missing intro sound** — No "File not found" when the intro sounds are not installed. Author: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — The weapon is no longer raised and lowered at once with a detector out. Author: Expand.
 
 Bugs: open an issue with your `xray_*.log`.
@@ -96,7 +94,7 @@ Bugs: open an issue with your `xray_*.log`.
 - **Milspec PDA: lost kill markers** — Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко. Нет вылета в меню карты у метки без текста. Автор: Expand.
 - **Fair Fast Travel: disguise option switched off** — Поездка больше не выключает настройку маскировки, которая следит за долгим пребыванием рядом с NPC. Если она уже выключена, включите её один раз. Автор: Expand.
 - **Hideout Furniture: free batteries** — Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой. Автор: Expand.
-- **Black Jack: a lost hand costs too much** — Проигрыш забирает ставку один раз, а не три. Автор: Expand.
+- **Black Jack: a lost hand costs too much** — Проигрыш забирает ставку один раз, а не два или три. Автор: Expand.
 - **Powered Exos: Tank supply does nothing** — Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее. Автор: Expand.
 - **Better Upgrade Tooltips: crash at the mechanic** — Нет вылета при наведении на улучшение защиты или прочности у механика, а числа относятся к улучшаемому предмету. Автор: Expand.
 - **Personal Adjustable Waypoint: deleted objects** — При переносе метки больше не удаляются тайник, NPC, отряд или место, на которое вы её ставите. Автор: Expand.
@@ -109,7 +107,6 @@ Bugs: open an issue with your `xray_*.log`.
 - **Body health: injuries lost after a long load** — Травмы сохраняются, даже если загрузка длится больше минуты. Автор: Expand.
 - **Quick Action Wheel: crash with fewer tabs** — Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Смена прицела через колесо больше не даёт лишних прицелов и второго оружия. Автор: Expand.
 - **MCM: crash in the search box** — Символы вроде [ ( % в поиске MCM больше не вызывают вылет, в том числе в главном меню. Автор: Expand.
-- **New Player Experience: time stays stopped** — Время снова идёт, если загрузить сохранение при открытой подсказке. Автор: Expand.
 - **Nimble's upgrades: old gun checked** — Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет. Автор: Expand.
 - **Detector after inspecting a pistol** — Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел. Автор: Expand.
 - **Stealth Overhaul: light gem crash** — Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново. Автор: Expand.
@@ -120,7 +117,6 @@ Bugs: open an issue with your `xray_*.log`.
 - **Item from a corpse tasks: wrong targets** — Эти задания больше не убивают и не удаляют других NPC, мутантов и предметы, если игра уже убрала нужный труп. Автор: Expand.
 - **Dynamic anomalies: deleted objects** — Выброс больше не удаляет объекты, получившие номер старого артефакта. Автор: Expand.
 - **New Tasks: Urgent Orders are given again** — По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks. Автор: Expand.
-- **IntroScreenAddon: missing intro sound** — Нет ошибки "File not found", если звуки интро не установлены. Автор: Expand.
 - **Brutal Handwork + Mouse Wheel Weapon Control** — Оружие больше не поднимается и опускается одновременно с детектором в руках. Автор: Expand.
 
 License: CC BY-NC-SA 4.0 (see LICENSE). Fixes by other authors are included with permission.

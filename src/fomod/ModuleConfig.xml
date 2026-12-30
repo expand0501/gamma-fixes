@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.4.1-test1</moduleName>
+  <moduleName>GAMMA Fixes 1.4.1-test2</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -213,7 +213,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Black Jack: a lost hand costs too much">
-              <description>A lost hand takes the bet once, not three times.&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз, а не три.&#10;Автор: Expand</description>
+              <description>A lost hand takes the bet once, not two or three times.&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз, а не два или три.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_blackjack.script" destination="gamedata\scripts\zzz_gamma_fixes_blackjack.script" />
               </files>
@@ -307,13 +307,6 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="New Player Experience: time stays stopped">
-              <description>Time runs again when you load a save while a tutorial is open.&#10;Author: Expand&#10;&#10;Время снова идёт, если загрузить сохранение при открытой подсказке.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_tutorial_time.script" destination="gamedata\scripts\zzz_gamma_fixes_tutorial_time.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
             <plugin name="Nimble's upgrades: old gun checked">
               <description>Nimble checks only the gun you carry now. An old one could crash the game.&#10;Author: Expand&#10;&#10;Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет.&#10;Автор: Expand</description>
               <files>
@@ -394,13 +387,6 @@
         </group>
         <group name="Fixes for extra mods / Исправления дополнительных модов" type="SelectAny">
           <plugins order="Explicit">
-            <plugin name="IntroScreenAddon: missing intro sound">
-              <description>No "File not found" when the intro sounds are not installed.&#10;Author: Expand&#10;&#10;Нет ошибки "File not found", если звуки интро не установлены.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_intro.script" destination="gamedata\scripts\zzz_gamma_fixes_intro.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
             <plugin name="Brutal Handwork + Mouse Wheel Weapon Control">
               <description>The weapon is no longer raised and lowered at once with a detector out.&#10;Author: Expand&#10;&#10;Оружие больше не поднимается и опускается одновременно с детектором в руках.&#10;Автор: Expand</description>
               <files>

@@ -1,4 +1,4 @@
-GAMMA Fixes 1.4.1-test1 by Expand
+GAMMA Fixes 1.4.1-test2 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Небольшие исправления для G.A.M.M.A. и некоторых дополнительных модов. Нужные выбираются в установщике.
@@ -87,7 +87,7 @@ GAMMA Fixes 1.4.1-test1 by Expand
    Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой.
    Автор: Expand
 28. Black Jack: a lost hand costs too much
-   Проигрыш забирает ставку один раз, а не три.
+   Проигрыш забирает ставку один раз, а не два или три.
    Автор: Expand
 29. Powered Exos: Tank supply does nothing
    Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее.
@@ -125,45 +125,39 @@ GAMMA Fixes 1.4.1-test1 by Expand
 40. MCM: crash in the search box
    Символы вроде [ ( % в поиске MCM больше не вызывают вылет, в том числе в главном меню.
    Автор: Expand
-41. New Player Experience: time stays stopped
-   Время снова идёт, если загрузить сохранение при открытой подсказке.
-   Автор: Expand
-42. Nimble's upgrades: old gun checked
+41. Nimble's upgrades: old gun checked
    Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет.
    Автор: Expand
-43. Detector after inspecting a pistol
+42. Detector after inspecting a pistol
    Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел.
    Автор: Expand
-44. Stealth Overhaul: light gem crash
+43. Stealth Overhaul: light gem crash
    Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново.
    Автор: Expand
-45. New Tasks: Mirage, Baba Yaga, House of Horrors
+44. New Tasks: Mirage, Baba Yaga, House of Horrors
    Mirage и Baba Yaga больше не переносят вас в неверное место, если вы ушли на другую локацию: задания ждут вашего возвращения. Нет вылета в House of Horrors, если зомби погиб, пока вы далеко.
    Автор: Expand
-46. Msv Above Radiation Icon: HUD crash
+45. Msv Above Radiation Icon: HUD crash
    Нет вылета, пока на экране нет значка радиации.
    Автор: Expand
-47. Zone Recycle Bin: crash after leaving
+46. Zone Recycle Bin: crash after leaving
    Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы отошли от корзины, но не после загрузки или на другой локации.
    Автор: Expand
-48. Inventory stats bars: item used up
+47. Inventory stats bars: item used up
    Нет вылета, если израсходовать предмет под курсором горячей клавишей, а затем нажать клавишу полных характеристик.
    Автор: Expand
-49. Item from a corpse tasks: wrong targets
+48. Item from a corpse tasks: wrong targets
    Эти задания больше не убивают и не удаляют других NPC, мутантов и предметы, если игра уже убрала нужный труп.
    Автор: Expand
-50. Dynamic anomalies: deleted objects
+49. Dynamic anomalies: deleted objects
    Выброс больше не удаляет объекты, получившие номер старого артефакта.
    Автор: Expand
-51. New Tasks: Urgent Orders are given again
+50. New Tasks: Urgent Orders are given again
    По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks.
    Автор: Expand
 
 Исправления дополнительных модов:
-1. IntroScreenAddon: missing intro sound
-   Нет ошибки "File not found", если звуки интро не установлены.
-   Автор: Expand
-2. Brutal Handwork + Mouse Wheel Weapon Control
+1. Brutal Handwork + Mouse Wheel Weapon Control
    Оружие больше не поднимается и опускается одновременно с детектором в руках.
    Автор: Expand
 
@@ -175,7 +169,7 @@ GAMMA Fixes 1.4.1-test1 by Expand
 Отдельные версии этих исправлений можно отключить.
 
 ИСТОРИЯ ВЕРСИЙ
-1.4.1-test1 - шесть исправлений доработаны: подсказки улучшений, колесо действий, поиск MCM, «Чёрный ангел», «Электрон», перехват артефактов. Удалены: Stuck phantoms (исправлено в движке) и Drop Disassemble On Press (не нужно).
+1.4.1-test2 - шесть исправлений доработаны: подсказки улучшений, колесо действий, поиск MCM, «Чёрный ангел», «Электрон», перехват артефактов. Удалены: Stuck phantoms (исправлено в движке), Drop Disassemble On Press и New Player Experience (не нужны).
 1.4.0 - восемь новых пунктов для базовой G.A.M.M.A.: новые вылеты и ошибочно удалённые объекты. Новые исправления для «Черного ангела», «Люцифера», Soulslike, Useful Idiots, FDDA Redone, колеса действий и заданий на доставку.
 1.3.0 - пятнадцать новых пунктов для базовой G.A.M.M.A.: редкие вылеты и проблемы с сохранениями. Новые исправления для Soulslike, «Репейника», «Цепня» и Milspec PDA.
 1.2.0 - десять новых пунктов для базовой G.A.M.M.A.: отменённые задания, пропавшие награды, режим «Танк» и другое.

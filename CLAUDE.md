@@ -11,7 +11,8 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
   Expand, 2026-12-25; their cause notes: `CLAUDE.md` in `D:\Claude Mods\_retired-mods\`).
 - Credits are required for every fix (Expand, 2026-12-17). Author still unknown: grenade lines.
 - Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX,
-  Stuck phantoms (fixed in the engine, 2026-12-30), Drop Disassemble On Press (does nothing, 2026-12-30).
+  Stuck phantoms (fixed in the engine, 2026-12-30), Drop Disassemble On Press (does nothing, 2026-12-30), New Player Experience
+  time fix (the modded exes start the time after a load, `true_first_person_death.script`, 2026-12-30).
 
 ## Fixes (found 2026-11-17 with `tools\log-triage.ps1`)
 1. `a_faction_prices.script` (G.A.M.M.A. UI of 0.9.5 only; 0.9.5.1 and dev2 no longer ship it, so not selected by default): line 16 reads `faction_stocks.*`; no
@@ -25,11 +26,7 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
    `placeable_radio.getFS` (shadows the global inside that module only) to a proxy whose `file_list_open` on
    `$game_sounds$` returns a Lua list with only `.ogg` names (same `Size()`/`GetAt()`; real list is `Free()`d after
    copying). Other FS methods pass through. Logs once per folder how many files were ignored.
-4. `ui_intro_screen.script` (IntroScreenAddon, not base GAMMA): `Reset()` line 73 creates
-   `sound_object("introscreen\\intro\\introN")`; the installed mod lacks `sounds\introscreen\intro\` (the archive
-   `D:\Gamma Files\Mods\IntroScreenAddon.7z` has intro1-8.ogg). Fix: set `ui_intro_screen.sound_object` to a callable
-   table that returns nil for a missing `.ogg` (the addon checks `if self.snd_intro`), else calls the global
-   `sound_object`; `__index` forwards fields like `sound_object.s2d` (used at lines 106/151).
+4. IntroScreenAddon (missing sound) moved to Mod Pack Fixes in 1.4.1-test2: the addon is not part of GAMMA (Expand, 2026-12-30).
 5. `tasks_fetch.script` (463- Tasks QoL Pack): `general_fetch_task` passes only the item, but the descriptions of
    `simulation_task_83`-`100` have three `%s` (giver, place, item) -> "nil" on the task card. Wraps the functor:
    three-blank descriptions get the arguments `general_warfare_fetch_task` passes. PDA Expanded's quest pictures
@@ -62,7 +59,7 @@ Design: workspace `docs\2026-12-26-gamma-fixes-1.2.0-plan.md`.
 ## Fixes added in 1.3.0 (same review, rows 5, 8, 29-32, 34-44, 47-51, 54)
 Design and left-out rows: workspace `docs\2026-12-26-gamma-fixes-1.3.0-plan.md`.
 - New scripts: `upgrade_tooltips`, `waypoint`, `swamps` (also wraps `nta_utils.enforce_logic`), `stash_task`, `exo_blast`,
-  `shotgun_unjam`, `companions`, `headgear`, `injuries`, `action_wheel`, `search_mcm` (name must end in `mcm`: the main menu loads only those), `tutorial_time`,
+  `shotgun_unjam`, `companions`, `headgear`, `injuries`, `action_wheel`, `search_mcm` (name must end in `mcm`: the main menu loads only those),
   `nimble_trade`, `detector`. Extended: `soulslike`, `damage_balancer`, `kill_markers`.
 - `nimble_trade` patches the module `NimbleTrade` (that spelling): the engine keeps one copy per spelling.
 - Unlocalizers: `swamps`, `headgear`, `detector`, `damage_balancer`, `soulslike`. A renamed `local` in the target mod turns
@@ -99,10 +96,11 @@ Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-
   from Scrunkly's Collection and Tasks QoL Pack. MO2's live link wins in `v35 - anti-stutter`. In-game validation is pending.
 
 ## Open items
-- 1.1.0 to 1.4.0: not tested in game.
-- 1.4.1: offline tests `tests/unit/fixes_test.lua`; in game (suite `gfx`, runs 20261230-125649 and -125919, `Claude Test`, Quark) artefact
-  interception, timed effects, wheel tab, MCM search passed. Not played: upgrade tooltips (target mod not installed), Black Angel
-  without the Balancer, MCM search in the main menu.
+- Autotest of 2026-12-30 (suite `gfx`, 1.4.1-test1/-test2, `Claude Test`, Quark; workspace `tools/autotest/suites/gfx.md`): about 33 options played,
+  most with GAMMA's own function going wrong beside it; no fix failed.
+- Not played, need a base GAMMA profile (copy made by Expand): upgrade tooltips, light gem, SafeSpawn, task dialog (D.O.G.M.A has its own),
+  waypoint and Taskboard (PDA Expanded replaces both). Also not played: Black Angel without the Balancer, MCM search in the main menu.
+- For Expand's eye and ear: guide marker on the map, grenade lines in a fight. Offline tests: `tests/unit/fixes_test.lua`.
 - `fetch`: `mod-check` warns that a giver without a place (`m_game_vertex_id` 65535) would crash `vertex()`; no case known.
 - Review 2026-12-29 (`docs/reviews/2026-12-29-real-or-fake-fixes.md`): High, Medium and L1 fixed in 1.4.1, other Low ones are known limits. Rules and
   game facts: `docs/rules.md`, `docs/game-facts.md`.
