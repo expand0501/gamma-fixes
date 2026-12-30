@@ -100,7 +100,7 @@ Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-
 - Autotest of 2026-12-30 (suite `gfx`, 1.4.1-test1/-test2, `Claude Test`, Quark; workspace `tools/autotest/suites/gfx.md`): about 33 options played,
   most with GAMMA's own function going wrong beside it; no fix failed.
 - Base GAMMA (profile `GAMMA Claude Test`, runs 20261230-184625, -184923, 1.4.1-test5): upgrade tooltips, light gem, SafeSpawn, task dialog, waypoint and
-  Taskboard passed. Not played: MCM search in the main menu. Black Angel without the Balancer needs no game test (Expand): the fix is not installed then, the offline test covers it.
+  Taskboard passed. MCM search with `[` in the main menu, no save loaded: no crash (Expand, 2026-12-30, 1.4.1-test5, `Claude Test V2`). Black Angel without the Balancer needs no game test (Expand): the fix is not installed then, the offline test covers it.
 - `upgrade_tooltips` fits the version GAMMA 0.9.5.1 ships. In the separate 1.1.1 the chosen item is a `local`, so there a gun seen last can still crash (read, not played).
 - For Expand's eye and ear: guide marker on the map, grenade lines in a fight. Offline tests: `tests/unit/fixes_test.lua`.
 - `fetch`: `mod-check` warns that a giver without a place (`m_game_vertex_id` 65535) would crash `vertex()`; no case known.
