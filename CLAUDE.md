@@ -7,6 +7,7 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
 - `src/gamedata/` holds every fix (MO2 live link "GAMMA Error Fixes (Claude live)" loads all of them).
 - `src/fomod/ModuleConfig.xml` picks files per option (one script per fix; `gamma_fixes_core.script` always installed).
   A new or renamed file must be added there.
+  Eight groups on one page by subject, crash fixes first; a fix that changes balance goes into "Changes balance: read first" (Expand, 2026-12-30). The readmes use the same groups and order.
 - `zzzz_alf_patch.script` and `wct_animation_fix.script` are maintained here (the standalone mods were retired,
   Expand, 2026-12-25; their cause notes: `CLAUDE.md` in `D:\Claude Mods\_retired-mods\`).
 - Credits are required for every fix (Expand, 2026-12-17). Author still unknown: grenade lines.

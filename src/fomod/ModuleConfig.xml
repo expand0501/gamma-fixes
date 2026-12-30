@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.4.1-test4</moduleName>
+  <moduleName>GAMMA Fixes 1.4.1-test5</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -9,93 +9,12 @@
   <installSteps order="Explicit">
     <installStep name="Fixes / Исправления">
       <optionalFileGroups order="Explicit">
-        <group name="Fixes for base G.A.M.M.A. / Исправления базовой G.A.M.M.A." type="SelectAny">
+        <group name="Tasks and quests / Задания и квесты" type="SelectAny">
           <plugins order="Explicit">
-            <plugin name="G.A.M.M.A. UI: faction prices error (0.9.5 only)">
-              <description>Removes the "faction_stocks" script error on every start. Prices stay as they were. Only for G.A.M.M.A. 0.9.5: newer versions no longer have this script.&#10;&#10;A script of G.A.M.M.A. UI wants to change prices by faction, but it asks for another script that was never shipped. It therefore stops with an error at every start and has never changed a price. This option replaces it with an empty file: the error is gone from the log and prices stay exactly as you know them. If your version is 0.9.5.1 or newer, leave this off.&#10;&#10;Author: Expand&#10;&#10;Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются. Только для G.A.M.M.A. 0.9.5: в новых версиях этого скрипта уже нет.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\a_faction_prices.script" destination="gamedata\scripts\a_faction_prices.script" />
-              </files>
-              <typeDescriptor><type name="Optional" /></typeDescriptor>
-            </plugin>
-            <plugin name='Hideout Furniture: radio "File not found"'>
-              <description>The placed radio reads only .ogg files.&#10;&#10;When a radio is placed, it reads the folders with music and treats every file in them as a song. Other files, such as text files or pictures, then cause "File not found" errors in the log. With this fix the radio only sees .ogg files, the only format the game can play. Your own music still works as long as it is in .ogg format.&#10;&#10;Author: Expand&#10;&#10;Радиоприёмник читает только файлы .ogg.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_radio.script" destination="gamedata\scripts\zzz_gamma_fixes_radio.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Tasks Guide Spot: wrong map tooltip">
-              <description>Guide NPC markers show the offer text, not unrelated PDA tips. Includes the blue map marker.&#10;&#10;When an NPC looks for a guide, Tasks Guide Spot puts a marker on the map with the text of the offer. The original took the text from the last PDA message, whatever it was, so the marker could show an unrelated tip or appear when there was no offer at all. The fix only accepts the text of the guide offer itself. The marker is blue, appears with the offer and disappears after you talk to that NPC. It replaces the script of Tasks Guide Spot, so skip this option if you have disabled that mod.&#10;&#10;Author: Expand (original Tasks Guide Spot by SaloEater)&#10;&#10;Метки проводников показывают текст предложения, а не посторонние сообщения КПК. С синей меткой на карте.&#10;Автор: Expand (original Tasks Guide Spot by SaloEater)</description>
-              <files>
-                <file source="gamedata\scripts\zzz_tasks_guide.script" destination="gamedata\scripts\zzz_tasks_guide.script" />
-                <file source="gamedata\scripts\modxml_gef_map_spots.script" destination="gamedata\scripts\modxml_gef_map_spots.script" />
-                <file source="gamedata\configs\ui\gef_map_spots_task_guide.xml" destination="gamedata\configs\ui\gef_map_spots_task_guide.xml" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name='Tasks QoL Pack: "nil" in fetch tasks'>
-              <description>Fetch task descriptions name the giver, place and item. No crash when you hand in a gun without stored parts.&#10;&#10;The descriptions of some fetch tasks have places for three things: who wants the item, where that person is and what the item is. The task script filled in only the item, so the text on the task card contained "nil". The fix fills in all three, and the amount if more than one is needed. The second part is about tasks that ask for a gun: the script rates the gun by its parts and failed when the gun had no saved list of parts. Such a gun is now rated by its overall condition.&#10;&#10;Author: Expand&#10;&#10;В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil". Нет вылета при сдаче оружия, для которого не сохранены детали.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_fetch.script" destination="gamedata\scripts\zzz_gamma_fixes_fetch.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
             <plugin name="Task turn-in dialog crash">
               <description>Prevents a crash when a task turn-in dialog has no NPC reply.&#10;&#10;After you say that a task is finished, the NPC has exactly one reply, and that reply is only allowed while the task counts as finished. If this changes while the conversation is open, for example because you sold the item to the same NPC, no reply is left and the game closes. The fix adds a second reply for this case, so the conversation simply ends. You get no reward for a task that isn't finished. The option does nothing if D.O.G.M.A is installed, which has the same fix.&#10;&#10;Author: Dorn (D.O.G.M.A)&#10;&#10;Предотвращает вылет, когда в диалоге сдачи задания у NPC нет ответа.&#10;Автор: Dorn (D.O.G.M.A)</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_task_dialog.script" destination="gamedata\scripts\zzz_gamma_fixes_task_dialog.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Voiced Actor Refined: companion error">
-              <description>No error when a companion squad has no valid commander.&#10;&#10;Voiced Actor Refined often checks how far away your companions are, to choose fitting lines. A squad can be without a valid leader for a while, and the check then failed with an error. Now such a squad counts as too far away until it has a leader again. The option does nothing if D.O.G.M.A is installed, which has the same fix.&#10;&#10;Author: Dorn (D.O.G.M.A)&#10;&#10;Нет ошибки, когда у отряда напарников нет командира.&#10;Автор: Dorn (D.O.G.M.A)</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" destination="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Autolooter: leftovers after first key press">
-              <description>The Autolooter waits for disassembled parts before taking everything.&#10;&#10;With automatic disassembly on, the Autolooter took the items from a body before the parts of the disassembled weapons and outfits had arrived in it. Those parts stayed behind and you had to press the key a second time. The fix makes the Autolooter wait until everything has arrived. With item animations on, this can take about 3 seconds. There is a time limit, so it never waits forever.&#10;&#10;Author: Expand&#10;&#10;Автолутер дожидается разобранных деталей и забирает всё с первого нажатия.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzzz_alf_patch.script" destination="gamedata\scripts\zzzz_alf_patch.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Weapon Cover Tilt: jiggle during animations">
-              <description>No weapon jiggle and rattle near walls during ammo check and similar animations.&#10;&#10;Weapon Cover Tilt turns your weapon away when you stand close to a wall. It pauses while you reload, but not during other animations such as checking the ammo, inspecting the weapon or loading single rounds. The weapon was then pushed up and down many times per second, with a rattling sound. Now the tilt also pauses during these animations and comes back when they end.&#10;&#10;Author: Expand&#10;&#10;Оружие не дёргается и не гремит у стен во время проверки магазина и похожих анимаций.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\wct_animation_fix.script" destination="gamedata\scripts\wct_animation_fix.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="NPC grenade shouts: more than one line">
-              <description>NPCs use all grenade voice lines, not always the first.&#10;&#10;The game looks for voice recordings by the beginning of their file names. For the two grenade lines, "I'm throwing a grenade" and "watch out, a grenade", the full name of the first recording was given, so NPCs normally used only that one. The fix gives the common beginning of the names, and the game finds all recordings. How many there are depends on the voice, usually between 3 and 7 per line. Only sounds change, not how NPCs use grenades.&#10;&#10;Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)&#10;&#10;NPC используют все реплики о гранатах, а не только первую.&#10;Автор: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)</description>
-              <files>
-                <file source="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" destination="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Useful Idiots: companion without an enemy">
-              <description>No crash when a companion's enemy is gone at the moment the companion starts to fight.&#10;&#10;A companion can start a combat action in the same moment in which the enemy dies or disappears. The script then had no position to aim at and the game could crash. With the fix the companion looks at a point ten metres ahead until there is an enemy again. This works for all four combat styles: assault, support, guard and snipe.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Actor Damage Balancer: Sandstone and Thistle">
-              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded.&#10;&#10;This option repairs several artefacts. Sandstone: after a kill with two of them, a healing effect of 5 seconds was written into any save made in that time, and that save then gave an error at every load. Saves that are already damaged are not repaired. Thistle: it looked up the ammo of the weapon that hit, but a grenade has none, which caused a crash. Thistle and Tapeworm: their effects kept running on NPCs that Dragon's Eye had already removed. Black Angel: it returned a shot to the same body part of the attacker, which crashed with attackers that don't have it. Lucifer: a safety check for the case that the artefact is not loaded.&#10;&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень». Нет вылета, когда «Черный ангел» отражает выстрел в мутанта или вертолёт и когда «Люцифер» не загружен.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" destination="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Soulslike: crash at death and on load">
-              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them.&#10;&#10;For players of the Soulslike mode. Death: the mod looks at who did most of the damage and who landed the last hit. When stalkers did the damage but a mutant or an anomaly finished you, it treated that killer as a stalker and crashed. Loading: a save made while your items were waiting in a hidden stash could crash at every load. Hardcore saves: a name with characters such as ( ) or [ ] is refused by the game, but your other saves of that run were deleted anyway. The save made at the respawn repeated the respawn each time you loaded it. Artefacts: the mod that puts fewer artefacts into stashes also deleted your own when you opened the stash with your lost items.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его. Потерянные артефакты больше не удаляются, когда вы открываете тайник с ними.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_soulslike.script" destination="gamedata\scripts\zzz_gamma_fixes_soulslike.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
@@ -106,137 +25,6 @@
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" />
                 <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
                 <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Stripping a jammed weapon: crash">
-              <description>No crash when the Autolooter or Dot Marks strips a jammed weapon.&#10;&#10;Momopate's barrel condition mod clears the jam when a weapon is stripped, but it calls a function that doesn't exist in its script. Stripping a jammed weapon from the inventory menu failed silently. With the Autolooter or Dot Marks the game crashed, after the parts had already been removed. The fix connects the call to the right function, so stripping a jammed weapon works like stripping any other.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, когда автолутер или Dot Marks разбирает заклинившее оружие.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" destination="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Hideout Furniture Expansion: big stove loses items">
-              <description>Picking up the big stove moves everything stored in it to your inventory. Items lost earlier do not come back.&#10;&#10;The big stove has its own storage. When you picked the stove up, only the stove went to your inventory, and everything inside stayed in a hidden box that you can't reach. A stove placed again got a new, empty box. With the fix the contents go to your inventory first, just like with other furniture, so check your weight before you pick up a full stove. If the storage is not loaded yet, the pickup is refused: wait a moment and try again.&#10;&#10;Author: Expand&#10;&#10;Когда вы поднимаете большую плиту, всё её содержимое переходит в ваш инвентарь. Потерянные раньше вещи не вернутся.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_stove.script" destination="gamedata\scripts\zzz_gamma_fixes_stove.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Emissions: killed squads count as dead">
-              <description>Quests notice when an emission kills their squad.&#10;&#10;When an emission killed a member of a squad, the NPC was removed without telling the squad. The squad still disappeared, but the action that a quest has set for its death never ran, so a quest that waits for this could get stuck. The fix hands over the squad as well, and the quest can react. Emissions don't become more or less deadly. It matters mainly on 0.9.5.1 and newer, because 0.9.5 has an emission script that already does this.&#10;&#10;Author: Expand&#10;&#10;Задания замечают, что их отряд погиб от выброса.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" destination="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Lighthouse: no teleport to crows in emissions">
-              <description>Crows killed by an emission or a psi storm no longer teleport you when Lighthouse is on the belt.&#10;&#10;Emissions and psi storms kill the crows on the map, and one mod did this in your name. Lighthouse teleports you to what you kill, so with it on the belt an emission could pull you out of cover to a dead crow, even into the air. With the fix the crow counts as its own killer. The crows still die, and Lighthouse still works normally for your own kills.&#10;&#10;Author: Expand&#10;&#10;Вороны, погибшие от выброса или пси-шторма, больше не телепортируют вас, если на поясе «Маяк».&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_crows.script" destination="gamedata\scripts\zzz_gamma_fixes_crows.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Rank gain no longer fades">
-              <description>Rank rewards no longer shrink with every event until the next load. Your rank grows faster than before.&#10;&#10;Every event that raises your rank, such as a kill or a found stash, is meant to give a certain amount. A mistake divided this amount by 4 each time and kept the result, so after a few events of the same kind you got almost nothing until you loaded a save. The fix restores the amount after every event. Rewards now stay the same during the whole session, so your rank rises noticeably faster. If you like the slower progress, leave this off.&#10;&#10;Author: Expand&#10;&#10;Награды к рангу больше не уменьшаются с каждым событием до следующей загрузки. Ранг растёт быстрее, чем раньше.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_rank.script" destination="gamedata\scripts\zzz_gamma_fixes_rank.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Craft From Stashes: worn artefacts in the artefact kit">
-              <description>The artefact kit no longer lists artefacts on your belt, so it cannot use them up.&#10;&#10;Craft From Stashes replaces the window of the artefact kit, so that it also shows artefacts from nearby stashes. In doing so it lost a filter of the original, and artefacts worn on your belt were listed too. If you chose one of them as material, it was destroyed. The fix hides worn artefacts in both lists, the one to improve and the one for material. To improve an artefact, take it off the belt first.&#10;&#10;Author: Expand&#10;&#10;Набор для артефактов больше не показывает артефакты с пояса и не может их израсходовать.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" destination="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="PDA Taskboard: tasks taken twice">
-              <description>A task you already have, or just finished, can no longer be taken again from an old list.&#10;&#10;The PDA Taskboard makes its list when you press Refresh. If you took or finished one of these tasks in a conversation afterwards, it was still in the list, and clicking it started the task again, with a second reward or a second quest squad. Now every click checks if the task is still available: it must not be active or waiting to be offered again, its giver must be alive, and the simple conditions of the quest must still be true. If not, you see the message "This task is no longer available."&#10;&#10;Author: Expand&#10;&#10;Задание, которое у вас уже есть или которое вы только что выполнили, больше нельзя взять повторно из старого списка.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_taskboard.script" destination="gamedata\scripts\zzz_gamma_fixes_taskboard.script" />
-                <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
-                <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Cancelled tasks can be taken again">
-              <description>45 tasks clean up properly when you cancel them: no stuck or instantly failed retakes, no tasks that never come back. Cancelling still costs no goodwill. Also fixes a rare load crash of the pump station defence.&#10;&#10;Many tasks clean up after themselves only when they are completed or failed, not when you cancel them. Quest squads, flags and packages stayed behind. Taken again, such a task could be stuck, fail at once or give you no package, and some were never offered again. The fix adds the missing cleanup to 45 tasks, copied from what each task does when it fails, but without the loss of goodwill. In Hold the Ground and No Step Back, no more attackers are sent after you cancel. The pump station defence could also damage a save if you failed it, took it again on the Marshes and left the map; this is fixed too.&#10;&#10;Author: Expand&#10;&#10;45 заданий правильно завершаются при отмене: повторно взятые задания не зависают и не проваливаются сразу, а отменённые снова появляются. Отношения при отмене по-прежнему не портятся. Также исправлен редкий вылет при загрузке после обороны насосной станции.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_cancel.script" destination="gamedata\scripts\zzz_gamma_fixes_cancel.script" />
-                <file source="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" destination="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Ashot and Yar: missing reward">
-              <description>The delivery quest pays its reward after 7 or 8 trips too: money and a random pistol, light outfit or helmet.&#10;&#10;The delivery quest of Ashot and Yar has several levels of reward, depending on how many trips you make. The line for 7 or 8 trips had a typing mistake, and the game found no reward in it, so you got less than for fewer trips: nothing. The fix repairs this line. You get the money and one random item from the author's list. The quest can be done only once, so a reward that was already missed is not paid later.&#10;&#10;Author: Expand&#10;&#10;Задание с доставками платит и после 7 или 8 рейсов: деньги и случайный пистолет, лёгкий костюм или шлем.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" destination="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Kuznetsov: missing reward for documents">
-              <description>Each document you bring to Kuznetsov gives 50 to 250 goodwill with the army. Before, it gave nothing.&#10;&#10;Kuznetsov's conversations call a script for his rewards that was never shipped with the mod. The quest went on, but you got nothing for the documents. This option adds the missing script. Since the original was never published, the amounts come from the names used in the conversations: 50, 75, 100, 150 or 250, given as goodwill with the army. Documents you handed in earlier are not paid afterwards.&#10;&#10;Author: Expand&#10;&#10;Каждый документ, принесённый Кузнецову, даёт от 50 до 250 отношения с военными. Раньше он не давал ничего.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\barter_army.script" destination="gamedata\scripts\barter_army.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="SafeSpawn: NPCs moved back after a load">
-              <description>NPCs held during a save are no longer put back near the arrival point by every later save.&#10;&#10;SafeSpawn holds nearby NPCs for about 30 seconds after you arrive on a map. If the game was saved in this time, the list of held NPCs stayed in the save data for the rest of the session. Every save made later contained it, and loading one put these NPCs back to their old places near the arrival point. The fix removes the list as soon as nobody is held any more. The protection after arriving stays the same.&#10;&#10;Author: Expand&#10;&#10;NPC, задержанные во время сохранения, больше не возвращаются к точке прибытия при загрузке более поздних сохранений.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_safespawn.script" destination="gamedata\scripts\zzz_gamma_fixes_safespawn.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Milspec PDA: lost kill markers">
-              <description>Kill markers stay when you change options while the body or the killer is far away. No crash in the map menu of a marker without text.&#10;&#10;Milspec PDA marks your kills on the map with a short text. When you apply options or load a save, all texts are written again, but for a body or killer that is far away the mod got no text, and the marker was lost for good. Now such markers keep the text they already had. Markers that lost their text earlier can still be on the map, and opening their menu could crash the game. They are now called "unknown kill" there. Markers that are already gone do not come back.&#10;&#10;Author: Expand&#10;&#10;Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко. Нет вылета в меню карты у метки без текста.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" destination="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Fair Fast Travel: disguise option switched off">
-              <description>A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once.&#10;&#10;During a timed trip, Fair Fast Travel switches off the disguise setting "stay time", which makes NPCs suspicious when you stay near them for too long. Because of a typing mistake it wrote an empty value and never switched the setting on again, so your disguise became safer for good after the first trip. The fix switches it off only for the trip and then restores your choice. If the setting is off now and you want it, turn it on once in the gameplay options.&#10;&#10;Author: Expand&#10;&#10;Поездка больше не выключает настройку маскировки, которая следит за долгим пребыванием рядом с NPC. Если она уже выключена, включите её один раз.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_travel.script" destination="gamedata\scripts\zzz_gamma_fixes_travel.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Hideout Furniture: free batteries">
-              <description>A battery dragged on furniture is used up. Before, you kept it and got the old one as well.&#10;&#10;To change the battery in lamps, radios and other powered furniture, you can drag a new one onto it in the inventory. The furniture was charged and you got the old battery back, but the new one was not taken from you. You could repeat this and make as many batteries as you wanted. Now the battery you drag is used up, as intended. This closes a loophole, so batteries become a little more valuable.&#10;&#10;Author: Expand&#10;&#10;Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" destination="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Black Jack: a lost hand costs too much">
-              <description>A lost hand takes the bet once, not two or three times.&#10;&#10;When you lose a hand of Black Jack, the script takes the bet, but it also pays the same amount from you to yourself. The game counts that second payment as an extra loss. Depending on the version of G.A.M.M.A., a lost hand cost twice the bet (0.9.5.1) or three times the bet (0.9.5). With the fix a lost hand costs exactly the bet that you placed. Winning is not changed.&#10;&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз, а не два или три.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_blackjack.script" destination="gamedata\scripts\zzz_gamma_fixes_blackjack.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Powered Exos: Tank supply does nothing">
-              <description>The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.&#10;&#10;The Tank supply of a powered exosuit should make you hard to hurt while it is on. It used up charge and slowed you down, but the part that reduces damage was never connected to the game, so it protected you from nothing. The fix connects it, with the values of the original author: bullets do half damage, claws and knives a tenth. The charge and the slower movement stay the price for it. This is a real change of balance in favour of exosuits, so leave it off if you find them strong enough.&#10;&#10;Author: Expand&#10;&#10;Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Better Upgrade Tooltips: crash at the mechanic">
-              <description>No crash when you point at a protection or durability upgrade at a mechanic, and the numbers belong to the item being upgraded.&#10;&#10;Better Upgrade Tooltips shows what an upgrade changes in real numbers, for which it needs to know the item. The window of the mechanic never told it. If you had not opened an item's details before, or the last one was a weapon, pointing at a protection or durability upgrade crashed the game. If you had looked at another outfit, you saw the numbers for that one. Now the tooltip always uses the item in the mechanic's window. If there is none, you see the normal text of the game.&#10;&#10;Author: Expand&#10;&#10;Нет вылета при наведении на улучшение защиты или прочности у механика, а числа относятся к улучшаемому предмету.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" destination="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Personal Adjustable Waypoint: deleted objects">
-              <description>Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to.&#10;&#10;When you move the waypoint, the mod removes the invisible zone under the old one. By mistake it could remove the object at the new place instead. This happened when you moved the waypoint to open ground with the hotkey and later used "move waypoint here" in the PDA on a stash, an NPC, a squad or a base. That object was deleted from the game. The fix only lets the mod remove zones that it made itself. Objects that were already deleted do not come back.&#10;&#10;Author: Expand&#10;&#10;При переносе метки больше не удаляются тайник, NPC, отряд или место, на которое вы её ставите.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_waypoint.script" destination="gamedata\scripts\zzz_gamma_fixes_waypoint.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
@@ -257,79 +45,6 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Powered Exos: crash without the exosuit">
-              <description>No crash when you take the exosuit off right after starting its electric blast.&#10;&#10;The electric blast of a powered exosuit starts with a sound, and the discharge follows a moment later. If you took the exosuit off in between, the script still looked for it and the game crashed. Now the blast simply doesn't happen when no outfit is worn at that moment. In normal use nothing changes: damage, range and charge stay the same.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если снять экзоскелет сразу после запуска электрического разряда.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Shotgun dropped while unjamming">
-              <description>No crash and no blocked reload when you drop a shotgun while clearing a jam.&#10;&#10;While you clear a jam on a shotgun, the game remembers that an unjam is running and blocks reloading. If you dropped the shotgun in the middle of the animation, this note stayed. Reloading was blocked, and the next thing you took in hand was treated as the shotgun. With a detector, a bolt or a grenade, this crashed the game. Now the note is deleted as soon as something other than a shotgun finishes an animation. The dropped shotgun stays jammed.&#10;&#10;Author: Expand&#10;&#10;Нет вылета и блокировки перезарядки, если выбросить дробовик во время устранения клина.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" destination="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Useful Idiots: companion keys and Unstick">
-              <description>No crash when you use the waypoint keys with a selected companion, or Unstick before the first save.&#10;&#10;Two crashes in Useful Idiots. First: with two or more companions and only some of them selected, the keys to add or delete waypoints or to order a reload could crash the game. These keys have no default, so it only affects you if you set them. Now they work for the selected companions. If nobody in the selection is left, the order goes to all companions. Second: "Unstick" crashed when you used it before your first save with the mod, because its data did not exist yet. The data is now created when needed.&#10;&#10;Author: Expand&#10;&#10;Нет вылета при использовании клавиш маршрута с выбранным напарником и кнопки Unstick до первого сохранения.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_companions.script" destination="gamedata\scripts\zzz_gamma_fixes_companions.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="FDDA Redone: helmet that is gone">
-              <description>No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. No crash when a helmet, outfit or backpack is dropped before its animation.&#10;&#10;FDDA Redone plays an animation first and moves the item afterwards. If the item was gone by then, the game could crash. The fix covers three cases: a helmet that is disassembled right after you double-click it, a helmet, outfit or backpack that you drop before its animation has started, and a helmet that you took off with the hotkey and then disassembled, which could crash the game at the next save. In all these cases the action is now simply skipped. Putting on and taking off items normally works as before.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей. Нет вылета, если шлем, костюм или рюкзак выброшен до начала анимации.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_headgear.script" destination="gamedata\scripts\zzz_gamma_fixes_headgear.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Body health: injuries lost after a long load">
-              <description>Injuries stay when a load takes longer than a minute.&#10;&#10;The body health system saves the state of your limbs once a minute. Its clock started at the beginning of the load, before your real values had been read. If loading took longer than a minute, full health was saved over your injuries, and a broken arm or leg was suddenly healed. The fix starts the clock when you are in the game. You will only notice a difference if your loading times are long, for example on a hard disk or with many mods.&#10;&#10;Author: Expand&#10;&#10;Травмы сохраняются, даже если загрузка длится больше минуты.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_injuries.script" destination="gamedata\scripts\zzz_gamma_fixes_injuries.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Quick Action Wheel: crash with fewer tabs">
-              <description>No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun.&#10;&#10;Crash: when you lowered the number of tabs in the MCM while a higher tab was in use, or was the last one opened with a quick key, opening the wheel crashed the game. Now the wheel goes back to a tab that exists. Scopes: for some guns the game replaces the whole gun when you attach a scope. The wheel gave you the old scope before it knew if such a gun exists, so you could get scopes for free or even a second gun. Now nothing happens if the new combination does not exist.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Смена прицела через колесо больше не даёт лишних прицелов и второго оружия.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" destination="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="MCM: crash in the search box">
-              <description>Characters like [ ( % in the MCM search no longer crash the game, also in the main menu.&#10;&#10;The MCM treats the text in its search box as a search formula, in which characters like [ ( and % have a special meaning. If you typed one of them alone, the formula was incomplete and the game crashed at once. With the fix, such a text is simply searched as you wrote it. Normal searches work as before. This also works in the main menu, before you have loaded a game.&#10;&#10;Author: Expand&#10;&#10;Символы вроде [ ( % в поиске MCM больше не вызывают вылет, в том числе в главном меню.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" destination="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Nimble's upgrades: old gun checked">
-              <description>Nimble checks only the gun you carry now. An old one could crash the game.&#10;&#10;In his conversations Nimble checks if you carry the right gun for an upgrade, how good it is and if you have enough money. If he found no fitting gun, he went on with the one from an earlier check, even if you no longer had it. If that gun no longer existed, the game could crash. This could happen when you asked for the PKM without carrying one. Now every check starts from zero, so he only judges a gun that you have with you.&#10;&#10;Author: Expand&#10;&#10;Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" destination="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Detector after inspecting a pistol">
-              <description>The detector comes back when you drop the pistol or change its scope while inspecting it.&#10;&#10;When you inspect a pistol while holding a detector, the detector is put away and should come back after the animation. If you dropped the pistol or changed its scope during the inspection, the mod kept waiting for that pistol. The detector stayed hidden, and the mod went on using a weapon that was no longer there. The fix notices that the pistol is gone, forgets it and takes the detector out again with your next hand animation.&#10;&#10;Author: Expand&#10;&#10;Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_detector.script" destination="gamedata\scripts\zzz_gamma_fixes_detector.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Stealth Overhaul: light gem crash">
-              <description>No crash when the light gem is missing from the HUD: it is built again.&#10;&#10;The light gem shows how visible you are. It is made together with a text on the HUD, and the script expected that both are always there. If the text already existed without the gem, the script failed again and again until the game closed. How this state comes about is not known, but the error was found in several real crash logs. The fix removes the old text once, before the gem is made, so that both are built properly. How you are seen by enemies does not change.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_light_gem.script" destination="gamedata\scripts\zzz_gamma_fixes_light_gem.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
             <plugin name="New Tasks: Mirage, Baba Yaga, House of Horrors">
               <description>Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away.&#10;&#10;Mirage and Baba Yaga: these quests bring you back when you go too far from the scene. They did not check the map, so if you left Zaton or Garbage at that point, you were moved to the same coordinates on another map, where they make no sense. Now both quests pause until you return to the right map. House of Horrors: after the death of the zombie, a board disappears with an effect. If you were far away, the board was not loaded and the game crashed. Now it is removed without the effect and the quest goes on.&#10;&#10;Author: Expand&#10;&#10;Mirage и Baba Yaga больше не переносят вас в неверное место, если вы ушли на другую локацию: задания ждут вашего возвращения. Нет вылета в House of Horrors, если зомби погиб, пока вы далеко.&#10;Автор: Expand</description>
               <files>
@@ -338,26 +53,35 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Msv Above Radiation Icon: HUD crash">
-              <description>No crash while the HUD has no radiation icon.&#10;&#10;This mod shows the dose in mSv above the radiation icon, and it takes for granted that the icon exists. If the icon is missing from the list of the HUD, the update of the HUD stopped with an error, which can close the game. This was seen in a real crash log. The fix adds an invisible icon for the length of the update, so that the script has something to work with. When the icon is there, everything looks and works as before.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, пока на экране нет значка радиации.&#10;Автор: Expand</description>
+            <plugin name='Tasks QoL Pack: "nil" in fetch tasks'>
+              <description>Fetch task descriptions name the giver, place and item. No crash when you hand in a gun without stored parts.&#10;&#10;The descriptions of some fetch tasks have places for three things: who wants the item, where that person is and what the item is. The task script filled in only the item, so the text on the task card contained "nil". The fix fills in all three, and the amount if more than one is needed. The second part is about tasks that ask for a gun: the script rates the gun by its parts and failed when the gun had no saved list of parts. Such a gun is now rated by its overall condition.&#10;&#10;Author: Expand&#10;&#10;В описаниях заданий на доставку указаны заказчик, место и предмет вместо "nil". Нет вылета при сдаче оружия, для которого не сохранены детали.&#10;Автор: Expand</description>
               <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" destination="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" />
+                <file source="gamedata\scripts\zzz_gamma_fixes_fetch.script" destination="gamedata\scripts\zzz_gamma_fixes_fetch.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Zone Recycle Bin: crash after leaving">
-              <description>No crash when a binned item or the portable bin is gone before it is deleted. An item is also deleted when you walk away from the bin, but not after a load or on another map.&#10;&#10;The recycle bin deletes an item some time after you throw it in. If the item, or a portable bin, was already gone at that moment, for example because you had walked away, the game crashed. Now the bin notes the number and the type of the item and checks both before it deletes anything, so it can't hit something else. If you took the item back in time, you keep it. Items that wait for their deletion while you load a save or change the map stay where they are.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы отошли от корзины, но не после загрузки или на другой локации.&#10;Автор: Expand</description>
+            <plugin name="Cancelled tasks can be taken again">
+              <description>45 tasks clean up properly when you cancel them: no stuck or instantly failed retakes, no tasks that never come back. Cancelling still costs no goodwill. Also fixes a rare load crash of the pump station defence.&#10;&#10;Many tasks clean up after themselves only when they are completed or failed, not when you cancel them. Quest squads, flags and packages stayed behind. Taken again, such a task could be stuck, fail at once or give you no package, and some were never offered again. The fix adds the missing cleanup to 45 tasks, copied from what each task does when it fails, but without the loss of goodwill. In Hold the Ground and No Step Back, no more attackers are sent after you cancel. The pump station defence could also damage a save if you failed it, took it again on the Marshes and left the map; this is fixed too.&#10;&#10;Author: Expand&#10;&#10;45 заданий правильно завершаются при отмене: повторно взятые задания не зависают и не проваливаются сразу, а отменённые снова появляются. Отношения при отмене по-прежнему не портятся. Также исправлен редкий вылет при загрузке после обороны насосной станции.&#10;Автор: Expand</description>
               <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" destination="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" />
+                <file source="gamedata\scripts\zzz_gamma_fixes_cancel.script" destination="gamedata\scripts\zzz_gamma_fixes_cancel.script" />
+                <file source="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" destination="gamedata\configs\misc\task\mod_task_manager_zzz_gamma_fixes_cancel.ltx" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_cancel.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Inventory stats bars: item used up">
-              <description>No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.&#10;&#10;With the inventory open, the mod remembers the item under the mouse, so that it can show its full stats when you press a key. If you used up that item with a hotkey, for example the last bandage, and then pressed the key for the stats, the mod asked for an item that no longer existed, which could crash the game. Now it checks first that the item is still there and otherwise shows nothing.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если израсходовать предмет под курсором горячей клавишей, а затем нажать клавишу полных характеристик.&#10;Автор: Expand</description>
+            <plugin name="PDA Taskboard: tasks taken twice">
+              <description>A task you already have, or just finished, can no longer be taken again from an old list.&#10;&#10;The PDA Taskboard makes its list when you press Refresh. If you took or finished one of these tasks in a conversation afterwards, it was still in the list, and clicking it started the task again, with a second reward or a second quest squad. Now every click checks if the task is still available: it must not be active or waiting to be offered again, its giver must be alive, and the simple conditions of the quest must still be true. If not, you see the message "This task is no longer available."&#10;&#10;Author: Expand&#10;&#10;Задание, которое у вас уже есть или которое вы только что выполнили, больше нельзя взять повторно из старого списка.&#10;Автор: Expand</description>
               <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" destination="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" />
-                <file source="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" />
+                <file source="gamedata\scripts\zzz_gamma_fixes_taskboard.script" destination="gamedata\scripts\zzz_gamma_fixes_taskboard.script" />
+                <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
+                <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Ashot and Yar: missing reward">
+              <description>The delivery quest pays its reward after 7 or 8 trips too: money and a random pistol, light outfit or helmet.&#10;&#10;The delivery quest of Ashot and Yar has several levels of reward, depending on how many trips you make. The line for 7 or 8 trips had a typing mistake, and the game found no reward in it, so you got less than for fewer trips: nothing. The fix repairs this line. You get the money and one random item from the author's list. The quest can be done only once, so a reward that was already missed is not paid later.&#10;&#10;Author: Expand&#10;&#10;Задание с доставками платит и после 7 или 8 рейсов: деньги и случайный пистолет, лёгкий костюм или шлем.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" destination="gamedata\configs\plugins\mod_aysd_gamma_fixes.ltx" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
@@ -369,6 +93,56 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
+            <plugin name="Emissions: killed squads count as dead">
+              <description>Quests notice when an emission kills their squad.&#10;&#10;When an emission killed a member of a squad, the NPC was removed without telling the squad. The squad still disappeared, but the action that a quest has set for its death never ran, so a quest that waits for this could get stuck. The fix hands over the squad as well, and the quest can react. Emissions don't become more or less deadly. It matters mainly on 0.9.5.1 and newer, because 0.9.5 has an emission script that already does this.&#10;&#10;Author: Expand&#10;&#10;Задания замечают, что их отряд погиб от выброса.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" destination="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Tasks Guide Spot: wrong map tooltip">
+              <description>Guide NPC markers show the offer text, not unrelated PDA tips. Includes the blue map marker.&#10;&#10;When an NPC looks for a guide, Tasks Guide Spot puts a marker on the map with the text of the offer. The original took the text from the last PDA message, whatever it was, so the marker could show an unrelated tip or appear when there was no offer at all. The fix only accepts the text of the guide offer itself. The marker is blue, appears with the offer and disappears after you talk to that NPC. It replaces the script of Tasks Guide Spot, so skip this option if you have disabled that mod.&#10;&#10;Author: Expand (original Tasks Guide Spot by SaloEater)&#10;&#10;Метки проводников показывают текст предложения, а не посторонние сообщения КПК. С синей меткой на карте.&#10;Автор: Expand (original Tasks Guide Spot by SaloEater)</description>
+              <files>
+                <file source="gamedata\scripts\zzz_tasks_guide.script" destination="gamedata\scripts\zzz_tasks_guide.script" />
+                <file source="gamedata\scripts\modxml_gef_map_spots.script" destination="gamedata\scripts\modxml_gef_map_spots.script" />
+                <file source="gamedata\configs\ui\gef_map_spots_task_guide.xml" destination="gamedata\configs\ui\gef_map_spots_task_guide.xml" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Combat, health and anomalies / Бой, здоровье и аномалии" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Soulslike: crash at death and on load">
+              <description>No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them.&#10;&#10;For players of the Soulslike mode. Death: the mod looks at who did most of the damage and who landed the last hit. When stalkers did the damage but a mutant or an anomaly finished you, it treated that killer as a stalker and crashed. Loading: a save made while your items were waiting in a hidden stash could crash at every load. Hardcore saves: a name with characters such as ( ) or [ ] is refused by the game, but your other saves of that run were deleted anyway. The save made at the respawn repeated the respawn each time you loaded it. Artefacts: the mod that puts fewer artefacts into stashes also deleted your own when you opened the stash with your lost items.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, когда после урона от сталкеров вас добивает мутант или аномалия. Нет вылета при загрузке сохранения, сделанного до того, как вы вернули спрятанные вещи. Хардкорные сохранения: недопустимое имя больше не удаляет остальные сохранения, а сохранение после возрождения не повторяет его. Потерянные артефакты больше не удаляются, когда вы открываете тайник с ними.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_soulslike.script" destination="gamedata\scripts\zzz_gamma_fixes_soulslike.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_soulslike.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Actor Damage Balancer: Sandstone and Thistle">
+              <description>No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded.&#10;&#10;This option repairs several artefacts. Sandstone: after a kill with two of them, a healing effect of 5 seconds was written into any save made in that time, and that save then gave an error at every load. Saves that are already damaged are not repaired. Thistle: it looked up the ammo of the weapon that hit, but a grenade has none, which caused a crash. Thistle and Tapeworm: their effects kept running on NPCs that Dragon's Eye had already removed. Black Angel: it returned a shot to the same body part of the attacker, which crashed with attackers that don't have it. Lucifer: a safety check for the case that the artefact is not loaded.&#10;&#10;Author: Expand&#10;&#10;Сохранения больше не ломаются после убийства с двумя «Песчаниками» на поясе. Нет вылета, когда граната попадает в мутанта, а на поясе «Репейник»: теперь он действует на гранаты так же, как на любое другое попадание. Нет вылета, когда «Глаз дракона» убирает NPC, на которого ещё действует «Репейник» или «Цепень». Нет вылета, когда «Черный ангел» отражает выстрел в мутанта или вертолёт и когда «Люцифер» не загружен.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" destination="gamedata\scripts\zzz_gamma_fixes_damage_balancer.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_damage_balancer.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Body health: injuries lost after a long load">
+              <description>Injuries stay when a load takes longer than a minute.&#10;&#10;The body health system saves the state of your limbs once a minute. Its clock started at the beginning of the load, before your real values had been read. If loading took longer than a minute, full health was saved over your injuries, and a broken arm or leg was suddenly healed. The fix starts the clock when you are in the game. You will only notice a difference if your loading times are long, for example on a hard disk or with many mods.&#10;&#10;Author: Expand&#10;&#10;Травмы сохраняются, даже если загрузка длится больше минуты.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_injuries.script" destination="gamedata\scripts\zzz_gamma_fixes_injuries.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Lighthouse: no teleport to crows in emissions">
+              <description>Crows killed by an emission or a psi storm no longer teleport you when Lighthouse is on the belt.&#10;&#10;Emissions and psi storms kill the crows on the map, and one mod did this in your name. Lighthouse teleports you to what you kill, so with it on the belt an emission could pull you out of cover to a dead crow, even into the air. With the fix the crow counts as its own killer. The crows still die, and Lighthouse still works normally for your own kills.&#10;&#10;Author: Expand&#10;&#10;Вороны, погибшие от выброса или пси-шторма, больше не телепортируют вас, если на поясе «Маяк».&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_crows.script" destination="gamedata\scripts\zzz_gamma_fixes_crows.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
             <plugin name="Dynamic anomalies: deleted objects">
               <description>An emission no longer deletes objects that got the number of an old artefact.&#10;&#10;After an emission, dynamic anomalies remove their old artefacts, which are remembered by a number. If an artefact had already disappeared in another way, its number could belong to something new by then, for example an item in your backpack, and the emission deleted that instead. The fix compares the type of the object before it is deleted. If it doesn't match, only the old note is removed. Real old artefacts are still cleaned up, and new ones appear as before.&#10;&#10;Author: Expand&#10;&#10;Выброс больше не удаляет объекты, получившие номер старого артефакта.&#10;Автор: Expand</description>
               <files>
@@ -376,10 +150,264 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
+          </plugins>
+        </group>
+        <group name="Weapons and equipment / Оружие и снаряжение" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Stripping a jammed weapon: crash">
+              <description>No crash when the Autolooter or Dot Marks strips a jammed weapon.&#10;&#10;Momopate's barrel condition mod clears the jam when a weapon is stripped, but it calls a function that doesn't exist in its script. Stripping a jammed weapon from the inventory menu failed silently. With the Autolooter or Dot Marks the game crashed, after the parts had already been removed. The fix connects the call to the right function, so stripping a jammed weapon works like stripping any other.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, когда автолутер или Dot Marks разбирает заклинившее оружие.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" destination="gamedata\scripts\zzz_gamma_fixes_jammed_strip.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Shotgun dropped while unjamming">
+              <description>No crash and no blocked reload when you drop a shotgun while clearing a jam.&#10;&#10;While you clear a jam on a shotgun, the game remembers that an unjam is running and blocks reloading. If you dropped the shotgun in the middle of the animation, this note stayed. Reloading was blocked, and the next thing you took in hand was treated as the shotgun. With a detector, a bolt or a grenade, this crashed the game. Now the note is deleted as soon as something other than a shotgun finishes an animation. The dropped shotgun stays jammed.&#10;&#10;Author: Expand&#10;&#10;Нет вылета и блокировки перезарядки, если выбросить дробовик во время устранения клина.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" destination="gamedata\scripts\zzz_gamma_fixes_shotgun_unjam.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="FDDA Redone: helmet that is gone">
+              <description>No crash when a helmet is disassembled before its animation starts, or after you took it off with the hotkey. No crash when a helmet, outfit or backpack is dropped before its animation.&#10;&#10;FDDA Redone plays an animation first and moves the item afterwards. If the item was gone by then, the game could crash. The fix covers three cases: a helmet that is disassembled right after you double-click it, a helmet, outfit or backpack that you drop before its animation has started, and a helmet that you took off with the hotkey and then disassembled, which could crash the game at the next save. In all these cases the action is now simply skipped. Putting on and taking off items normally works as before.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если шлем разобран до начала анимации или после того, как вы сняли его горячей клавишей. Нет вылета, если шлем, костюм или рюкзак выброшен до начала анимации.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_headgear.script" destination="gamedata\scripts\zzz_gamma_fixes_headgear.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_headgear.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Powered Exos: crash without the exosuit">
+              <description>No crash when you take the exosuit off right after starting its electric blast.&#10;&#10;The electric blast of a powered exosuit starts with a sound, and the discharge follows a moment later. If you took the exosuit off in between, the script still looked for it and the game crashed. Now the blast simply doesn't happen when no outfit is worn at that moment. In normal use nothing changes: damage, range and charge stay the same.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если снять экзоскелет сразу после запуска электрического разряда.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_blast.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Nimble's upgrades: old gun checked">
+              <description>Nimble checks only the gun you carry now. An old one could crash the game.&#10;&#10;In his conversations Nimble checks if you carry the right gun for an upgrade, how good it is and if you have enough money. If he found no fitting gun, he went on with the one from an earlier check, even if you no longer had it. If that gun no longer existed, the game could crash. This could happen when you asked for the PKM without carrying one. Now every check starts from zero, so he only judges a gun that you have with you.&#10;&#10;Author: Expand&#10;&#10;Шустрый проверяет только то оружие, которое сейчас у вас. Старое могло вызвать вылет.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" destination="gamedata\scripts\zzz_gamma_fixes_nimble_trade.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Weapon Cover Tilt: jiggle during animations">
+              <description>No weapon jiggle and rattle near walls during ammo check and similar animations.&#10;&#10;Weapon Cover Tilt turns your weapon away when you stand close to a wall. It pauses while you reload, but not during other animations such as checking the ammo, inspecting the weapon or loading single rounds. The weapon was then pushed up and down many times per second, with a rattling sound. Now the tilt also pauses during these animations and comes back when they end.&#10;&#10;Author: Expand&#10;&#10;Оружие не дёргается и не гремит у стен во время проверки магазина и похожих анимаций.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\wct_animation_fix.script" destination="gamedata\scripts\wct_animation_fix.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Detector after inspecting a pistol">
+              <description>The detector comes back when you drop the pistol or change its scope while inspecting it.&#10;&#10;When you inspect a pistol while holding a detector, the detector is put away and should come back after the animation. If you dropped the pistol or changed its scope during the inspection, the mod kept waiting for that pistol. The detector stayed hidden, and the mod went on using a weapon that was no longer there. The fix notices that the pistol is gone, forgets it and takes the detector out again with your next hand animation.&#10;&#10;Author: Expand&#10;&#10;Детектор возвращается, если во время осмотра выбросить пистолет или сменить на нём прицел.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_detector.script" destination="gamedata\scripts\zzz_gamma_fixes_detector.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_detector.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Companions and NPCs / Напарники и NPC" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Useful Idiots: companion without an enemy">
+              <description>No crash when a companion's enemy is gone at the moment the companion starts to fight.&#10;&#10;A companion can start a combat action in the same moment in which the enemy dies or disappears. The script then had no position to aim at and the game could crash. With the fix the companion looks at a point ten metres ahead until there is an enemy again. This works for all four combat styles: assault, support, guard and snipe.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Useful Idiots: companion keys and Unstick">
+              <description>No crash when you use the waypoint keys with a selected companion, or Unstick before the first save.&#10;&#10;Two crashes in Useful Idiots. First: with two or more companions and only some of them selected, the keys to add or delete waypoints or to order a reload could crash the game. These keys have no default, so it only affects you if you set them. Now they work for the selected companions. If nobody in the selection is left, the order goes to all companions. Second: "Unstick" crashed when you used it before your first save with the mod, because its data did not exist yet. The data is now created when needed.&#10;&#10;Author: Expand&#10;&#10;Нет вылета при использовании клавиш маршрута с выбранным напарником и кнопки Unstick до первого сохранения.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_companions.script" destination="gamedata\scripts\zzz_gamma_fixes_companions.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Voiced Actor Refined: companion error">
+              <description>No error when a companion squad has no valid commander.&#10;&#10;Voiced Actor Refined often checks how far away your companions are, to choose fitting lines. A squad can be without a valid leader for a while, and the check then failed with an error. Now such a squad counts as too far away until it has a leader again. The option does nothing if D.O.G.M.A is installed, which has the same fix.&#10;&#10;Author: Dorn (D.O.G.M.A)&#10;&#10;Нет ошибки, когда у отряда напарников нет командира.&#10;Автор: Dorn (D.O.G.M.A)</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" destination="gamedata\scripts\zzz_gamma_fixes_voiced_actor.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="SafeSpawn: NPCs moved back after a load">
+              <description>NPCs held during a save are no longer put back near the arrival point by every later save.&#10;&#10;SafeSpawn holds nearby NPCs for about 30 seconds after you arrive on a map. If the game was saved in this time, the list of held NPCs stayed in the save data for the rest of the session. Every save made later contained it, and loading one put these NPCs back to their old places near the arrival point. The fix removes the list as soon as nobody is held any more. The protection after arriving stays the same.&#10;&#10;Author: Expand&#10;&#10;NPC, задержанные во время сохранения, больше не возвращаются к точке прибытия при загрузке более поздних сохранений.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_safespawn.script" destination="gamedata\scripts\zzz_gamma_fixes_safespawn.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_safespawn.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="NPC grenade shouts: more than one line">
+              <description>NPCs use all grenade voice lines, not always the first.&#10;&#10;The game looks for voice recordings by the beginning of their file names. For the two grenade lines, "I'm throwing a grenade" and "watch out, a grenade", the full name of the first recording was given, so NPCs normally used only that one. The fix gives the common beginning of the names, and the game finds all recordings. How many there are depends on the voice, usually between 3 and 7 per line. Only sounds change, not how NPCs use grenades.&#10;&#10;Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)&#10;&#10;NPC используют все реплики о гранатах, а не только первую.&#10;Автор: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)</description>
+              <files>
+                <file source="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" destination="gamedata\configs\mod_system_npcs_grenade_logic_fixed.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Inventory, crafting and hideout / Инвентарь, крафт и убежище" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Better Upgrade Tooltips: crash at the mechanic">
+              <description>No crash when you point at a protection or durability upgrade at a mechanic, and the numbers belong to the item being upgraded.&#10;&#10;Better Upgrade Tooltips shows what an upgrade changes in real numbers, for which it needs to know the item. The window of the mechanic never told it. If you had not opened an item's details before, or the last one was a weapon, pointing at a protection or durability upgrade crashed the game. If you had looked at another outfit, you saw the numbers for that one. Now the tooltip always uses the item in the mechanic's window. If there is none, you see the normal text of the game.&#10;&#10;Author: Expand&#10;&#10;Нет вылета при наведении на улучшение защиты или прочности у механика, а числа относятся к улучшаемому предмету.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" destination="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Inventory stats bars: item used up">
+              <description>No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.&#10;&#10;With the inventory open, the mod remembers the item under the mouse, so that it can show its full stats when you press a key. If you used up that item with a hotkey, for example the last bandage, and then pressed the key for the stats, the mod asked for an item that no longer existed, which could crash the game. Now it checks first that the item is still there and otherwise shows nothing.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если израсходовать предмет под курсором горячей клавишей, а затем нажать клавишу полных характеристик.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" destination="gamedata\scripts\zzz_gamma_fixes_inventory_bars.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_inventory_bars.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Zone Recycle Bin: crash after leaving">
+              <description>No crash when a binned item or the portable bin is gone before it is deleted. An item is also deleted when you walk away from the bin, but not after a load or on another map.&#10;&#10;The recycle bin deletes an item some time after you throw it in. If the item, or a portable bin, was already gone at that moment, for example because you had walked away, the game crashed. Now the bin notes the number and the type of the item and checks both before it deletes anything, so it can't hit something else. If you took the item back in time, you keep it. Items that wait for their deletion while you load a save or change the map stay where they are.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы отошли от корзины, но не после загрузки или на другой локации.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" destination="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Hideout Furniture Expansion: big stove loses items">
+              <description>Picking up the big stove moves everything stored in it to your inventory. Items lost earlier do not come back.&#10;&#10;The big stove has its own storage. When you picked the stove up, only the stove went to your inventory, and everything inside stayed in a hidden box that you can't reach. A stove placed again got a new, empty box. With the fix the contents go to your inventory first, just like with other furniture, so check your weight before you pick up a full stove. If the storage is not loaded yet, the pickup is refused: wait a moment and try again.&#10;&#10;Author: Expand&#10;&#10;Когда вы поднимаете большую плиту, всё её содержимое переходит в ваш инвентарь. Потерянные раньше вещи не вернутся.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_stove.script" destination="gamedata\scripts\zzz_gamma_fixes_stove.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Craft From Stashes: worn artefacts in the artefact kit">
+              <description>The artefact kit no longer lists artefacts on your belt, so it cannot use them up.&#10;&#10;Craft From Stashes replaces the window of the artefact kit, so that it also shows artefacts from nearby stashes. In doing so it lost a filter of the original, and artefacts worn on your belt were listed too. If you chose one of them as material, it was destroyed. The fix hides worn artefacts in both lists, the one to improve and the one for material. To improve an artefact, take it off the belt first.&#10;&#10;Author: Expand&#10;&#10;Набор для артефактов больше не показывает артефакты с пояса и не может их израсходовать.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" destination="gamedata\scripts\zzz_gamma_fixes_artefact_kit.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Autolooter: leftovers after first key press">
+              <description>The Autolooter waits for disassembled parts before taking everything.&#10;&#10;With automatic disassembly on, the Autolooter took the items from a body before the parts of the disassembled weapons and outfits had arrived in it. Those parts stayed behind and you had to press the key a second time. The fix makes the Autolooter wait until everything has arrived. With item animations on, this can take about 3 seconds. There is a time limit, so it never waits forever.&#10;&#10;Author: Expand&#10;&#10;Автолутер дожидается разобранных деталей и забирает всё с первого нажатия.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzzz_alf_patch.script" destination="gamedata\scripts\zzzz_alf_patch.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name='Hideout Furniture: radio "File not found"'>
+              <description>The placed radio reads only .ogg files.&#10;&#10;When a radio is placed, it reads the folders with music and treats every file in them as a song. Other files, such as text files or pictures, then cause "File not found" errors in the log. With this fix the radio only sees .ogg files, the only format the game can play. Your own music still works as long as it is in .ogg format.&#10;&#10;Author: Expand&#10;&#10;Радиоприёмник читает только файлы .ogg.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_radio.script" destination="gamedata\scripts\zzz_gamma_fixes_radio.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Interface, map and travel / Интерфейс, карта и перемещение" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="MCM: crash in the search box">
+              <description>Characters like [ ( % in the MCM search no longer crash the game, also in the main menu.&#10;&#10;The MCM treats the text in its search box as a search formula, in which characters like [ ( and % have a special meaning. If you typed one of them alone, the formula was incomplete and the game crashed at once. With the fix, such a text is simply searched as you wrote it. Normal searches work as before. This also works in the main menu, before you have loaded a game.&#10;&#10;Author: Expand&#10;&#10;Символы вроде [ ( % в поиске MCM больше не вызывают вылет, в том числе в главном меню.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" destination="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Quick Action Wheel: crash with fewer tabs">
+              <description>No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun.&#10;&#10;Crash: when you lowered the number of tabs in the MCM while a higher tab was in use, or was the last one opened with a quick key, opening the wheel crashed the game. Now the wheel goes back to a tab that exists. Scopes: for some guns the game replaces the whole gun when you attach a scope. The wheel gave you the old scope before it knew if such a gun exists, so you could get scopes for free or even a second gun. Now nothing happens if the new combination does not exist.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если уменьшить число вкладок, когда открыта одна из последних. Смена прицела через колесо больше не даёт лишних прицелов и второго оружия.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" destination="gamedata\scripts\zzz_gamma_fixes_action_wheel.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Stealth Overhaul: light gem crash">
+              <description>No crash when the light gem is missing from the HUD: it is built again.&#10;&#10;The light gem shows how visible you are. It is made together with a text on the HUD, and the script expected that both are always there. If the text already existed without the gem, the script failed again and again until the game closed. How this state comes about is not known, but the error was found in several real crash logs. The fix removes the old text once, before the gem is made, so that both are built properly. How you are seen by enemies does not change.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, если индикатор освещённости пропал с экрана: он создаётся заново.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_light_gem.script" destination="gamedata\scripts\zzz_gamma_fixes_light_gem.script" />
+                <file source="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_light_gem.ltx" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Msv Above Radiation Icon: HUD crash">
+              <description>No crash while the HUD has no radiation icon.&#10;&#10;This mod shows the dose in mSv above the radiation icon, and it takes for granted that the icon exists. If the icon is missing from the list of the HUD, the update of the HUD stopped with an error, which can close the game. This was seen in a real crash log. The fix adds an invisible icon for the length of the update, so that the script has something to work with. When the icon is there, everything looks and works as before.&#10;&#10;Author: Expand&#10;&#10;Нет вылета, пока на экране нет значка радиации.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" destination="gamedata\scripts\zzz_gamma_fixes_radiation_icon.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Milspec PDA: lost kill markers">
+              <description>Kill markers stay when you change options while the body or the killer is far away. No crash in the map menu of a marker without text.&#10;&#10;Milspec PDA marks your kills on the map with a short text. When you apply options or load a save, all texts are written again, but for a body or killer that is far away the mod got no text, and the marker was lost for good. Now such markers keep the text they already had. Markers that lost their text earlier can still be on the map, and opening their menu could crash the game. They are now called "unknown kill" there. Markers that are already gone do not come back.&#10;&#10;Author: Expand&#10;&#10;Метки убийств не пропадают, если менять настройки, когда тело или убийца далеко. Нет вылета в меню карты у метки без текста.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" destination="gamedata\scripts\zzz_gamma_fixes_kill_markers.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Personal Adjustable Waypoint: deleted objects">
+              <description>Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to.&#10;&#10;When you move the waypoint, the mod removes the invisible zone under the old one. By mistake it could remove the object at the new place instead. This happened when you moved the waypoint to open ground with the hotkey and later used "move waypoint here" in the PDA on a stash, an NPC, a squad or a base. That object was deleted from the game. The fix only lets the mod remove zones that it made itself. Objects that were already deleted do not come back.&#10;&#10;Author: Expand&#10;&#10;При переносе метки больше не удаляются тайник, NPC, отряд или место, на которое вы её ставите.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_waypoint.script" destination="gamedata\scripts\zzz_gamma_fixes_waypoint.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Fair Fast Travel: disguise option switched off">
+              <description>A timed trip no longer switches off the disguise option for staying too long near NPCs. If it is already off, turn it on again once.&#10;&#10;During a timed trip, Fair Fast Travel switches off the disguise setting "stay time", which makes NPCs suspicious when you stay near them for too long. Because of a typing mistake it wrote an empty value and never switched the setting on again, so your disguise became safer for good after the first trip. The fix switches it off only for the trip and then restores your choice. If the setting is off now and you want it, turn it on once in the gameplay options.&#10;&#10;Author: Expand&#10;&#10;Поездка больше не выключает настройку маскировки, которая следит за долгим пребыванием рядом с NPC. Если она уже выключена, включите её один раз.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_travel.script" destination="gamedata\scripts\zzz_gamma_fixes_travel.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Changes balance: read first / Меняет баланс: сначала прочитайте" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Rank gain no longer fades">
+              <description>Rank rewards no longer shrink with every event until the next load. Your rank grows faster than before.&#10;&#10;Every event that raises your rank, such as a kill or a found stash, is meant to give a certain amount. A mistake divided this amount by 4 each time and kept the result, so after a few events of the same kind you got almost nothing until you loaded a save. The fix restores the amount after every event. Rewards now stay the same during the whole session, so your rank rises noticeably faster. If you like the slower progress, leave this off.&#10;&#10;Author: Expand&#10;&#10;Награды к рангу больше не уменьшаются с каждым событием до следующей загрузки. Ранг растёт быстрее, чем раньше.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_rank.script" destination="gamedata\scripts\zzz_gamma_fixes_rank.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Powered Exos: Tank supply does nothing">
+              <description>The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.&#10;&#10;The Tank supply of a powered exosuit should make you hard to hurt while it is on. It used up charge and slowed you down, but the part that reduces damage was never connected to the game, so it protected you from nothing. The fix connects it, with the values of the original author: bullets do half damage, claws and knives a tenth. The charge and the slower movement stay the price for it. This is a real change of balance in favour of exosuits, so leave it off if you find them strong enough.&#10;&#10;Author: Expand&#10;&#10;Режим «Танк» защищает, пока он включён: половина урона от пуль, десятая часть от когтей и ножей. Экзоскелеты с ним становятся намного сильнее.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" destination="gamedata\scripts\zzz_gamma_fixes_exo_tank.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Hideout Furniture: free batteries">
+              <description>A battery dragged on furniture is used up. Before, you kept it and got the old one as well.&#10;&#10;To change the battery in lamps, radios and other powered furniture, you can drag a new one onto it in the inventory. The furniture was charged and you got the old battery back, but the new one was not taken from you. You could repeat this and make as many batteries as you wanted. Now the battery you drag is used up, as intended. This closes a loophole, so batteries become a little more valuable.&#10;&#10;Author: Expand&#10;&#10;Батарейка, перетащенная на мебель, расходуется. Раньше она оставалась у вас вместе со старой.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" destination="gamedata\scripts\zzz_gamma_fixes_furniture_battery.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Black Jack: a lost hand costs too much">
+              <description>A lost hand takes the bet once, not two or three times.&#10;&#10;When you lose a hand of Black Jack, the script takes the bet, but it also pays the same amount from you to yourself. The game counts that second payment as an extra loss. Depending on the version of G.A.M.M.A., a lost hand cost twice the bet (0.9.5.1) or three times the bet (0.9.5). With the fix a lost hand costs exactly the bet that you placed. Winning is not changed.&#10;&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз, а не два или три.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\zzz_gamma_fixes_blackjack.script" destination="gamedata\scripts\zzz_gamma_fixes_blackjack.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
+            <plugin name="Kuznetsov: missing reward for documents">
+              <description>Each document you bring to Kuznetsov gives 50 to 250 goodwill with the army. Before, it gave nothing.&#10;&#10;Kuznetsov's conversations call a script for his rewards that was never shipped with the mod. The quest went on, but you got nothing for the documents. This option adds the missing script. Since the original was never published, the amounts come from the names used in the conversations: 50, 75, 100, 150 or 250, given as goodwill with the army. Documents you handed in earlier are not paid afterwards.&#10;&#10;Author: Expand&#10;&#10;Каждый документ, принесённый Кузнецову, даёт от 50 до 250 отношения с военными. Раньше он не давал ничего.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\barter_army.script" destination="gamedata\scripts\barter_army.script" />
+              </files>
+              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            </plugin>
             <plugin name="New Tasks: Urgent Orders are given again">
               <description>Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks.&#10;&#10;The mod checks if five days have passed since your last order, but it converted the date twice, so the answer was always no and the task never appeared. The fix corrects this check. Please note that you don't accept Urgent Orders in a conversation: the task is given to you when its conditions are met, and the time starts at once. If you don't want to be interrupted in this way, leave the option off. It has no effect for members of other factions.&#10;&#10;Author: Expand&#10;&#10;По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" destination="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" />
+              </files>
+              <typeDescriptor><type name="Optional" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Only for G.A.M.M.A. 0.9.5 / Только для G.A.M.M.A. 0.9.5" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="G.A.M.M.A. UI: faction prices error (0.9.5 only)">
+              <description>Removes the "faction_stocks" script error on every start. Prices stay as they were. Only for G.A.M.M.A. 0.9.5: newer versions no longer have this script.&#10;&#10;A script of G.A.M.M.A. UI wants to change prices by faction, but it asks for another script that was never shipped. It therefore stops with an error at every start and has never changed a price. This option replaces it with an empty file: the error is gone from the log and prices stay exactly as you know them. If your version is 0.9.5.1 or newer, leave this off.&#10;&#10;Author: Expand&#10;&#10;Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются. Только для G.A.M.M.A. 0.9.5: в новых версиях этого скрипта уже нет.&#10;Автор: Expand</description>
+              <files>
+                <file source="gamedata\scripts\a_faction_prices.script" destination="gamedata\scripts\a_faction_prices.script" />
               </files>
               <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
