@@ -100,4 +100,6 @@ Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-
 
 ## Open items
 - 1.1.0 to 1.4.0: not tested in game.
+- Review 2026-12-29 (`docs/reviews/2026-12-29-real-or-fake-fixes.md`): 1 High, 4 Medium open, waiting for Expand's OK. Rules and
+  game facts: `docs/rules.md`, `docs/game-facts.md`.
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).
