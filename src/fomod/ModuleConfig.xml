@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.4.1-test3</moduleName>
+  <moduleName>GAMMA Fixes 1.4.1-test4</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -382,17 +382,6 @@
                 <file source="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" destination="gamedata\scripts\zzz_gamma_fixes_urgent_orders.script" />
               </files>
               <typeDescriptor><type name="Optional" /></typeDescriptor>
-            </plugin>
-          </plugins>
-        </group>
-        <group name="Fixes for extra mods / Исправления дополнительных модов" type="SelectAny">
-          <plugins order="Explicit">
-            <plugin name="Brutal Handwork + Mouse Wheel Weapon Control">
-              <description>The weapon is no longer raised and lowered at once with a detector out.&#10;&#10;Only useful if you have both mods: Brutal Handwork and Road to Vostok Mouse Wheel Weapon Control. With a detector or another gadget in the left hand, Brutal Handwork wants to hold the weapon up, while the mouse wheel mod wants to keep it lowered. Both gave their orders all the time, and the weapon jumped between the two positions. With the fix, the mouse wheel mod pauses while a gadget is out. It remembers your choice, and the weapon is lowered again after you put the gadget away.&#10;&#10;Author: Expand&#10;&#10;Оружие больше не поднимается и опускается одновременно с детектором в руках.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\wct_animation_fix_lift.script" destination="gamedata\scripts\wct_animation_fix_lift.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
           </plugins>
         </group>

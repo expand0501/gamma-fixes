@@ -1,6 +1,6 @@
 # GAMMA Fixes
 
-Small fixes for S.T.A.L.K.E.R. Anomaly G.A.M.M.A. and some extra mods, each selectable in the installer.
+Small fixes for S.T.A.L.K.E.R. Anomaly G.A.M.M.A., each selectable in the installer.
 
 **[Download](https://github.com/expand0501/gamma-fixes/releases/latest)** and install the zip with Mod Organizer 2.
 Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settings.
@@ -57,7 +57,6 @@ Put it below the mods it fixes. Safe to add or remove mid-playthrough. No settin
 - **Item from a corpse tasks: wrong targets** — These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse. Author: Expand.
 - **Dynamic anomalies: deleted objects** — An emission no longer deletes objects that got the number of an old artefact. Author: Expand.
 - **New Tasks: Urgent Orders are given again** — Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks. Author: Expand.
-- **Brutal Handwork + Mouse Wheel Weapon Control** — The weapon is no longer raised and lowered at once with a detector out. Author: Expand.
 
 Bugs: open an issue with your `xray_*.log`.
 
@@ -65,7 +64,7 @@ Bugs: open an issue with your `xray_*.log`.
 
 ## По-русски
 
-Небольшие исправления для G.A.M.M.A. и дополнительных модов; нужные выбираются в установщике.
+Небольшие исправления для G.A.M.M.A.; нужные выбираются в установщике.
 
 - **G.A.M.M.A. UI: faction prices error (0.9.5 only)** — Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются. Только для G.A.M.M.A. 0.9.5: в новых версиях этого скрипта уже нет. Автор: Expand.
 - **Hideout Furniture: radio "File not found"** — Радиоприёмник читает только файлы .ogg. Автор: Expand.
@@ -117,6 +116,5 @@ Bugs: open an issue with your `xray_*.log`.
 - **Item from a corpse tasks: wrong targets** — Эти задания больше не убивают и не удаляют других NPC, мутантов и предметы, если игра уже убрала нужный труп. Автор: Expand.
 - **Dynamic anomalies: deleted objects** — Выброс больше не удаляет объекты, получившие номер старого артефакта. Автор: Expand.
 - **New Tasks: Urgent Orders are given again** — По умолчанию не выбрано, потому что возвращает задание. За «Долг» в локации Росток или за Военных в локации Агропром вы раз в 5 дней получаете задание Urgent Orders, как задумал автор. На него даётся 5 часов, провал снижает репутацию. Его можно отключить в MCM мода New Tasks. Автор: Expand.
-- **Brutal Handwork + Mouse Wheel Weapon Control** — Оружие больше не поднимается и опускается одновременно с детектором в руках. Автор: Expand.
 
 License: CC BY-NC-SA 4.0 (see LICENSE). Fixes by other authors are included with permission.

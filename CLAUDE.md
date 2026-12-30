@@ -1,13 +1,13 @@
 # GAMMA Fixes by Expand (folder keeps its old name, gamma-error-fixes)
 
-Goal: a public FOMOD collection of small fixes for GAMMA and extra mods; each option does nothing when its target mod
+Goal: a public FOMOD collection of small fixes for the mods of GAMMA (other mods: Expanded GAMMA Mod Pack Fixes, `mods\mod-pack-fixes`; Expand, 2026-12-30); each option does nothing when its target mod
 is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Log tag `[gamma_fixes]`.
 
 ## Layout
 - `src/gamedata/` holds every fix (MO2 live link "GAMMA Error Fixes (Claude live)" loads all of them).
 - `src/fomod/ModuleConfig.xml` picks files per option (one script per fix; `gamma_fixes_core.script` always installed).
   A new or renamed file must be added there.
-- `zzzz_alf_patch.script` and `wct_animation_fix*.script` are maintained here (the standalone mods were retired,
+- `zzzz_alf_patch.script` and `wct_animation_fix.script` are maintained here (the standalone mods were retired,
   Expand, 2026-12-25; their cause notes: `CLAUDE.md` in `D:\Claude Mods\_retired-mods\`).
 - Credits are required for every fix (Expand, 2026-12-17). Author still unknown: grenade lines.
 - Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX,
@@ -26,7 +26,7 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
    `placeable_radio.getFS` (shadows the global inside that module only) to a proxy whose `file_list_open` on
    `$game_sounds$` returns a Lua list with only `.ogg` names (same `Size()`/`GetAt()`; real list is `Free()`d after
    copying). Other FS methods pass through. Logs once per folder how many files were ignored.
-4. IntroScreenAddon (missing sound) moved to Mod Pack Fixes in 1.4.1-test2: the addon is not part of GAMMA (Expand, 2026-12-30).
+4. IntroScreenAddon (missing sound) moved to Expanded GAMMA Mod Pack Fixes in 1.4.1-test2, Brutal Handwork + mouse wheel in 1.4.1-test4: not part of GAMMA (Expand, 2026-12-30).
 5. `tasks_fetch.script` (463- Tasks QoL Pack): `general_fetch_task` passes only the item, but the descriptions of
    `simulation_task_83`-`100` have three `%s` (giver, place, item) -> "nil" on the task card. Wraps the functor:
    three-blank descriptions get the arguments `general_warfare_fetch_task` passes. PDA Expanded's quest pictures

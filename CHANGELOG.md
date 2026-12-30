@@ -1,7 +1,7 @@
 # Changelog
 
-## 1.4.1-test3 - 2026-12-30
-Follow-up of a full review: six fixes completed, three options removed, one moved.
+## 1.4.1-test4 - 2026-12-30
+Follow-up of a full review: six fixes completed, three options removed, two moved.
 - Better Upgrade Tooltips: tooltips at a mechanic use the item being upgraded. No crash for durability upgrades, or after looking at a weapon.
 - Quick Action Wheel: no crash when the tab last opened with a quick key is gone. MCM search: the fix also works in the main menu.
 - Damage balancer: Black Angel no longer risks a crash without Actor Damage Balancer; Electron's sprint survives a load again.
@@ -9,7 +9,7 @@ Follow-up of a full review: six fixes completed, three options removed, one move
 - Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press (the game already refuses such a drop), the bone position part of Useful Idiots (did nothing).
 - G.A.M.M.A. UI faction prices: marked for 0.9.5 only and not selected by default, newer versions no longer have the script.
 - Corrected descriptions: emissions, Black Jack, Zone Recycle Bin.
-- IntroScreenAddon (missing intro sound) moved to Mod Pack Fixes: the addon is not part of GAMMA.
+- IntroScreenAddon (missing intro sound) and Brutal Handwork + Mouse Wheel Weapon Control moved to Expanded GAMMA Mod Pack Fixes: these mods are not part of GAMMA.
 - Removed: New Player Experience: time stays stopped. The modded exes already start the time again after a load.
 - Installer: every option has a detailed explanation in English below its short one.
 
