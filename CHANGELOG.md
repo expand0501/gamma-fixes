@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.1-test2 - 2026-12-30
+## 1.4.1-test3 - 2026-12-30
 Follow-up of a full review: six fixes completed, three options removed, one moved.
 - Better Upgrade Tooltips: tooltips at a mechanic use the item being upgraded. No crash for durability upgrades, or after looking at a weapon.
 - Quick Action Wheel: no crash when the tab last opened with a quick key is gone. MCM search: the fix also works in the main menu.
@@ -11,6 +11,7 @@ Follow-up of a full review: six fixes completed, three options removed, one move
 - Corrected descriptions: emissions, Black Jack, Zone Recycle Bin.
 - IntroScreenAddon (missing intro sound) moved to Mod Pack Fixes: the addon is not part of GAMMA.
 - Removed: New Player Experience: time stays stopped. The modded exes already start the time again after a load.
+- Installer: every option has a detailed explanation in English below its short one.
 
 ## 1.4.0 - 2026-12-26
 The last open findings of the base GAMMA review: eight new installer options, six options extended. Checked against the real GAMMA scripts outside the game; not tested in game.

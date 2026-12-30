@@ -1,4 +1,4 @@
-GAMMA Fixes 1.4.1-test2 by Expand
+GAMMA Fixes 1.4.1-test3 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
@@ -169,7 +169,7 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
-1.4.1-test2 - six fixes completed: upgrade tooltips, action wheel, MCM search, Black Angel, Electron, artefact interception. Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press and New Player Experience (both not needed).
+1.4.1-test3 - six fixes completed: upgrade tooltips, action wheel, MCM search, Black Angel, Electron, artefact interception. Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press and New Player Experience (both not needed).
 1.4.0 - eight new options for base G.A.M.M.A.: more crashes and wrongly deleted objects. More fixes for Black Angel, Lucifer, Soulslike, Useful Idiots, FDDA Redone, the action wheel and fetch tasks.
 1.3.0 - fifteen new options for base G.A.M.M.A.: rare crashes and save problems. More fixes for Soulslike, Thistle, Tapeworm and Milspec PDA.
 1.2.0 - ten new options for base G.A.M.M.A.: cancelled tasks, missing rewards, Tank supply and more.
