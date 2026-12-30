@@ -1,12 +1,12 @@
-GAMMA Fixes 1.4.0 by Expand
+GAMMA Fixes 1.4.1-test1 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 Small fixes for G.A.M.M.A. and some extra mods. Pick the ones you want in the installer.
 A fix does nothing if the mod it fixes is not installed.
 
 Fixes for base G.A.M.M.A.:
-1. G.A.M.M.A. UI: faction prices error
-   Removes the "faction_stocks" script error on every start. Prices stay as they were.
+1. G.A.M.M.A. UI: faction prices error (0.9.5 only)
+   Removes the "faction_stocks" script error on every start. Prices stay as they were. Only for G.A.M.M.A. 0.9.5: newer versions no longer have this script.
    Author: Expand
 2. Hideout Furniture: radio "File not found"
    The placed radio reads only .ogg files.
@@ -32,9 +32,9 @@ Fixes for base G.A.M.M.A.:
 9. NPC grenade shouts: more than one line
    NPCs use all grenade voice lines, not always the first.
    Author: original author unknown (NPCs_Grenade_Sound_Logic_Fixed)
-10. Useful Idiots: level transition error
-   safe_bone_pos never errors on level transitions. No crash when a companion's enemy is gone at the moment the companion starts to fight.
-   Author: lulnope
+10. Useful Idiots: companion without an enemy
+   No crash when a companion's enemy is gone at the moment the companion starts to fight.
+   Author: Expand
 11. Actor Damage Balancer: Sandstone and Thistle
    No broken saves after a kill with two Sandstones on the belt. No crash when a grenade hits a mutant with Thistle on the belt: Thistle now treats grenades like any other hit. No crash when Dragon's Eye removes an NPC that Thistle or Tapeworm still affects. No crash when Black Angel reflects a shot at a mutant or helicopter, or when Lucifer is not loaded.
    Author: Expand
@@ -42,7 +42,7 @@ Fixes for base G.A.M.M.A.:
    No crash when a mutant or an anomaly finishes you after stalkers did most of the damage. No crash when loading a save made before you recovered your hidden items. Hardcore saves: a refused save name no longer deletes your other saves, and the respawn save no longer repeats the respawn. Lost artefacts are no longer deleted when you open the stash that holds them.
    Author: Expand
 13. Artefact interception tasks: crash on accept
-   If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game.
+   If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task is cancelled and costs no goodwill.
    Author: Expand
 14. Stripping a jammed weapon: crash
    No crash when the Autolooter or Dot Marks strips a jammed weapon.
@@ -51,7 +51,7 @@ Fixes for base G.A.M.M.A.:
    Picking up the big stove moves everything stored in it to your inventory. Items lost earlier do not come back.
    Author: Expand
 16. Emissions: killed squads count as dead
-   Quests notice when an emission or a psi storm kills their squad.
+   Quests notice when an emission kills their squad.
    Author: Expand
 17. Lighthouse: no teleport to crows in emissions
    Crows killed by an emission or a psi storm no longer teleport you when Lighthouse is on the belt.
@@ -86,14 +86,14 @@ Fixes for base G.A.M.M.A.:
 27. Hideout Furniture: free batteries
    A battery dragged on furniture is used up. Before, you kept it and got the old one as well.
    Author: Expand
-28. Black Jack: a lost hand costs double
-   A lost hand takes the bet once.
+28. Black Jack: a lost hand costs too much
+   A lost hand takes the bet once, not three times.
    Author: Expand
 29. Powered Exos: Tank supply does nothing
    The Tank supply protects while it is active: half damage from bullets, a tenth from claws and knives. This makes exosuits with it much stronger.
    Author: Expand
 30. Better Upgrade Tooltips: crash at the mechanic
-   No crash when you point at a protection upgrade of an outfit or helmet at a mechanic.
+   No crash when you point at a protection or durability upgrade at a mechanic, and the numbers belong to the item being upgraded.
    Author: Expand
 31. Personal Adjustable Waypoint: deleted objects
    Moving the waypoint no longer deletes the stash, NPC, squad or place you move it to.
@@ -123,42 +123,39 @@ Fixes for base G.A.M.M.A.:
    No crash when you lower the number of tabs below the one in use. Changing scopes with the wheel no longer gives free scopes or a second gun.
    Author: Expand
 40. MCM: crash in the search box
-   Characters like [ ( % in the MCM search no longer crash the game.
+   Characters like [ ( % in the MCM search no longer crash the game, also in the main menu.
    Author: Expand
-41. Drop Disassemble On Press: items of others
-   The drop key ignores items in a corpse or stash, which could crash the game.
-   Author: Expand
-42. New Player Experience: time stays stopped
+41. New Player Experience: time stays stopped
    Time runs again when you load a save while a tutorial is open.
    Author: Expand
-43. Nimble's upgrades: old gun checked
+42. Nimble's upgrades: old gun checked
    Nimble checks only the gun you carry now. An old one could crash the game.
    Author: Expand
-44. Detector after inspecting a pistol
+43. Detector after inspecting a pistol
    The detector comes back when you drop the pistol or change its scope while inspecting it.
    Author: Expand
-45. Stealth Overhaul: light gem crash
+44. Stealth Overhaul: light gem crash
    No crash when the light gem is missing from the HUD: it is built again.
    Author: Expand
-46. New Tasks: Mirage, Baba Yaga, House of Horrors
+45. New Tasks: Mirage, Baba Yaga, House of Horrors
    Mirage and Baba Yaga no longer move you to a wrong place after you leave for another map: they wait until you are back. No crash in House of Horrors when the zombie dies while you are far away.
    Author: Expand
-47. Msv Above Radiation Icon: HUD crash
+46. Msv Above Radiation Icon: HUD crash
    No crash while the HUD has no radiation icon.
    Author: Expand
-48. Zone Recycle Bin: crash after leaving
-   No crash when a binned item or the portable bin is gone before it is deleted. Items you leave behind in the bin are deleted too.
+47. Zone Recycle Bin: crash after leaving
+   No crash when a binned item or the portable bin is gone before it is deleted. An item is also deleted when you walk away from the bin, but not after a load or on another map.
    Author: Expand
-49. Inventory stats bars: item used up
+48. Inventory stats bars: item used up
    No crash when you use up the item under the mouse with a hotkey and then press the key for full stats.
    Author: Expand
-50. Item from a corpse tasks: wrong targets
+49. Item from a corpse tasks: wrong targets
    These tasks no longer kill or delete other NPCs, mutants and items after the game has removed their corpse.
    Author: Expand
-51. Dynamic anomalies: deleted objects
+50. Dynamic anomalies: deleted objects
    An emission no longer deletes objects that got the number of an old artefact.
    Author: Expand
-52. New Tasks: Urgent Orders are given again
+51. New Tasks: Urgent Orders are given again
    Not selected by default, because it brings a task back. As Duty in Rostok or Military in Agroprom you get the task Urgent Orders every 5 days, as its author intended. It has a limit of 5 hours, and failing it costs goodwill. It can be turned off in the MCM of New Tasks.
    Author: Expand
 
@@ -169,10 +166,6 @@ Fixes for extra mods:
 2. Brutal Handwork + Mouse Wheel Weapon Control
    The weapon is no longer raised and lowered at once with a detector out.
    Author: Expand
-3. Stuck phantoms
-   Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already.
-   Removes a phantom when hit, or after it stays on top of you.
-   Author: original author unknown (Phantoms_Fix_v3)
 
 INSTALL
 Install with MO2 and put it BELOW (higher priority than) the mods it fixes: "G.A.M.M.A. UI",
@@ -182,6 +175,7 @@ No MCM settings. Safe to add or remove during a playthrough.
 The standalone versions of these fixes can be disabled.
 
 VERSION HISTORY
+1.4.1-test1 - six fixes completed: upgrade tooltips, action wheel, MCM search, Black Angel, Electron, artefact interception. Removed: Stuck phantoms (fixed in the engine), Drop Disassemble On Press (not needed).
 1.4.0 - eight new options for base G.A.M.M.A.: more crashes and wrongly deleted objects. More fixes for Black Angel, Lucifer, Soulslike, Useful Idiots, FDDA Redone, the action wheel and fetch tasks.
 1.3.0 - fifteen new options for base G.A.M.M.A.: rare crashes and save problems. More fixes for Soulslike, Thistle, Tapeworm and Milspec PDA.
 1.2.0 - ten new options for base G.A.M.M.A.: cancelled tasks, missing rewards, Tank supply and more.

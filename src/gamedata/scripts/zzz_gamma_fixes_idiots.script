@@ -1,28 +1,4 @@
--- GAMMA Fixes: Useful Idiots safe_bone_pos never errors (objects during level transitions).
--- Original hotfix by lulnope; rewritten as a wrapper.
-
-local installed = false
-
-function on_game_start()
-	if installed or not gamma_fixes_core.script_exists("z_idiots_patches") then return end
-	-- loading z_idiots_patches applies Useful Idiots' own patches first
-	local _ = z_idiots_patches
-	local original = utils_obj and utils_obj.safe_bone_pos
-	if not original then
-		gamma_fixes_core.log("utils_obj.safe_bone_pos not found, fix skipped")
-		return
-	end
-	installed = true
-	utils_obj.safe_bone_pos = function(obj, bone, ...)
-		local ok, pos = pcall(original, obj, bone, ...)
-		if ok and pos then
-			return pos
-		end
-		return vec(obj:position()):add(0, 0.5, 0)
-	end
-	gamma_fixes_core.log("safe_bone_pos fix active (Useful Idiots)")
-end
-
+-- Useful Idiots.
 -- A companion's combat action can start in the moment its enemy is gone. Its enemy position was then empty: crash.
 -- Until there is an enemy again, the companion watches a point ten metres ahead.
 local function watch_ahead(action)

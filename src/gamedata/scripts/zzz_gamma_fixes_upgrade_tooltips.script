@@ -1,11 +1,18 @@
--- Better Upgrade Tooltips: it needs the item being upgraded, but the mechanic window never tells it. Protection upgrades
--- then had no value: crash. Those tooltips fall back to the game's own text.
+-- Better Upgrade Tooltips: it needs the item being upgraded, but the mechanic window never tells it. It then used the item
+-- seen last elsewhere (wrong numbers, or a crash when that was a weapon) or none (crash). Here it gets the item of the
+-- mechanic window. Without any item the tooltip falls back to the game's own text.
 local tooltips = gamma_fixes_core.get_module("better_upgrade_tooltips")
 local tooltip = tooltips and inventory_upgrades.property_functor_a
 local game_tooltip = tooltips and tooltips.original_inv_upgrades_property_functor_a
 
 if tooltip and game_tooltip then
 	local item_unknown
+
+	local function mechanic_item()
+		local gui = ui_inventory.GUI
+		local id = gui and gui.mode == "repair" and gui:IsShown() and gui.upgr and gui.upgr.id
+		return id and level.object_by_id(id)
+	end
 
 	for _, name in ipairs({ "outfit_protection_to_percent_change", "radiation_protection_to_percent_change" }) do
 		local percent_change = tooltips[name]
@@ -23,6 +30,11 @@ if tooltip and game_tooltip then
 
 	inventory_upgrades.property_functor_a = function(param1, name)
 		item_unknown = false
+		tooltips.durability_increase = 0 -- set there only when it finds the item, but always used
+		local obj = mechanic_item()
+		if obj then
+			tooltips.selected_obj_section, tooltips.selected_obj_id = obj:section(), obj:id()
+		end
 		local text = tooltip(param1, name)
 		return item_unknown and game_tooltip(param1, name) or text
 	end

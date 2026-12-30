@@ -9,11 +9,12 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
   A new or renamed file must be added there.
 - `zzzz_alf_patch.script` and `wct_animation_fix*.script` are maintained here (the standalone mods were retired,
   Expand, 2026-12-25; their cause notes: `CLAUDE.md` in `D:\Claude Mods\_retired-mods\`).
-- Credits are required for every fix (Expand, 2026-12-17). Authors still unknown: grenade lines, stuck phantoms.
-- Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX.
+- Credits are required for every fix (Expand, 2026-12-17). Author still unknown: grenade lines.
+- Left out on Expand's decision: Busy Hands, squad-target fix, 3DSS zoom fix (all in current GAMMA), Black_FIX,
+  Stuck phantoms (fixed in the engine, 2026-12-30), Drop Disassemble On Press (does nothing, 2026-12-30).
 
 ## Fixes (found 2026-11-17 with `tools\log-triage.ps1`)
-1. `a_faction_prices.script` (G.A.M.M.A. UI, same file in base GAMMA): line 16 reads `faction_stocks.*`; no
+1. `a_faction_prices.script` (G.A.M.M.A. UI of 0.9.5 only; 0.9.5.1 and dev2 no longer ship it, so not selected by default): line 16 reads `faction_stocks.*`; no
    `faction_stocks` script exists in vanilla, GAMMA main/dev2, the engine or any installed mod. The chunk aborts there,
    so its price override never ran. Making it work would add trade price changes nobody had -> emptied.
    (It also has `-0,15` for `l10_red_forest`.) `Inventory Lag Fix v3` only text-matches this file (no dependency).
@@ -39,7 +40,7 @@ is missing. Public repository `expand0501/gamma-fixes`. No MCM, no save data. Lo
 ## Fixes added in 1.1.0 (from the base GAMMA review, 2026-12-26)
 Cause of each bug: workspace `docs\reviews\2026-12-26-base-gamma-serious-list.md` (rows 1-4, 6, 7, 9-13); design:
 `docs\2026-12-26-gamma-fixes-1.1.0-plan.md`. Scripts `zzz_gamma_fixes_<name>.script`:
-- `damage_balancer`: `momopate_pba_tweaks.n_event` = the timer that is not saved; Thistle's ammo lookup never returns nil
+- `damage_balancer`: `momopate_pba_tweaks.n_event` uses the unsaved timer for functions with local variables (Sandstone); Thistle's ammo lookup never returns nil
   (grenades get the normal effect: half damage plus bleeding). Saves already damaged by Sandstone are not repaired (Expand).
 - `soulslike`, `intercept`: need their `configs\unlocalizers\gamma_fixes_*.ltx` (makes `local` names reachable).
   `soulslike.alife` is shadowed for one call to skip the faulty loop: check it when Soulslike updates.
@@ -61,7 +62,7 @@ Design: workspace `docs\2026-12-26-gamma-fixes-1.2.0-plan.md`.
 ## Fixes added in 1.3.0 (same review, rows 5, 8, 29-32, 34-44, 47-51, 54)
 Design and left-out rows: workspace `docs\2026-12-26-gamma-fixes-1.3.0-plan.md`.
 - New scripts: `upgrade_tooltips`, `waypoint`, `swamps` (also wraps `nta_utils.enforce_logic`), `stash_task`, `exo_blast`,
-  `shotgun_unjam`, `companions`, `headgear`, `injuries`, `action_wheel`, `mcm_search`, `drop_key`, `tutorial_time`,
+  `shotgun_unjam`, `companions`, `headgear`, `injuries`, `action_wheel`, `search_mcm` (name must end in `mcm`: the main menu loads only those), `tutorial_time`,
   `nimble_trade`, `detector`. Extended: `soulslike`, `damage_balancer`, `kill_markers`.
 - `nimble_trade` patches the module `NimbleTrade` (that spelling): the engine keeps one copy per spelling.
 - Unlocalizers: `swamps`, `headgear`, `detector`, `damage_balancer`, `soulslike`. A renamed `local` in the target mod turns
@@ -74,13 +75,12 @@ Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-
   `urgent_orders`. Extended: `headgear` (outfit and backpack too), `damage_balancer` (Black Angel, Lucifer), `idiots`,
   `action_wheel`, `soulslike`, `fetch`. New unlocalizers: `light_gem`, `new_tasks`, `recycle_bin`, `inventory_bars`, `corpse_task`.
 - `urgent_orders` brings a task back (gameplay), so it is not selected in the FOMOD; the live link loads it anyway.
-- Black Angel: the attacker is passed on as a small table with only `hit`, `bone_name` and `bone_position`; check it when
+- Black Angel: the attacker is passed on as a small table with only `hit`, `bone_name` and `bone_position`, only with the Balancer; check it when
   `momopate_pba_tweaks` uses more of the attacker.
 
 ## Decisions
 - No MCM: nothing to configure (each fix only removes an error or a broken text). No save data.
 - Public from 1.0.0.
-- Stuck phantoms is unchecked in the FOMOD (Expand, 2026-12-17): recent engines have probably fixed the problem.
 
 ## Guide NPC map tooltip (0.1.2)
 
@@ -100,6 +100,10 @@ Verdict per finding (confirmed or guard only): workspace `docs\2026-12-26-gamma-
 
 ## Open items
 - 1.1.0 to 1.4.0: not tested in game.
-- Review 2026-12-29 (`docs/reviews/2026-12-29-real-or-fake-fixes.md`): 1 High, 4 Medium open, waiting for Expand's OK. Rules and
+- 1.4.1: offline tests `tests/unit/fixes_test.lua`; in game (suite `gfx`, runs 20261230-125649 and -125919, `Claude Test`, Quark) artefact
+  interception, timed effects, wheel tab, MCM search passed. Not played: upgrade tooltips (target mod not installed), Black Angel
+  without the Balancer, MCM search in the main menu.
+- `fetch`: `mod-check` warns that a giver without a place (`m_game_vertex_id` 65535) would crash `vertex()`; no case known.
+- Review 2026-12-29 (`docs/reviews/2026-12-29-real-or-fake-fixes.md`): High, Medium and L1 fixed in 1.4.1, other Low ones are known limits. Rules and
   game facts: `docs/rules.md`, `docs/game-facts.md`.
 - 1.0.0 released without an in-game test (Expand, 2026-12-17).

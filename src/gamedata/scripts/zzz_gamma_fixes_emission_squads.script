@@ -1,4 +1,4 @@
--- NPCs Die in Emissions for Real: emissions and psi storms remove NPCs without telling their squad, so a quest squad
+-- NPCs Die in Emissions for Real: emissions remove NPCs without telling their squad, so a quest squad
 -- killed this way never counted as dead. CSurgeManager.explode already handles the squad when it gets one.
 
 -- A squad member is released a few frames later, and one emission step can call explode twice for the same NPC. The

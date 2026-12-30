@@ -1,7 +1,9 @@
 -- Tasks QoL Pack / New Tasks, artefact interception tasks: the target is chosen once per session. When that stalker
--- is gone before the task is accepted, the game crashes. Here a new target is chosen instead.
+-- is gone before the task is accepted, the game crashes. Here a new target is chosen instead, or the task is cancelled.
 -- The target tables are local there; configs\unlocalizers\gamma_fixes_intercept.ltx makes them reachable.
 local core = gamma_fixes_core
+
+local NO_ARTEFACT = 65534 -- marks a task nobody carries the artefact for
 
 local function target_exists(t)
 	local se_obj = t and alife_object(t.id)
@@ -37,13 +39,29 @@ local function install(m)
 			rolled[task_id] = nil
 			local params = check_params[task_id]
 			if not (params and check(actor, npc, params)) then
-				-- Nobody to carry the artefact: a missing artefact makes the task fail at its next check.
-				core.log("no target for " .. task_id .. ", the task fails")
-				m.state[task_id] = { artifact_id = 65534, artifact_section = "none", stalker_id = AC_ID }
+				core.log("no target for " .. task_id .. ", the task is cancelled")
+				m.state[task_id] = { artifact_id = NO_ARTEFACT, artifact_section = "none", stalker_id = AC_ID }
 				return
 			end
+			-- The offer named the old target.
+			xr_effects.dispatch_intercept_artifact_task_details(actor, npc, p)
 		end
 		return spawn(actor, npc, p)
+	end
+
+	-- Cancelled at the first check, not in on_init: give_task resets the status after on_init. Cancelling costs no goodwill,
+	-- failing does. The cleanup is done here because the task's on_cancel belongs to another option of the installer.
+	local status = task_status_functor.intercept_artifact_task_status_functor
+	task_status_functor.intercept_artifact_task_status_functor = function(tsk, task_id)
+		local st = m.state[task_id]
+		if db.actor and tsk and st and st.artifact_id == NO_ARTEFACT then
+			task_manager.get_task_manager():set_task_cancelled(task_id)
+			actor_menu.set_msg(1, game.translate_string("st_gamma_fixes_task_unavailable"), 4)
+			xr_effects.intercept_artifact_cleanup(db.actor, nil, { task_id })
+			db.actor:disable_info_portion(task_id .. "_started")
+			return
+		end
+		return status(tsk, task_id)
 	end
 end
 

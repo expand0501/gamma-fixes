@@ -9,7 +9,7 @@ pass that tried to disprove all 35 suspicions. **Nothing was run in the game.**
 How shown: **reproduced** = real functions run offline with stand-ins; **source** = plain fact in the code; **read** = by reading only ("likely").
 
 ## High
-**H1. Better Upgrade Tooltips: the mechanic crash is only partly fixed** (reproduced, on an archived copy of that mod; status: open)
+**H1. Better Upgrade Tooltips: the mechanic crash is only partly fixed** (reproduced, on an archived copy of that mod; status: fixed in 1.4.1)
 - Hover a durability upgrade at a mechanic without having opened an item sheet before: `durability_upgrade_to_condition_loss`
   adds to `durability_increase` = nil. The fix does not wrap this function.
 - Hover a protection upgrade after the last opened item sheet was a weapon: `get_outfit_value` calculates with nil inside the
@@ -17,26 +17,26 @@ How shown: **reproduced** = real functions run offline with stand-ins; **source*
 - Fix: hand the tooltip functions the item in the mechanic window, and start `durability_increase` at 0.
 
 ## Medium
-**M1. Black Angel can crash without Actor Damage Balancer** (new bug of the fix; stand-in table reproduced, crash read; open)
+**M1. Black Angel can crash without Actor Damage Balancer** (new bug of the fix; stand-in table reproduced, crash read; fixed in 1.4.1)
 - `fix_black_angel` runs whenever Artefacts Reinvention is there. That mod's own function does `s_hit.draftsman = who`, and `who`
   is now a Lua table. With the Balancer on it is safe (`draftsman = actor`).
 - Fix: call it only when `momopate_pba_tweaks` is loaded. The original without the Balancer has no such bug.
 
-**M2. Quick Action Wheel: crash remains through a remembered tab** (reproduced; open)
+**M2. Quick Action Wheel: crash remains through a remembered tab** (reproduced; fixed in 1.4.1)
 - Open a high tab with a quick key, lower the tab count in MCM, open the wheel: `temp_tab` is used first and not checked.
 - Fix: clear `temp_tab` too when that tab does not exist.
 
-**M3. MCM search: crash remains in the main menu before the first load** (read; open)
+**M3. MCM search: crash remains in the main menu before the first load** (read; fixed in 1.4.1)
 - MCM loads only `*mcm.script` files there, so the fix is not active. Fix: rename the script to end in `mcm.script`; try it once in the menu.
 
-**M4. Artefact interception: accepting can cost 200 goodwill** (read; open)
+**M4. Artefact interception: accepting can cost 200 goodwill** (read; fixed in 1.4.1)
 - Carrier gone and no other found: the task fails through its `on_fail` penalty. Fix: cancel the task instead, shortly after accepting.
 - With a replacement carrier the offer text still names the old one; the marker is right.
 
-## Low
+## Low (known limits, except L1)
 | No. | Fix | Fault | Shown |
 |---|---|---|---|
-| L1 | Sandstone | The timer is swapped for the whole module: Electron's 25 s sprint now ends on load (new bug of the fix) | reproduced |
+| L1 | Sandstone | The timer is swapped for the whole module: Electron's 25 s sprint now ends on load (new bug of the fix; **fixed in 1.4.1**) | reproduced |
 | L2 | Shotgun unjam | Drop a gun during the unjam, draw a second jammed shotgun: that one is unjammed for free. Check the motion name | read |
 | L3 | FDDA headgear | Item gone: its "in use" mark stays; a later item with the same id cannot be used until a load | read |
 | L4 | Recycle bin | Bin switched off in MCM, item offline: deleted anyway | read |
@@ -74,7 +74,9 @@ How shown: **reproduced** = real functions run offline with stand-ins; **source*
 Shotgun left jammed by a detector (original crashed there, not worse), taskboard with PDA Expanded, Voiced Actor "too far",
 swamps logic never applied, crash when cancelling a corpse task, scopes on guns with other section names, "deadbody" marker.
 
-## Decisions for the author
+## Decisions (2026-12-30)
+Done in 1.4.1: 1; 2, and Stuck phantoms removed completely (L8 gone); 3 marked for 0.9.5, not selected by default.
+
 1. Fix H1, M1-M4 and L1; the other Low ones stay as known limits.
 2. Remove the drop key option and the two dead parts (phantom "when hit", `safe_bone_pos`)?
 3. Faction prices: mark it for 0.9.5 only, or remove it?

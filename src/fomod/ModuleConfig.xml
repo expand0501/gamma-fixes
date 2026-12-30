@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>GAMMA Fixes 1.4.0</moduleName>
+  <moduleName>GAMMA Fixes 1.4.1-test1</moduleName>
   <requiredInstallFiles>
     <file source="README_EN.txt" destination="README_EN.txt" />
     <file source="README_RU.txt" destination="README_RU.txt" />
@@ -11,12 +11,12 @@
       <optionalFileGroups order="Explicit">
         <group name="Fixes for base G.A.M.M.A. / Исправления базовой G.A.M.M.A." type="SelectAny">
           <plugins order="Explicit">
-            <plugin name="G.A.M.M.A. UI: faction prices error">
-              <description>Removes the "faction_stocks" script error on every start. Prices stay as they were.&#10;Author: Expand&#10;&#10;Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются.&#10;Автор: Expand</description>
+            <plugin name="G.A.M.M.A. UI: faction prices error (0.9.5 only)">
+              <description>Removes the "faction_stocks" script error on every start. Prices stay as they were. Only for G.A.M.M.A. 0.9.5: newer versions no longer have this script.&#10;Author: Expand&#10;&#10;Убирает ошибку скрипта "faction_stocks" при каждом запуске. Цены не меняются. Только для G.A.M.M.A. 0.9.5: в новых версиях этого скрипта уже нет.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\a_faction_prices.script" destination="gamedata\scripts\a_faction_prices.script" />
               </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
+              <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
             <plugin name='Hideout Furniture: radio "File not found"'>
               <description>The placed radio reads only .ogg files.&#10;Author: Expand&#10;&#10;Радиоприёмник читает только файлы .ogg.&#10;Автор: Expand</description>
@@ -76,8 +76,8 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Useful Idiots: level transition error">
-              <description>safe_bone_pos never errors on level transitions. No crash when a companion's enemy is gone at the moment the companion starts to fight.&#10;Author: lulnope&#10;&#10;Функция safe_bone_pos больше не вызывает ошибку при переходах между локациями. Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой.&#10;Автор: lulnope</description>
+            <plugin name="Useful Idiots: companion without an enemy">
+              <description>No crash when a companion's enemy is gone at the moment the companion starts to fight.&#10;Author: Expand&#10;&#10;Нет вылета, если враг исчез в тот момент, когда напарник вступает в бой.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_idiots.script" destination="gamedata\scripts\zzz_gamma_fixes_idiots.script" />
               </files>
@@ -100,10 +100,12 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Artefact interception tasks: crash on accept">
-              <description>If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task fails instead of crashing the game.&#10;Author: Expand&#10;&#10;Если переносчика артефакта уже нет, задание выбирает другого. Если выбрать некого, задание проваливается, а игра не вылетает.&#10;Автор: Expand</description>
+              <description>If the artefact carrier is already gone, the task picks another one. If there is nobody to pick, the task is cancelled and costs no goodwill.&#10;Author: Expand&#10;&#10;Если переносчика артефакта уже нет, задание выбирает другого. Если выбрать некого, задание отменяется, репутация не снижается.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_intercept.script" destination="gamedata\scripts\zzz_gamma_fixes_intercept.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_intercept.ltx" />
+                <file source="gamedata\configs\text\eng\st_gamma_fixes.xml" destination="gamedata\configs\text\eng\st_gamma_fixes.xml" />
+                <file source="gamedata\configs\text\rus\st_gamma_fixes.xml" destination="gamedata\configs\text\rus\st_gamma_fixes.xml" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
@@ -122,7 +124,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Emissions: killed squads count as dead">
-              <description>Quests notice when an emission or a psi storm kills their squad.&#10;Author: Expand&#10;&#10;Задания замечают, что их отряд погиб от выброса или пси-шторма.&#10;Автор: Expand</description>
+              <description>Quests notice when an emission kills their squad.&#10;Author: Expand&#10;&#10;Задания замечают, что их отряд погиб от выброса.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" destination="gamedata\scripts\zzz_gamma_fixes_emission_squads.script" />
               </files>
@@ -210,8 +212,8 @@
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Black Jack: a lost hand costs double">
-              <description>A lost hand takes the bet once.&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз.&#10;Автор: Expand</description>
+            <plugin name="Black Jack: a lost hand costs too much">
+              <description>A lost hand takes the bet once, not three times.&#10;Author: Expand&#10;&#10;Проигрыш забирает ставку один раз, а не три.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_blackjack.script" destination="gamedata\scripts\zzz_gamma_fixes_blackjack.script" />
               </files>
@@ -225,7 +227,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Better Upgrade Tooltips: crash at the mechanic">
-              <description>No crash when you point at a protection upgrade of an outfit or helmet at a mechanic.&#10;Author: Expand&#10;&#10;Нет вылета при наведении на улучшение защиты костюма или шлема у механика.&#10;Автор: Expand</description>
+              <description>No crash when you point at a protection or durability upgrade at a mechanic, and the numbers belong to the item being upgraded.&#10;Author: Expand&#10;&#10;Нет вылета при наведении на улучшение защиты или прочности у механика, а числа относятся к улучшаемому предмету.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" destination="gamedata\scripts\zzz_gamma_fixes_upgrade_tooltips.script" />
               </files>
@@ -299,16 +301,9 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="MCM: crash in the search box">
-              <description>Characters like [ ( % in the MCM search no longer crash the game.&#10;Author: Expand&#10;&#10;Символы вроде [ ( % в поиске MCM больше не вызывают вылет.&#10;Автор: Expand</description>
+              <description>Characters like [ ( % in the MCM search no longer crash the game, also in the main menu.&#10;Author: Expand&#10;&#10;Символы вроде [ ( % в поиске MCM больше не вызывают вылет, в том числе в главном меню.&#10;Автор: Expand</description>
               <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_mcm_search.script" destination="gamedata\scripts\zzz_gamma_fixes_mcm_search.script" />
-              </files>
-              <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Drop Disassemble On Press: items of others">
-              <description>The drop key ignores items in a corpse or stash, which could crash the game.&#10;Author: Expand&#10;&#10;Клавиша выбрасывания не действует на вещи в трупе или тайнике: это могло вызвать вылет.&#10;Автор: Expand</description>
-              <files>
-                <file source="gamedata\scripts\zzz_gamma_fixes_drop_key.script" destination="gamedata\scripts\zzz_gamma_fixes_drop_key.script" />
+                <file source="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" destination="gamedata\scripts\zzz_gamma_fixes_search_mcm.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
@@ -358,7 +353,7 @@
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
             <plugin name="Zone Recycle Bin: crash after leaving">
-              <description>No crash when a binned item or the portable bin is gone before it is deleted. Items you leave behind in the bin are deleted too.&#10;Author: Expand&#10;&#10;Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы ушли от корзины.&#10;Автор: Expand</description>
+              <description>No crash when a binned item or the portable bin is gone before it is deleted. An item is also deleted when you walk away from the bin, but not after a load or on another map.&#10;Author: Expand&#10;&#10;Нет вылета, если выброшенный предмет или переносная корзина исчезли до удаления. Предметы удаляются и тогда, когда вы отошли от корзины, но не после загрузки или на другой локации.&#10;Автор: Expand</description>
               <files>
                 <file source="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" destination="gamedata\scripts\zzz_gamma_fixes_recycle_bin.script" />
                 <file source="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" destination="gamedata\configs\unlocalizers\gamma_fixes_recycle_bin.ltx" />
@@ -412,13 +407,6 @@
                 <file source="gamedata\scripts\wct_animation_fix_lift.script" destination="gamedata\scripts\wct_animation_fix_lift.script" />
               </files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
-            </plugin>
-            <plugin name="Stuck phantoms">
-              <description>Enable only if you actually run into stuck phantoms: recent engine versions have probably fixed this already.&#10;Removes a phantom when hit, or after it stays on top of you.&#10;Author: original author unknown (Phantoms_Fix_v3)&#10;&#10;Включайте, только если у вас действительно застревают фантомы: в новых версиях движка это, скорее всего, уже исправлено.&#10;Убирает фантома при попадании или если он застрял вплотную к вам.&#10;Автор: original author unknown (Phantoms_Fix_v3)</description>
-              <files>
-                <file source="gamedata\scripts\fix_stuck_phantoms.script" destination="gamedata\scripts\fix_stuck_phantoms.script" />
-              </files>
-              <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
           </plugins>
         </group>

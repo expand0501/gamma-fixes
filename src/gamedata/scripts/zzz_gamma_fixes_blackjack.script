@@ -1,4 +1,5 @@
--- Black Jack: a lost hand takes the bet twice, once in dialogs.relocate_money and once right after it. Seen only by
+-- Black Jack: a lost hand took the bet three times: dialogs.relocate_money pays it from the player to the player, where the
+-- engine takes it twice, and the line after it takes it again. Seen only by
 -- ui_mod_elements: losing shows the message and leaves the payment to the line after it.
 gamma_fixes_core.shadow_in_module("ui_mod_elements", "dialogs", setmetatable({
 	relocate_money = function(victim, amount, direction)

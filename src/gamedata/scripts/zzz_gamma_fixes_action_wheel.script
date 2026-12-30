@@ -1,6 +1,6 @@
 -- Quick Action Wheel: a crash and a scope swap that gave items for free.
 
--- With fewer tabs than the one in use, opening the wheel crashed.
+-- With fewer tabs than the one in use, or the one last opened with a quick key (temp_tab), opening the wheel crashed.
 local wheel = gamma_fixes_core.get_module("haru_quick_action_wheel_mcm")
 local manager = wheel and wheel.TabManager
 if manager and manager.SetTabCount and manager.load_state then
@@ -10,6 +10,9 @@ if manager and manager.SetTabCount and manager.load_state then
 			original(self, ...)
 			if not self.tabs[self.current_tab] then
 				self.current_tab = 1
+			end
+			if self.temp_tab and not self.tabs[self.temp_tab] then
+				self.temp_tab = false
 			end
 		end
 	end

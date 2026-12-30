@@ -3,12 +3,17 @@ local core = gamma_fixes_core
 
 -- Sandstone: its heal functions use local variables, but add_timed_effect stores the function in the save, where
 -- those are lost: every later load of that save then fails. The heal takes 5 s, so the timer that is not saved is enough.
+-- Functions without such variables (Electron's sprint) keep the saved timer.
 local function fix_sandstone(m)
 	if m.n_event ~= perk_based_artefacts.add_timed_effect then
 		core.log("Sandstone timer already changed by another mod, fix skipped")
 		return
 	end
-	m.n_event = perk_based_artefacts.add_simple_timed_effect
+	local saved, unsaved = perk_based_artefacts.add_timed_effect, perk_based_artefacts.add_simple_timed_effect
+	m.n_event = function(seconds, effect)
+		local add = debug.getinfo(effect, "u").nups > 0 and unsaved or saved
+		return add(seconds, effect)
+	end
 end
 
 -- Thistle reads the pellet count of the ammo in use. Grenades and other hits without a weapon have no ammo: nil section.
@@ -87,7 +92,8 @@ local function fix_tapeworm_timer()
 end
 
 -- Black Angel looks up the player's hit bone on the attacker. An attacker without that bone (many mutants, helicopters)
--- gives no name, and asking for the position of a nameless bone crashes the game.
+-- gives no name, and asking for the position of a nameless bone crashes the game. Only the Damage Balancer's version does
+-- this. The one of Artefacts Reinvention hands the attacker to the engine, which a stand-in table must never reach.
 local function fix_black_angel()
 	local on_hit = perk_based_artefacts.artefact_on_hit_functions
 	local reflect = on_hit.af_black_angel
@@ -136,9 +142,9 @@ if tweaks then
 	fix_sandstone(tweaks)
 	fix_thistle(tweaks)
 	fix_thistle_timer(tweaks)
+	fix_black_angel()
 end
 if core.get_module("perk_based_artefacts") then
 	fix_tapeworm_timer()
-	fix_black_angel()
 	fix_lucifer()
 end
